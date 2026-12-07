@@ -1,6 +1,7 @@
 """Obtain pinned scanner builds and rulesets, and check what they are.
 
-Artifacts come from their upstream sources (GitHub Releases, PyPI). The harness
+Artifacts come from their upstream sources (GitHub Releases, PyPI, a pinned
+source commit built with cargo, Maven Central for SpotBugs plugins). The harness
 verifies each download against the SHA-256 recorded in
 ``manifests/scanners.json`` before it is executed. A local override (a binary
 you built yourself) is allowed for development, but the bundle records it as
@@ -15,6 +16,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tarfile
 import time
 import urllib.request
 import zipfile
@@ -70,13 +72,15 @@ def obtain(scanner: str, entry: dict, channel: str, cache: Path, override: str |
         raise ArtifactError(f"{scanner} {entry['version']} has no asset for {platform_key()}")
     dest_dir = cache / scanner / entry["version"]
     dest_dir.mkdir(parents=True, exist_ok=True)
-    blob = dest_dir / asset["name"]
     if src["type"] == "github-release":
+        blob = dest_dir / asset["name"]
         url = f"https://github.com/{src['repo']}/releases/download/{src['tag']}/{asset['name']}"
         if not blob.exists():
             _download(url, blob, os.environ.get("NYXBENCH_GITHUB_TOKEN"))
         _verify(blob, asset["sha256"])
-        if blob.suffix == ".zip":
+        if asset["name"].endswith((".tar.gz", ".tgz")):
+            exe = _untar(blob, dest_dir, asset)
+        elif blob.suffix == ".zip":
             member = asset.get("member", scanner)
             exe = dest_dir / member
             with zipfile.ZipFile(blob) as zf:
@@ -101,12 +105,61 @@ def obtain(scanner: str, entry: dict, channel: str, cache: Path, override: str |
             subprocess.run([*pip, "download", "--no-deps", "-d", str(wheel_dir), f"{src['package']}=={src['version']}"], check=True)
             _verify(wheel_dir / asset["name"], asset["sha256"])
             subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True)
-            subprocess.run([str(venv / "bin" / "pip"), "install", "--quiet", str(wheel_dir / asset["name"])], check=True)
+            # Dependencies are pinned too (``pins``), so a later release of, say,
+            # semgrep under njsscan cannot change results between runs.
+            cmd = [str(venv / "bin" / "pip"), "install", "--quiet", str(wheel_dir / asset["name"])]
+            if src.get("pins"):
+                cons = dest_dir / "constraints.txt"
+                cons.write_text("\n".join(src["pins"]) + "\n")
+                cmd += ["-c", str(cons)]
+            subprocess.run(cmd, check=True)
         exe = venv / "bin" / scanner
         art = ScannerArtifact(scanner, entry["version"], channel, str(exe), f"pypi:{src['package']}=={src['version']}", entry.get("commit"), "sha256:" + asset["sha256"])
+    elif src["type"] == "cargo-git":
+        # Built from a pinned commit with the lockfile it ships. Rust builds are
+        # not bit-for-bit reproducible here, so the bundle records the digest of
+        # the binary that actually ran next to the source commit.
+        exe = dest_dir / "bin" / asset.get("member", scanner)
+        if not exe.exists():
+            subprocess.run(
+                ["cargo", "install", "--git", f"https://github.com/{src['repo']}", "--rev", entry["commit"], "--locked", "--root", str(dest_dir), *src.get("cargo_args", [])],
+                check=True,
+            )
+        url = f"https://github.com/{src['repo']}/tree/{entry['commit']}"
+        art = ScannerArtifact(scanner, entry["version"], channel, str(exe), f"cargo-git:{url}", entry.get("commit"), file_sha256(exe))
     else:
         raise ArtifactError(f"unknown source type {src['type']!r}")
+    plugin = entry.get("plugin")
+    if plugin:
+        jar = dest_dir / plugin["url"].rsplit("/", 1)[-1]
+        if not jar.exists():
+            _download(plugin["url"], jar)
+        _verify(jar, plugin["sha256"])
+        art.extra.update(plugin=str(jar), plugin_source=plugin["url"], plugin_sha256="sha256:" + plugin["sha256"].removeprefix("sha256:"))
     return art, time.monotonic() - t0
+
+
+def _untar(blob: Path, dest_dir: Path, asset: dict) -> Path:
+    """Extract a release tarball: one executable, or the whole tree (``tree``)."""
+    member = asset.get("member", blob.name.split("_")[0])
+    with tarfile.open(blob, "r:gz") as tf:
+        if asset.get("tree"):
+            out = dest_dir / "tree"
+            if not out.exists():
+                tf.extractall(out, filter="data")
+            exe = out / member
+            if not exe.is_file():
+                raise ArtifactError(f"{asset['name']}: no '{member}' in the archive")
+            return exe
+        names = [m for m in tf.getmembers() if m.isfile() and m.name.rsplit("/", 1)[-1] == member]
+        if len(names) != 1:
+            raise ArtifactError(f"{asset['name']}: expected one '{member}' entry, found {len(names)}")
+        if names[0].size > 512 * 1024 * 1024:
+            raise ArtifactError("refusing to extract an executable over 512 MiB")
+        exe = dest_dir / member
+        with tf.extractfile(names[0]) as src_fh, open(exe, "wb") as out_fh:  # type: ignore[union-attr]
+            shutil.copyfileobj(src_fh, out_fh)
+        return exe
 
 
 def git_head(path: Path) -> str | None:
@@ -120,7 +173,7 @@ def git_head(path: Path) -> str | None:
 def attach_ruleset(art: ScannerArtifact, entry: dict, root: str | None, allow_unpinned: bool) -> None:
     rs = entry.get("ruleset") or {}
     if "repo" not in rs:  # built into the scanner
-        art.ruleset = {"id": rs.get("id", "builtin"), "version": rs.get("version"), "digest": art.sha256, "source": "built-in"}
+        art.ruleset = {"id": rs.get("id", "builtin"), "version": rs.get("version"), "digest": art.extra.get("plugin_sha256") or art.sha256, "source": "built-in"}
         return
     if not root:
         raise ArtifactError(f"{art.scanner} needs a checkout of {rs['repo']} (pass --ruleset {art.scanner}=PATH)")

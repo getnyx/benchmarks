@@ -56,6 +56,11 @@ class ScannerAdapter(ABC):
     name: str
     homepage: str
     license: str
+    # Languages the scanner analyses; None means it is run on every case. Cases
+    # in other languages are scored SKIP for this scanner (METHODOLOGY.md).
+    languages: tuple[str, ...] | None = None
+    # True when the scanner reads compiled bytecode (``run --bytecode``).
+    needs_bytecode: bool = False
 
     @abstractmethod
     def invocation(self, artifact: ScannerArtifact, suite: Suite, out_dir: Path, threads: int) -> Invocation:

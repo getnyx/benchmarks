@@ -22,7 +22,7 @@ from .datasets import REGISTRY, DatasetError
 from .model import Suite
 from .provenance import environment
 from .runner import execute
-from .scoring import aggregate, score_suite
+from .scoring import aggregate, covers, score_suite
 from .validate import validate_bundle
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -112,7 +112,21 @@ def cmd_run(args: argparse.Namespace) -> int:
         except ArtifactError as exc:
             print(f"artifact error: {exc}", file=sys.stderr)
             return 2
-        reported = ADAPTERS[sid].probe_version(art)
+        adapter = ADAPTERS[sid]
+        covered = sum(covers(adapter.languages, c) for c in cases)
+        if not covered:
+            print(f"{sid} reads {', '.join(adapter.languages or ())} only and this dataset has no such cases", file=sys.stderr)
+            return 2
+        if adapter.needs_bytecode:
+            if not args.bytecode:
+                print(f"{sid} analyses compiled classes: pass --bytecode DIR (scripts/build-java-bytecode.sh)", file=sys.stderr)
+                return 2
+            bc = Path(args.bytecode).resolve()
+            if not (bc / "classes").is_dir() or not (bc / "classpath.txt").is_file():
+                print(f"--bytecode {bc} needs classes/ and classpath.txt", file=sys.stderr)
+                return 2
+            art.extra["bytecode"] = str(bc)
+        reported = adapter.probe_version(art)
         if art.version is None:
             art.version = reported
             if art.ruleset and art.ruleset.get("source") == "built-in":
@@ -126,7 +140,7 @@ def cmd_run(args: argparse.Namespace) -> int:
     created = datetime.now(timezone.utc)
     config_blob = {
         "dataset": [args.dataset, ds_head],
-        "scanners": {k: [a.version, a.commit, a.sha256, (a.ruleset or {}).get("digest")] for k, a in sorted(artifacts.items())},
+        "scanners": {k: [a.version, a.commit, a.sha256, (a.ruleset or {}).get("digest"), a.extra.get("plugin_sha256")] for k, a in sorted(artifacts.items())},
         "harness": HARNESS_VERSION,
         "threads": args.threads,
         "timeout": args.timeout,
@@ -150,6 +164,13 @@ def cmd_run(args: argparse.Namespace) -> int:
         normalized_all = []
         config_doc = None
         for suite in suites:
+            if not any(covers(adapter.languages, c) for c in suite.cases):
+                # Nothing here the scanner reads: score SKIP without running it.
+                outcomes, _ = score_suite(suite.cases, [], mode, adapter.languages)
+                outcomes_all += outcomes
+                for o in outcomes:
+                    per_case[o["case_id"]][sid] = [o["outcome"], o["file_outcome"], o["rules"]]
+                continue
             stage_dir, _ = staged[suite.suite_id]
             staged_suite = Suite(suite.suite_id, str(stage_dir), suite.language, suite.cases, suite.classes)
             slug = suite.suite_id.replace("/", "__")
@@ -198,7 +219,7 @@ def cmd_run(args: argparse.Namespace) -> int:
                         deterministic = False
             if failures and any(f["suite"] == suite.suite_id for f in failures):
                 findings = None
-            outcomes, stats = score_suite(suite.cases, findings, mode)
+            outcomes, stats = score_suite(suite.cases, findings, mode, adapter.languages)
             outcomes_all += outcomes
             for k in stats_all:
                 stats_all[k] += stats[k]
@@ -209,7 +230,8 @@ def cmd_run(args: argparse.Namespace) -> int:
             del first_raw
         _gz_write(out / "findings" / f"{sid}.json.gz", json.dumps(normalized_all, separators=(",", ":")).encode())
         failed_suites = {f["suite"] for f in failures}
-        status = "ok" if not failures else ("failed" if len(failed_suites) == len(suites) else "partial")
+        run_suites = [s for s in suites if any(covers(adapter.languages, c) for c in s.cases)]
+        status = "ok" if not failures else ("failed" if len(failed_suites) == len(run_suites) else "partial")
         valid_timings = timings if not failures else []
         scanner_docs.append(
             {
@@ -220,7 +242,12 @@ def cmd_run(args: argparse.Namespace) -> int:
                 "version": art.version,
                 "commit": art.commit,
                 "channel": art.channel,
-                "artifact": {"source": art.source, "sha256": art.sha256, "install_seconds": install_seconds[sid]},
+                "artifact": {"source": art.source, "sha256": art.sha256, "install_seconds": install_seconds[sid], **({"plugin": art.extra["plugin_source"], "plugin_sha256": art.extra["plugin_sha256"]} if "plugin_sha256" in art.extra else {})},
+                "coverage": {
+                    "languages": list(adapter.languages) if adapter.languages else None,
+                    "cases": sum(covers(adapter.languages, c) for c in cases),
+                    "of": len(cases),
+                },
                 "ruleset": {k: v for k, v in (art.ruleset or {}).items() if k != "path"},
                 "config": config_doc,
                 "status": status,
@@ -311,7 +338,7 @@ def cmd_run(args: argparse.Namespace) -> int:
     shutil.rmtree(work, ignore_errors=True)
     for s in scanner_docs:
         m = s["metrics"]["overall"]
-        print(f"  {s['id']:9} {s['status']:8} P={m['precision']} R={m['recall']} F1={m['f1']} FPR={m['fpr']} t={s['timing']['scan_seconds_median']}s")
+        print(f"  {s['id']:11} {s['status']:8} n={s['coverage']['cases']} P={m['precision']} R={m['recall']} F1={m['f1']} FPR={m['fpr']} t={s['timing']['scan_seconds_median']}s")
     print(f"wrote {out}")
     return 0 if overall_status == "complete" else 1
 
@@ -359,6 +386,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--scanner-path", action="append", help="NAME=PATH local executable (recorded as local-override)")
     r.add_argument("--scanner-commit", action="append", help="NAME=SHA source commit of a --scanner-path build that has no manifest entry")
     r.add_argument("--ruleset", action="append", help="NAME=PATH checkout of the scanner's pinned rule repository")
+    r.add_argument("--bytecode", help="compiled dataset for bytecode scanners: DIR with classes/ and classpath.txt")
     r.add_argument("--cache", default=".cache/artifacts")
     r.add_argument("--out", default="results/runs")
     r.add_argument("--threads", type=int, default=4)

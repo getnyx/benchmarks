@@ -16,6 +16,10 @@ Rules (also published in METHODOLOGY.md):
 * A suite whose scan failed, timed out or produced malformed output is not
   scored. Its cases are reported as ``ERROR`` and excluded from every rate, and
   the result says so: missing output is never read as "no findings".
+* Coverage: a scanner that only analyses some languages is scored only on cases
+  in those languages. Other cases are ``SKIP`` and are left out of its counts
+  (reported as ``skipped``), so a Python-only tool is not charged with misses
+  on Java files it never claims to read. Its row says how much it covered.
 * Undefined rates are ``None``, not 0: precision with no positive predictions,
   FPR with no safe cases, and so on.
 """
@@ -36,10 +40,13 @@ class Counts:
     tn: int = 0
     fn: int = 0
     errors: int = 0
+    skipped: int = 0
 
     def add(self, outcome: str) -> None:
         if outcome == "ERROR":
             self.errors += 1
+        elif outcome == "SKIP":
+            self.skipped += 1
         else:
             setattr(self, outcome.lower(), getattr(self, outcome.lower()) + 1)
 
@@ -62,6 +69,7 @@ class Counts:
             "tn": tn,
             "fn": fn,
             "errors": self.errors,
+            "skipped": self.skipped,
             "cases": tp + fp + tn + fn,
             "precision": r(precision),
             "recall": r(recall),
@@ -86,8 +94,17 @@ def _decide(case: Case, hits: list[Finding], mode: str) -> tuple[str, list[str]]
     return ("FP" if relevant else "TN"), rules
 
 
-def score_suite(cases: list[Case], findings: Iterable[Finding] | None, mode: str) -> tuple[list[dict], dict]:
-    """Score one suite. ``findings=None`` means the scan failed."""
+def covers(languages: tuple[str, ...] | None, case: Case) -> bool:
+    return languages is None or case.language in languages
+
+
+def score_suite(
+    cases: list[Case], findings: Iterable[Finding] | None, mode: str, languages: tuple[str, ...] | None = None
+) -> tuple[list[dict], dict]:
+    """Score one suite. ``findings=None`` means the scan failed.
+
+    ``languages`` is the scanner's coverage; cases outside it are ``SKIP``.
+    """
     by_path: dict[str, list[Finding]] = defaultdict(list)
     stats = {"findings_total": 0, "security_findings": 0, "unscored_findings": 0, "unclassified_on_cases": 0}
     case_paths = {c.path for c in cases}
@@ -105,6 +122,9 @@ def score_suite(cases: list[Case], findings: Iterable[Finding] | None, mode: str
                 stats["unscored_findings"] += 1
     outcomes = []
     for c in cases:
+        if not covers(languages, c):
+            outcomes.append({"case_id": c.case_id, "outcome": "SKIP", "file_outcome": "SKIP", "rules": []})
+            continue
         if findings is None:
             outcomes.append({"case_id": c.case_id, "outcome": "ERROR", "file_outcome": "ERROR", "rules": []})
             continue
@@ -127,9 +147,12 @@ def aggregate(cases: list[Case], outcomes: list[dict], key: str = "outcome") -> 
         by_cat[c.category or "safe-control"].add(o[key])
         by_lang[c.language].add(o[key])
         by_suite[c.suite].add(o[key])
+    # A group the scanner skipped entirely (a language it does not read) says
+    # nothing about it, so it is left out of the breakdowns.
+    seen = lambda d: {k: v.metrics() for k, v in sorted(d.items()) if v.skipped < sum((v.tp, v.fp, v.tn, v.fn, v.errors, v.skipped))}  # noqa: E731
     return {
         "overall": total.metrics(),
-        "by_category": {k: v.metrics() for k, v in sorted(by_cat.items())},
-        "by_language": {k: v.metrics() for k, v in sorted(by_lang.items())},
-        "by_suite": {k: v.metrics() for k, v in sorted(by_suite.items())},
+        "by_category": seen(by_cat),
+        "by_language": seen(by_lang),
+        "by_suite": seen(by_suite),
     }

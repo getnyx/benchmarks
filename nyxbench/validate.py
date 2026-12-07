@@ -13,7 +13,7 @@ from typing import Any
 RUN_STATUSES = {"complete", "partial"}
 SCANNER_STATUSES = {"ok", "partial", "failed"}
 FAILURE_STATUSES = {"failed", "timeout", "crashed", "malformed_output"}
-OUTCOMES = {"TP", "FP", "TN", "FN", "ERROR"}
+OUTCOMES = {"TP", "FP", "TN", "FN", "ERROR", "SKIP"}
 METRIC_KEYS = {"tp", "fp", "tn", "fn", "errors", "cases", "precision", "recall", "f1", "fpr", "youden_j"}
 
 
@@ -32,8 +32,9 @@ def _check_metrics(m: dict, where: str, problems: list[str]) -> None:
     if missing:
         problems.append(f"{where}: metrics missing {sorted(missing)}")
         return
-    for k in ("tp", "fp", "tn", "fn", "errors", "cases"):
-        if not isinstance(m[k], int) or m[k] < 0:
+    # "skipped" arrived with per-language coverage; older bundles omit it (= 0).
+    for k in ("tp", "fp", "tn", "fn", "errors", "skipped", "cases"):
+        if not isinstance(m.get(k, 0), int) or m.get(k, 0) < 0:
             problems.append(f"{where}: {k} must be a non-negative integer")
     if m["tp"] + m["fp"] + m["tn"] + m["fn"] != m["cases"]:
         problems.append(f"{where}: tp+fp+tn+fn != cases")
@@ -90,8 +91,11 @@ def validate_bundle(run: dict, cases: dict) -> list[str]:
         m = s.get("metrics", {})
         if "overall" in m:
             _check_metrics(m["overall"], f"{where} overall", problems)
-            if m["overall"]["cases"] + m["overall"]["errors"] != ds.get("case_count"):
-                problems.append(f"{where}: scored + errored cases != case_count")
+            o = m["overall"]
+            if o["cases"] + o["errors"] + o.get("skipped", 0) != ds.get("case_count"):
+                problems.append(f"{where}: scored + errored + skipped cases != case_count")
+            if o["cases"] + o["errors"] == 0:
+                problems.append(f"{where}: covers none of the dataset's cases")
         for group in ("by_category", "by_language", "by_suite"):
             for k, v in (m.get(group) or {}).items():
                 _check_metrics(v, f"{where} {group}.{k}", problems)
