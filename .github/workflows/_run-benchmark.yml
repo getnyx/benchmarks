@@ -1,0 +1,76 @@
+name: run-benchmark (reusable)
+
+# One job per dataset. Inside a job every scanner runs sequentially on the same
+# runner, so the scanners being compared share one machine and one moment.
+# The job is read-only and holds no secrets; its only output is the bundle
+# uploaded as an artifact. publish-results.yml decides what gets published.
+
+on:
+  workflow_call:
+    inputs:
+      channel: { type: string, required: true }
+      dataset: { type: string, required: true }
+      scanners: { type: string, required: false, default: "nyx,opengrep,semgrep" }
+      repeats: { type: string, required: false, default: "3" }
+
+permissions:
+  contents: read
+
+jobs:
+  bench:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      CHANNEL: ${{ inputs.channel }}
+      DATASET: ${{ inputs.dataset }}
+      SCANNERS: ${{ inputs.scanners }}
+      REPEATS: ${{ inputs.repeats }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Validate inputs
+        run: |
+          [[ "$CHANNEL" =~ ^(stable|nightly)$ ]] || exit 1
+          [[ "$DATASET" =~ ^(owasp-java|benchproctor-js-ts|nyx-corpus|cve-replay)$ ]] || exit 1
+          [[ "$SCANNERS" =~ ^(nyx|opengrep|semgrep)(,(nyx|opengrep|semgrep)){0,2}$ ]] || exit 1
+          [[ "$REPEATS" =~ ^[1-5]$ ]] || exit 1
+      - name: Fetch pinned dataset
+        run: scripts/fetch-dataset.sh dataset "$DATASET" .work/dataset
+      - name: Fetch pinned rulesets
+        run: |
+          for s in ${SCANNERS//,/ }; do
+            if [[ "$s" != nyx ]]; then scripts/fetch-dataset.sh ruleset "$s" ".work/rules/$s"; fi
+          done
+      - name: Drop scanners without a build on this channel
+        id: available
+        run: |
+          avail=$(python3 -I -c '
+          import json, os
+          ch = json.load(open("manifests/scanners.json"))["channels"][os.environ["CHANNEL"]]
+          want = os.environ["SCANNERS"].split(",")
+          print(",".join(s for s in want if ch.get(s)))')
+          echo "scanners=$avail" >> "$GITHUB_OUTPUT"
+          echo "Running: $avail"
+      - name: Run benchmark
+        env:
+          AVAILABLE: ${{ steps.available.outputs.scanners }}
+        run: |
+          rulesets=()
+          for s in ${AVAILABLE//,/ }; do
+            if [[ "$s" != nyx ]]; then rulesets+=(--ruleset "$s=.work/rules/$s"); fi
+          done
+          python3 -I -m nyxbench run --dataset "$DATASET" --dataset-root .work/dataset \
+            --channel "$CHANNEL" --scanners "$AVAILABLE" "${rulesets[@]}" \
+            --cache .work/cache --out bundles --threads 4 --repeats "$REPEATS" \
+            --timeout 5400 --runner-label github-hosted-ubuntu-24.04
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: bundle-${{ inputs.channel }}-${{ inputs.dataset }}
+          path: bundles/
+          if-no-files-found: ignore
+          retention-days: 90

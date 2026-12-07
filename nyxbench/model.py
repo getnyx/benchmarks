@@ -69,8 +69,8 @@ def rel_posix(path: str, root: str) -> str:
     """Return ``path`` relative to ``root`` as POSIX, tolerating relative input.
 
     Findings may carry absolute paths, paths relative to the scan root, or
-    ``file://`` URIs. Anything that resolves outside the root is returned
-    unchanged (prefixed with ``../``) so it can never match a case file.
+    ``file://`` URIs. A path outside the root stays absolute (or keeps its
+    ``..`` segments), so it can never equal a case file's relative path.
     """
     p = path
     if p.startswith("file://"):

@@ -1,0 +1,66 @@
+name: publish-results
+
+# Trusted publication. Runs after a benchmark workflow on main finishes, takes
+# the bundles it uploaded, validates them, commits them to results/, uploads
+# them to R2 and tells the website. It never runs scanner or dataset code.
+
+on:
+  workflow_run:
+    workflows: [benchmark-stable, benchmark-nightly, reproduce-benchmark]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-results
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event.workflow_run.event != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write # commit results/
+      actions: read # download the run's artifacts
+    environment: results-publication # secrets live only in this environment
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: bundle-*
+          path: incoming/
+          merge-multiple: true
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - name: Validate and stage bundles
+        env:
+          SOURCE_RUN_URL: ${{ github.event.workflow_run.html_url }}
+        run: python3 -I scripts/stage_bundles.py incoming results/runs
+      - name: Rebuild index
+        run: python3 -I -m nyxbench index --results results
+      - name: Commit results
+        env:
+          SOURCE_RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          git config user.name "nyxbench-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "Publish benchmark results from run $SOURCE_RUN_ID"
+          git push
+      - name: Upload to R2
+        if: vars.R2_PUBLISH == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_R2_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: python3 -I scripts/upload_r2.py results "$R2_BUCKET"
+      - name: Notify website
+        if: vars.WEBSITE_INGEST_URL != ''
+        env:
+          INGEST_URL: ${{ vars.WEBSITE_INGEST_URL }}
+          INGEST_SECRET: ${{ secrets.BENCHMARK_INGEST_SECRET }}
+        run: python3 -I scripts/notify_website.py results/index.json

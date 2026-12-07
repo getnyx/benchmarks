@@ -1,0 +1,58 @@
+{
+  "schema_version": "1",
+  "note": "Only these repositories, at exactly these commits, can be scanned by demo-scan.yml. Each one is an intentionally vulnerable training application published for this purpose. Adding a target is a reviewed pull request: pin a full commit SHA, record the licence, and keep the size limit.",
+  "limits": {
+    "max_checkout_mb": 80,
+    "max_files": 20000,
+    "max_result_mb": 8,
+    "max_findings": 2000,
+    "scan_timeout_minutes": 10
+  },
+  "targets": [
+    {
+      "id": "juice-shop",
+      "title": "OWASP Juice Shop",
+      "repository": "juice-shop/juice-shop",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "license": "MIT",
+      "languages": ["typescript", "javascript"],
+      "description": "Modern insecure web shop (Angular front end, Express back end) used for security training."
+    },
+    {
+      "id": "nodegoat",
+      "title": "OWASP NodeGoat",
+      "repository": "OWASP/NodeGoat",
+      "commit": "c5cb68a7084e4ae7dcc60e6a98768720a81841e8",
+      "license": "Apache-2.0",
+      "languages": ["javascript"],
+      "description": "Node.js and Express application built to teach the OWASP Top 10."
+    },
+    {
+      "id": "webgoat",
+      "title": "OWASP WebGoat",
+      "repository": "WebGoat/WebGoat",
+      "commit": "4d14daaedcb15cfcc85d3987e0e4a5512dc04da2",
+      "license": "GPL-2.0-or-later",
+      "languages": ["java"],
+      "description": "Spring Boot lessons that demonstrate common Java web vulnerabilities."
+    },
+    {
+      "id": "pygoat",
+      "title": "PyGoat",
+      "repository": "adeyosemanputra/pygoat",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "license": "MIT",
+      "languages": ["python"],
+      "description": "Intentionally vulnerable Django application covering the OWASP Top 10."
+    },
+    {
+      "id": "dvwa",
+      "title": "Damn Vulnerable Web Application",
+      "repository": "digininja/DVWA",
+      "commit": "502ac150ce37c20ca6e04cab7c5ca959f315f2d0",
+      "license": "GPL-3.0",
+      "languages": ["php"],
+      "description": "Classic PHP and MySQL application with vulnerabilities at several difficulty levels."
+    }
+  ]
+}

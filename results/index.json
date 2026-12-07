@@ -1,0 +1,333 @@
+{
+ "schema_version": "1",
+ "runs": [
+  {
+   "run_id": "20261207-171533-stable-nyx-corpus-305ed3c3",
+   "created_at": "2026-12-07T17:15:33Z",
+   "channel": "stable",
+   "status": "complete",
+   "label": "Local reference run in the development container; timings are indicative only",
+   "runner": "local-dev-container",
+   "dataset": {
+    "id": "nyx-corpus",
+    "title": "Nyx first-party corpus",
+    "first_party": true,
+    "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28",
+    "version": "master@2026-12-06",
+    "case_count": 1141,
+    "scoring_mode": "file"
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "status": "ok",
+     "metrics": {
+      "tp": 581,
+      "fp": 6,
+      "tn": 542,
+      "fn": 12,
+      "errors": 0,
+      "cases": 1141,
+      "precision": 0.9898,
+      "recall": 0.9798,
+      "f1": 0.9847,
+      "fpr": 0.0109,
+      "youden_j": 0.9688
+     },
+     "scan_seconds_median": 2.022,
+     "peak_rss_bytes": 204124160
+    },
+    {
+     "id": "opengrep",
+     "name": "OpenGrep",
+     "version": "2.1.0",
+     "status": "ok",
+     "metrics": {
+      "tp": 287,
+      "fp": 162,
+      "tn": 386,
+      "fn": 306,
+      "errors": 0,
+      "cases": 1141,
+      "precision": 0.6392,
+      "recall": 0.484,
+      "f1": 0.5509,
+      "fpr": 0.2956,
+      "youden_j": 0.1884
+     },
+     "scan_seconds_median": 14.583,
+     "peak_rss_bytes": 409903104
+    },
+    {
+     "id": "semgrep",
+     "name": "Semgrep CE",
+     "version": "1.188.0",
+     "status": "ok",
+     "metrics": {
+      "tp": 287,
+      "fp": 162,
+      "tn": 386,
+      "fn": 306,
+      "errors": 0,
+      "cases": 1141,
+      "precision": 0.6392,
+      "recall": 0.484,
+      "f1": 0.5509,
+      "fpr": 0.2956,
+      "youden_j": 0.1884
+     },
+     "scan_seconds_median": 33.575,
+     "peak_rss_bytes": 312197120
+    }
+   ]
+  },
+  {
+   "run_id": "20261207-170719-stable-owasp-java-944a9300",
+   "created_at": "2026-12-07T17:07:19Z",
+   "channel": "stable",
+   "status": "complete",
+   "label": "Local reference run in the development container; timings are indicative only",
+   "runner": "local-dev-container",
+   "dataset": {
+    "id": "owasp-java",
+    "title": "OWASP Benchmark for Java v1.2",
+    "first_party": false,
+    "commit": "cf1a3e951c25e07dee587d5d6f5474f22f81928c",
+    "version": "1.2",
+    "case_count": 2740,
+    "scoring_mode": "class"
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "status": "ok",
+     "metrics": {
+      "tp": 838,
+      "fp": 240,
+      "tn": 1085,
+      "fn": 577,
+      "errors": 0,
+      "cases": 2740,
+      "precision": 0.7774,
+      "recall": 0.5922,
+      "f1": 0.6723,
+      "fpr": 0.1811,
+      "youden_j": 0.4111
+     },
+     "scan_seconds_median": 17.675,
+     "peak_rss_bytes": 1264803840
+    },
+    {
+     "id": "opengrep",
+     "name": "OpenGrep",
+     "version": "2.1.0",
+     "status": "ok",
+     "metrics": {
+      "tp": 1145,
+      "fp": 511,
+      "tn": 814,
+      "fn": 270,
+      "errors": 0,
+      "cases": 2740,
+      "precision": 0.6914,
+      "recall": 0.8092,
+      "f1": 0.7457,
+      "fpr": 0.3857,
+      "youden_j": 0.4235
+     },
+     "scan_seconds_median": 40.376,
+     "peak_rss_bytes": 346075136
+    },
+    {
+     "id": "semgrep",
+     "name": "Semgrep CE",
+     "version": "1.188.0",
+     "status": "ok",
+     "metrics": {
+      "tp": 1118,
+      "fp": 552,
+      "tn": 773,
+      "fn": 297,
+      "errors": 0,
+      "cases": 2740,
+      "precision": 0.6695,
+      "recall": 0.7901,
+      "f1": 0.7248,
+      "fpr": 0.4166,
+      "youden_j": 0.3735
+     },
+     "scan_seconds_median": 62.575,
+     "peak_rss_bytes": 515571712
+    }
+   ]
+  },
+  {
+   "run_id": "20261207-170336-stable-cve-replay-cf095285",
+   "created_at": "2026-12-07T17:03:36Z",
+   "channel": "stable",
+   "status": "complete",
+   "label": "Local reference run in the development container; timings are indicative only",
+   "runner": "local-dev-container",
+   "dataset": {
+    "id": "cve-replay",
+    "title": "CVE replay pairs (first-party reductions)",
+    "first_party": true,
+    "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28",
+    "version": "master@2026-12-06",
+    "case_count": 146,
+    "scoring_mode": "file"
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "status": "ok",
+     "metrics": {
+      "tp": 78,
+      "fp": 0,
+      "tn": 68,
+      "fn": 0,
+      "errors": 0,
+      "cases": 146,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "youden_j": 1.0
+     },
+     "scan_seconds_median": 0.992,
+     "peak_rss_bytes": 94588928
+    },
+    {
+     "id": "opengrep",
+     "name": "OpenGrep",
+     "version": "2.1.0",
+     "status": "ok",
+     "metrics": {
+      "tp": 37,
+      "fp": 18,
+      "tn": 50,
+      "fn": 41,
+      "errors": 0,
+      "cases": 146,
+      "precision": 0.6727,
+      "recall": 0.4744,
+      "f1": 0.5564,
+      "fpr": 0.2647,
+      "youden_j": 0.2097
+     },
+     "scan_seconds_median": 2.924,
+     "peak_rss_bytes": 389308416
+    },
+    {
+     "id": "semgrep",
+     "name": "Semgrep CE",
+     "version": "1.188.0",
+     "status": "ok",
+     "metrics": {
+      "tp": 37,
+      "fp": 18,
+      "tn": 50,
+      "fn": 41,
+      "errors": 0,
+      "cases": 146,
+      "precision": 0.6727,
+      "recall": 0.4744,
+      "f1": 0.5564,
+      "fpr": 0.2647,
+      "youden_j": 0.2097
+     },
+     "scan_seconds_median": 37.126,
+     "peak_rss_bytes": 275087360
+    }
+   ]
+  },
+  {
+   "run_id": "20261207-165530-stable-benchproctor-js-ts-2b3d358e",
+   "created_at": "2026-12-07T16:55:30Z",
+   "channel": "stable",
+   "status": "complete",
+   "label": "Local reference run in the development container; timings are indicative only",
+   "runner": "local-dev-container",
+   "dataset": {
+    "id": "benchproctor-js-ts",
+    "title": "BenchProctor 2026.12.01 (JavaScript and TypeScript)",
+    "first_party": false,
+    "commit": "1861ecbdf1d70f8f0d09174bf05c34b088499c39",
+    "version": "2026.12.01",
+    "case_count": 2880,
+    "scoring_mode": "class"
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "status": "ok",
+     "metrics": {
+      "tp": 458,
+      "fp": 226,
+      "tn": 1214,
+      "fn": 982,
+      "errors": 0,
+      "cases": 2880,
+      "precision": 0.6696,
+      "recall": 0.3181,
+      "f1": 0.4313,
+      "fpr": 0.1569,
+      "youden_j": 0.1611
+     },
+     "scan_seconds_median": 6.832,
+     "peak_rss_bytes": 147038208
+    },
+    {
+     "id": "opengrep",
+     "name": "OpenGrep",
+     "version": "2.1.0",
+     "status": "ok",
+     "metrics": {
+      "tp": 291,
+      "fp": 196,
+      "tn": 1244,
+      "fn": 1149,
+      "errors": 0,
+      "cases": 2880,
+      "precision": 0.5975,
+      "recall": 0.2021,
+      "f1": 0.302,
+      "fpr": 0.1361,
+      "youden_j": 0.066
+     },
+     "scan_seconds_median": 35.406,
+     "peak_rss_bytes": 284205056
+    },
+    {
+     "id": "semgrep",
+     "name": "Semgrep CE",
+     "version": "1.188.0",
+     "status": "ok",
+     "metrics": {
+      "tp": 291,
+      "fp": 196,
+      "tn": 1244,
+      "fn": 1149,
+      "errors": 0,
+      "cases": 2880,
+      "precision": 0.5975,
+      "recall": 0.2021,
+      "f1": 0.302,
+      "fpr": 0.1361,
+      "youden_j": 0.066
+     },
+     "scan_seconds_median": 85.338,
+     "peak_rss_bytes": 224825344
+    }
+   ]
+  }
+ ]
+}

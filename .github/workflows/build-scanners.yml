@@ -1,0 +1,87 @@
+name: build-scanners
+
+# Build or fetch candidate scanner versions, smoke-test them, and only then
+# promote them into manifests/scanners.json.
+#
+# Trust boundary: the `build` job compiles untrusted upstream source. It has a
+# read-only token, no secrets, and its output is just files plus checksums.
+# The `promote` job is the only job that can write; it never executes anything
+# the build job produced. It re-hashes the files and updates the manifest.
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidates_run_id:
+        description: "resolve-versions run id that produced candidates.json"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-scanners
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      actions: read # download the candidates artifact
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate input
+        env:
+          RUN_ID: ${{ inputs.candidates_run_id }}
+        run: '[[ "$RUN_ID" =~ ^[0-9]{1,20}$ ]] || { echo "bad run id"; exit 1; }'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: candidates
+          run-id: ${{ inputs.candidates_run_id }}
+          github-token: ${{ github.token }}
+      - name: Fetch stable releases and verify upstream checksums
+        run: python3 -I scripts/build_candidates.py stable candidates.json out/
+      - name: Build nightly Nyx from source (no network after fetch, no secrets)
+        run: python3 -I scripts/build_candidates.py nightly candidates.json out/
+      - name: Smoke test
+        run: python3 -I scripts/build_candidates.py smoke candidates.json out/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: scanner-builds
+          path: out/
+          retention-days: 30
+
+  promote:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write # commit the manifest and publish nightly builds as a release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: scanner-builds
+          path: out/
+      - name: Re-hash and update the manifest (never executes the builds)
+        run: python3 -I scripts/build_candidates.py promote out/promote.json manifests/scanners.json
+      - name: Publish nightly Nyx build with source reference
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ -f out/nightly/nyx/nyx.zip ]]; then
+            tag="nyx-nightly-$(jq -r .nightly.nyx.commit out/promote.json | cut -c1-12)"
+            gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" out/nightly/nyx/nyx.zip out/nightly/nyx/SOURCE.txt \
+              --prerelease --title "$tag" --notes-file out/nightly/nyx/SOURCE.txt
+          fi
+      - name: Commit manifest
+        run: |
+          git config user.name "nyxbench-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifests/scanners.json
+          git diff --cached --quiet || git commit -m "Update scanner manifest" && git push

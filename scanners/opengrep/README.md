@@ -1,0 +1,11 @@
+# OpenGrep adapter
+
+* Code: `nyxbench/adapters/semgrep_family.py` (`OpenGrepAdapter`)
+* Build: the official `v2.1.0` release binary `opengrep_linux_x86`, verified by
+  SHA-256.
+* Rules: `opengrep/opengrep-rules` at a pinned commit (LGPL-2.1 with Commons
+  Clause). Fetched at run time, never redistributed.
+* Invocation: `opengrep scan --json --output F --jobs N --timeout 30
+  --no-git-ignore --config <rule dirs> <root>`. OpenGrep has no `--metrics` flag.
+* Security findings: `metadata.category == "security"`. Classes come from
+  `metadata.cwe`.

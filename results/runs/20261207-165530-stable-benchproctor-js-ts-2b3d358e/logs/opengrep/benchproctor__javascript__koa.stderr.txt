@@ -1,0 +1,12 @@
+warning  interfile mode not enabled: 10 interfile rules run per file only:
+         home.user.ref.rules.opengrep-rules.javascript.browser.security.js-open-redirect
+         home.user.ref.rules.opengrep-rules.javascript.express.security.audit.express-libxml-noent
+         home.user.ref.rules.opengrep-rules.javascript.express.security.audit.express-third-party-object-deserialization
+         home.user.ref.rules.opengrep-rules.javascript.express.security.audit.res-render-injection
+         home.user.ref.rules.opengrep-rules.javascript.express.security.audit.xss.direct-response-write
+         and 5 more, see --verbose
+hint     use --enable-interfile for cross-file analysis
+
+366 files · 182 rules
+
+160 findings in 90 files

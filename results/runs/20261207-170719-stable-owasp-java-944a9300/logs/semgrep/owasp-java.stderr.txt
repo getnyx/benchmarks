@@ -1,0 +1,24 @@
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 2766 files with 130 Code rules:
+                                                                                                                        
+  Language      Rules   Files          Origin   Rules                                                                   
+ ─────────────────────────────        ────────────────                                                                  
+  java            112    2766          Custom     130                                                                   
+  <multilang>       1    2766                                                                                           
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 2570 (2570 blocking)
+ • Rules run: 113
+ • Targets scanned: 2766
+ • Parsed lines: ~100.0%
+ • No ignore information available
+Ran 113 rules on 2766 files: 2570 findings.
