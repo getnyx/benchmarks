@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "datasets": {
+    "owasp-java": {"repo": "OWASP-Benchmark/BenchmarkJava", "commit": "cf1a3e951c25e07dee587d5d6f5474f22f81928c", "version": "1.2", "license": "GPL-2.0"},
+    "benchproctor-js-ts": {"repo": "TheAuditorTool/BenchProctor", "commit": "1861ecbdf1d70f8f0d09174bf05c34b088499c39", "version": "2026.12.01", "license": "Apache-2.0", "checksums": "Benchmarks/SHASUMS256.txt"},
+    "nyx-corpus": {"repo": "getnyx/nyx", "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28", "version": "master@2026-12-06", "license": "GPL-3.0-or-later", "sparse": ["tests/benchmark"]},
+    "cve-replay": {"repo": "getnyx/nyx", "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28", "version": "master@2026-12-06", "license": "per-advisory", "sparse": ["tests/benchmark"]}
+  }
+}

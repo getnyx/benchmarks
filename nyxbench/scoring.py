@@ -1,0 +1,135 @@
+"""Score normalized findings against ground truth.
+
+Rules (also published in METHODOLOGY.md):
+
+* Only findings the scanner marks as security findings are scored.
+* A finding belongs to a case when its path equals the case file's path,
+  relative to the suite's scan root. Findings on other files (helpers,
+  libraries, fixtures) are counted as ``unscored_findings`` and do not affect
+  any metric.
+* Duplicates: a case is one decision. Ten findings on one file count once.
+* ``class`` mode: a vulnerable case is a TP when a finding on its file names the
+  case's class; otherwise FN. A safe case is an FP when a finding on its file
+  names the case's class; otherwise TN. A finding that names no class can
+  never be a TP in this mode.
+* ``file`` mode: any security finding on the file decides the case.
+* A suite whose scan failed, timed out or produced malformed output is not
+  scored. Its cases are reported as ``ERROR`` and excluded from every rate, and
+  the result says so: missing output is never read as "no findings".
+* Undefined rates are ``None``, not 0: precision with no positive predictions,
+  FPR with no safe cases, and so on.
+"""
+
+from __future__ import annotations
+
+from collections import defaultdict
+from dataclasses import dataclass
+from typing import Iterable
+
+from .model import Case, Finding
+
+
+@dataclass
+class Counts:
+    tp: int = 0
+    fp: int = 0
+    tn: int = 0
+    fn: int = 0
+    errors: int = 0
+
+    def add(self, outcome: str) -> None:
+        if outcome == "ERROR":
+            self.errors += 1
+        else:
+            setattr(self, outcome.lower(), getattr(self, outcome.lower()) + 1)
+
+    def metrics(self) -> dict:
+        tp, fp, tn, fn = self.tp, self.fp, self.tn, self.fn
+        precision = tp / (tp + fp) if tp + fp else None
+        recall = tp / (tp + fn) if tp + fn else None
+        if precision is None or recall is None:
+            f1 = None
+        elif precision + recall == 0:
+            f1 = 0.0
+        else:
+            f1 = 2 * precision * recall / (precision + recall)
+        fpr = fp / (fp + tn) if fp + tn else None
+        youden = (recall - fpr) if recall is not None and fpr is not None else None
+        r = lambda x: None if x is None else round(x, 4)  # noqa: E731
+        return {
+            "tp": tp,
+            "fp": fp,
+            "tn": tn,
+            "fn": fn,
+            "errors": self.errors,
+            "cases": tp + fp + tn + fn,
+            "precision": r(precision),
+            "recall": r(recall),
+            "f1": r(f1),
+            "fpr": r(fpr),
+            "youden_j": r(youden),
+        }
+
+
+def _decide(case: Case, hits: list[Finding], mode: str) -> tuple[str, list[str]]:
+    if mode == "class":
+        if case.category is None:
+            raise ValueError(f"class mode needs a category on case {case.case_id}")
+        relevant = [f for f in hits if case.category in f.classes]
+    elif mode == "file":
+        relevant = hits
+    else:
+        raise ValueError(f"unknown scoring mode {mode!r}")
+    rules = sorted({f.rule_id for f in relevant})
+    if case.vulnerable:
+        return ("TP" if relevant else "FN"), rules
+    return ("FP" if relevant else "TN"), rules
+
+
+def score_suite(cases: list[Case], findings: Iterable[Finding] | None, mode: str) -> tuple[list[dict], dict]:
+    """Score one suite. ``findings=None`` means the scan failed."""
+    by_path: dict[str, list[Finding]] = defaultdict(list)
+    stats = {"findings_total": 0, "security_findings": 0, "unscored_findings": 0, "unclassified_on_cases": 0}
+    case_paths = {c.path for c in cases}
+    if findings is not None:
+        for f in findings:
+            stats["findings_total"] += 1
+            if not f.security:
+                continue
+            stats["security_findings"] += 1
+            if f.path in case_paths:
+                by_path[f.path].append(f)
+                if not f.classes:
+                    stats["unclassified_on_cases"] += 1
+            else:
+                stats["unscored_findings"] += 1
+    outcomes = []
+    for c in cases:
+        if findings is None:
+            outcomes.append({"case_id": c.case_id, "outcome": "ERROR", "file_outcome": "ERROR", "rules": []})
+            continue
+        hits = by_path.get(c.path, [])
+        outcome, rules = _decide(c, hits, mode)
+        file_outcome, _ = _decide(c, hits, "file")
+        outcomes.append({"case_id": c.case_id, "outcome": outcome, "file_outcome": file_outcome, "rules": rules[:5]})
+    return outcomes, stats
+
+
+def aggregate(cases: list[Case], outcomes: list[dict], key: str = "outcome") -> dict:
+    total = Counts()
+    by_cat: dict[str, Counts] = defaultdict(Counts)
+    by_lang: dict[str, Counts] = defaultdict(Counts)
+    by_suite: dict[str, Counts] = defaultdict(Counts)
+    index = {c.case_id: c for c in cases}
+    for o in outcomes:
+        c = index[o["case_id"]]
+        total.add(o[key])
+        by_cat[c.category or "safe-control"].add(o[key])
+        by_lang[c.language].add(o[key])
+        by_suite[c.suite].add(o[key])
+    return {
+        "overall": total.metrics(),
+        "by_category": {k: v.metrics() for k, v in sorted(by_cat.items())},
+        "by_language": {k: v.metrics() for k, v in sorted(by_lang.items())},
+        "by_suite": {k: v.metrics() for k, v in sorted(by_suite.items())},
+    }

@@ -1,0 +1,53 @@
+{
+  "schema_version": "1",
+  "updated_at": "2026-12-07T17:00:00Z",
+  "notes": "Pinned scanner builds per channel. Only resolve-versions.yml + build-scanners.yml update this file, and only after smoke tests pass. Artifacts are fetched from their upstream sources; this repository does not redistribute scanner binaries or rules.",
+  "channels": {
+    "stable": {
+      "nyx": {
+        "version": "0.9.0",
+        "commit": "9514f7a5f5024d55e69108b9e133c09c6d22c571",
+        "source": {
+          "type": "github-release",
+          "repo": "getnyx/nyx",
+          "tag": "v0.9.0",
+          "assets": {
+            "linux-x86_64": {"name": "nyx-x86_64-unknown-linux-gnu.zip", "sha256": "92c7c4f694db3a52aa9f5d817b20f6502d7bab68298fa4c50ad685bdb0371ce8", "member": "nyx"}
+          }
+        },
+        "ruleset": {"id": "nyx-builtin", "version": "0.9.0", "note": "Rules are compiled into the binary; the ruleset digest is the binary digest."}
+      },
+      "opengrep": {
+        "version": "2.1.0",
+        "commit": "68a00d2db5c33efc871c59524053887280f2cd7c",
+        "source": {
+          "type": "github-release",
+          "repo": "opengrep/opengrep",
+          "tag": "v2.1.0",
+          "assets": {
+            "linux-x86_64": {"name": "opengrep_linux_x86", "sha256": "d6a68a84c01a3d8ee933f60847decf1b4d0fd7791a26833b32b95922baf28974"}
+          }
+        },
+        "ruleset": {"id": "opengrep-rules", "repo": "opengrep/opengrep-rules", "commit": "f1d2b562b414783763fd02a6ed2736eaed622efa", "license": "LGPL-2.1 with Commons Clause"}
+      },
+      "semgrep": {
+        "version": "1.188.0",
+        "commit": "009c04115dde67c5ebc25d35e19a00507067b7f2",
+        "source": {
+          "type": "pypi",
+          "package": "semgrep",
+          "version": "1.188.0",
+          "assets": {
+            "linux-x86_64": {"name": "semgrep-1.188.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl", "sha256": "3f735055464fd2d3737b479d4e965d47e93803c59c872678efce552e84c69d9f"}
+          }
+        },
+        "ruleset": {"id": "semgrep-rules", "repo": "semgrep/semgrep-rules", "commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4", "license": "Semgrep Rules License v1.0"}
+      }
+    },
+    "nightly": {
+      "nyx": null,
+      "opengrep": null,
+      "semgrep": null
+    }
+  }
+}
