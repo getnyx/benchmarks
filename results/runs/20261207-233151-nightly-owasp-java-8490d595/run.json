@@ -1,0 +1,368 @@
+{
+ "schema_version": "1",
+ "run_id": "20261207-233151-nightly-owasp-java-8490d595",
+ "created_at": "2026-12-07T23:31:51Z",
+ "channel": "nightly",
+ "status": "complete",
+ "label": "Local reference run in the development container; Nyx built from master at 4cc338c; timings are indicative only",
+ "harness": {
+  "version": "0.2.0",
+  "commit": "b65adfabfc2efbc26ab34a95b354b7c466f4aca7"
+ },
+ "cache_key": "sha256:8490d595dddab5964cf5961d1ef8803febb79907552de37ddb7e164ad8b63d1d",
+ "environment": {
+  "runner": "local-dev-container",
+  "os": "Linux",
+  "os_release": "6.18.44-fc-v1300",
+  "distro": "Ubuntu 24.04.5 LTS",
+  "arch": "x86_64",
+  "cpu_model": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "logical_cpus": 4,
+  "cpus_available": 4,
+  "memory_bytes": 16868765696,
+  "python": "3.13.18",
+  "github_run_url": null,
+  "runner_image": null
+ },
+ "dataset": {
+  "id": "owasp-java",
+  "title": "OWASP Benchmark for Java v1.2",
+  "upstream": "https://github.com/OWASP-Benchmark/BenchmarkJava",
+  "license": "GPL-2.0",
+  "first_party": false,
+  "languages": [
+   "java"
+  ],
+  "scoring_mode": "class",
+  "scoring": "Per test case. A case is detected when a security finding on its file names the case's class (via its CWE family). A safe case is a false positive when a finding on its file names the case's class. Findings on helper files outside testcode/ are not scored.",
+  "description": "2,740 Java servlet test cases across 11 weakness classes, 1,415 vulnerable and 1,325 safe, from the OWASP Benchmark project's expectedresults-1.2.csv.",
+  "commit": "cf1a3e951c25e07dee587d5d6f5474f22f81928c",
+  "version": "1.2",
+  "pinned": true,
+  "case_count": 2740,
+  "vulnerable": 1415,
+  "safe": 1325,
+  "staging_seconds": 0.737,
+  "suites": [
+   {
+    "id": "owasp-java",
+    "language": "java",
+    "cases": 2740,
+    "classes": [
+     "cmdi",
+     "ldapi",
+     "path_traversal",
+     "securecookie",
+     "sqli",
+     "trustbound",
+     "weakcipher",
+     "weakhash",
+     "weakrand",
+     "xpathi",
+     "xss"
+    ]
+   }
+  ]
+ },
+ "measurement": {
+  "repeats": 3,
+  "threads": 4,
+  "timeout_seconds": 2400.0,
+  "sequential": true,
+  "scan_kind": "cold",
+  "notes": "Scanners run one at a time on the same machine with no other benchmark work. Scan time excludes install and dataset staging. Accuracy comes from the first repeat; later repeats only add timing samples and a determinism check."
+ },
+ "scanners": [
+  {
+   "id": "nyx",
+   "name": "Nyx",
+   "homepage": "https://github.com/getnyx/nyx",
+   "license": "GPL-3.0-or-later",
+   "version": "0.9.0",
+   "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28",
+   "channel": "nightly",
+   "artifact": {
+    "source": "local-override",
+    "sha256": "sha256:4cefa177deac7327921a5e7a4e261e75e56cfdb2afedfe85d6e7f5fb18113e65",
+    "install_seconds": 0.159
+   },
+   "coverage": {
+    "languages": null,
+    "cases": 2740,
+    "of": 2740
+   },
+   "ruleset": {
+    "id": "nyx-builtin",
+    "version": "0.9.0",
+    "digest": "sha256:4cefa177deac7327921a5e7a4e261e75e56cfdb2afedfe85d6e7f5fb18113e65",
+    "source": "built-in"
+   },
+   "config": {
+    "args": [
+     "--format",
+     "json",
+     "--quiet",
+     "--no-verify",
+     "--all",
+     "--index",
+     "off"
+    ],
+    "threads": 4,
+    "engine_profile": "default (balanced)",
+    "notes": "--all turns off Nyx's display budgets, which by default hide LOW findings past 20 and roll up repeats; Semgrep and OpenGrep have no such caps.",
+    "ruleset": "built-in",
+    "digest": "sha256:95b436c7ea710ee5bf49929a0d97261e9a5d4bc31bf9665d6eabeb7877d67c3f"
+   },
+   "status": "ok",
+   "failures": [],
+   "timing": {
+    "scan_seconds_median": 13.669,
+    "scan_seconds_min": 13.462,
+    "scan_seconds_max": 14.051,
+    "scan_seconds_stdev": 0.299,
+    "samples": [
+     14.051,
+     13.669,
+     13.462
+    ],
+    "user_cpu_seconds": 37.292,
+    "system_cpu_seconds": 0.897
+   },
+   "memory": {
+    "peak_rss_bytes": 1404731392,
+    "peak_tree_rss_bytes": 1405161472
+   },
+   "findings": {
+    "findings_total": 1639,
+    "security_findings": 1639,
+    "unscored_findings": 9,
+    "unclassified_on_cases": 0
+   },
+   "deterministic": true,
+   "metrics": {
+    "overall": {
+     "tp": 1154,
+     "fp": 107,
+     "tn": 1218,
+     "fn": 261,
+     "errors": 0,
+     "skipped": 0,
+     "cases": 2740,
+     "precision": 0.9151,
+     "recall": 0.8155,
+     "f1": 0.8625,
+     "fpr": 0.0808,
+     "youden_j": 0.7348
+    },
+    "by_category": {
+     "cmdi": {
+      "tp": 126,
+      "fp": 0,
+      "tn": 125,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 251,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "youden_j": 1.0
+     },
+     "ldapi": {
+      "tp": 27,
+      "fp": 32,
+      "tn": 0,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 59,
+      "precision": 0.4576,
+      "recall": 1.0,
+      "f1": 0.6279,
+      "fpr": 1.0,
+      "youden_j": 0.0
+     },
+     "path_traversal": {
+      "tp": 117,
+      "fp": 0,
+      "tn": 135,
+      "fn": 16,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 268,
+      "precision": 1.0,
+      "recall": 0.8797,
+      "f1": 0.936,
+      "fpr": 0.0,
+      "youden_j": 0.8797
+     },
+     "securecookie": {
+      "tp": 36,
+      "fp": 0,
+      "tn": 31,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 67,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "youden_j": 1.0
+     },
+     "sqli": {
+      "tp": 272,
+      "fp": 75,
+      "tn": 157,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 504,
+      "precision": 0.7839,
+      "recall": 1.0,
+      "f1": 0.8788,
+      "fpr": 0.3233,
+      "youden_j": 0.6767
+     },
+     "trustbound": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 43,
+      "fn": 83,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 126,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "weakcipher": {
+      "tp": 97,
+      "fp": 0,
+      "tn": 116,
+      "fn": 33,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 246,
+      "precision": 1.0,
+      "recall": 0.7462,
+      "f1": 0.8546,
+      "fpr": 0.0,
+      "youden_j": 0.7462
+     },
+     "weakhash": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 107,
+      "fn": 129,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 236,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "weakrand": {
+      "tp": 218,
+      "fp": 0,
+      "tn": 275,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 493,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "youden_j": 1.0
+     },
+     "xpathi": {
+      "tp": 15,
+      "fp": 0,
+      "tn": 20,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 35,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "youden_j": 1.0
+     },
+     "xss": {
+      "tp": 246,
+      "fp": 0,
+      "tn": 209,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 455,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "youden_j": 1.0
+     }
+    },
+    "by_language": {
+     "java": {
+      "tp": 1154,
+      "fp": 107,
+      "tn": 1218,
+      "fn": 261,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2740,
+      "precision": 0.9151,
+      "recall": 0.8155,
+      "f1": 0.8625,
+      "fpr": 0.0808,
+      "youden_j": 0.7348
+     }
+    },
+    "by_suite": {
+     "owasp-java": {
+      "tp": 1154,
+      "fp": 107,
+      "tn": 1218,
+      "fn": 261,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2740,
+      "precision": 0.9151,
+      "recall": 0.8155,
+      "f1": 0.8625,
+      "fpr": 0.0808,
+      "youden_j": 0.7348
+     }
+    }
+   },
+   "file_level_metrics": {
+    "tp": 1243,
+    "fp": 204,
+    "tn": 1121,
+    "fn": 172,
+    "errors": 0,
+    "skipped": 0,
+    "cases": 2740,
+    "precision": 0.859,
+    "recall": 0.8784,
+    "f1": 0.8686,
+    "fpr": 0.154,
+    "youden_j": 0.7245
+   }
+  }
+ ],
+ "files": {
+  "cases": "cases.json",
+  "findings": {
+   "nyx": "findings/nyx.json.gz"
+  }
+ }
+}

@@ -2,6 +2,2452 @@
  "schema_version": "1",
  "runs": [
   {
+   "run_id": "20261207-234229-stable-cve-replay-f07b685a",
+   "created_at": "2026-12-07T23:42:29Z",
+   "channel": "stable",
+   "status": "complete",
+   "label": "Local reference run in the development container; timings are indicative only",
+   "runner": "local-dev-container",
+   "dataset": {
+    "id": "cve-replay",
+    "title": "CVE replay pairs (first-party reductions)",
+    "first_party": true,
+    "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28",
+    "version": "master@2026-12-06",
+    "case_count": 146,
+    "scoring_mode": "file",
+    "vulnerable": 78,
+    "safe": 68
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "commit": "9514f7a5f5024d55e69108b9e133c09c6d22c571",
+     "status": "ok",
+     "metrics": {
+      "tp": 78,
+      "fp": 0,
+      "tn": 68,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 146,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "youden_j": 1.0
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 146,
+      "of": 146
+     },
+     "scan_seconds_median": 0.901,
+     "peak_rss_bytes": 91529216
+    },
+    {
+     "id": "opengrep",
+     "name": "OpenGrep",
+     "version": "2.1.0",
+     "commit": "68a00d2db5c33efc871c59524053887280f2cd7c",
+     "status": "ok",
+     "metrics": {
+      "tp": 37,
+      "fp": 18,
+      "tn": 50,
+      "fn": 41,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 146,
+      "precision": 0.6727,
+      "recall": 0.4744,
+      "f1": 0.5564,
+      "fpr": 0.2647,
+      "youden_j": 0.2097
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 146,
+      "of": 146
+     },
+     "scan_seconds_median": 2.507,
+     "peak_rss_bytes": 411901952
+    },
+    {
+     "id": "semgrep",
+     "name": "Semgrep CE",
+     "version": "1.188.0",
+     "commit": "009c04115dde67c5ebc25d35e19a00507067b7f2",
+     "status": "ok",
+     "metrics": {
+      "tp": 37,
+      "fp": 18,
+      "tn": 50,
+      "fn": 41,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 146,
+      "precision": 0.6727,
+      "recall": 0.4744,
+      "f1": 0.5564,
+      "fpr": 0.2647,
+      "youden_j": 0.2097
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 146,
+      "of": 146
+     },
+     "scan_seconds_median": 29.484,
+     "peak_rss_bytes": 240508928
+    },
+    {
+     "id": "sighthound",
+     "name": "Sighthound",
+     "version": "0.1.1",
+     "commit": "c4608eb2b6ca256daf4dbd1e74aadc3570343685",
+     "status": "ok",
+     "metrics": {
+      "tp": 19,
+      "fp": 9,
+      "tn": 43,
+      "fn": 43,
+      "errors": 0,
+      "skipped": 32,
+      "cases": 114,
+      "precision": 0.6786,
+      "recall": 0.3065,
+      "f1": 0.4222,
+      "fpr": 0.1731,
+      "youden_j": 0.1334
+     },
+     "coverage": {
+      "languages": [
+       "python",
+       "javascript",
+       "typescript",
+       "java",
+       "go",
+       "csharp",
+       "ruby",
+       "php"
+      ],
+      "cases": 114,
+      "of": 146
+     },
+     "scan_seconds_median": 15.221,
+     "peak_rss_bytes": 380076032
+    },
+    {
+     "id": "bandit",
+     "name": "Bandit",
+     "version": "1.9.4",
+     "commit": "92ae8b82fb422a639f0ed8d99e96cea769594e08",
+     "status": "ok",
+     "metrics": {
+      "tp": 5,
+      "fp": 2,
+      "tn": 9,
+      "fn": 7,
+      "errors": 0,
+      "skipped": 123,
+      "cases": 23,
+      "precision": 0.7143,
+      "recall": 0.4167,
+      "f1": 0.5263,
+      "fpr": 0.1818,
+      "youden_j": 0.2348
+     },
+     "coverage": {
+      "languages": [
+       "python"
+      ],
+      "cases": 23,
+      "of": 146
+     },
+     "scan_seconds_median": 0.203,
+     "peak_rss_bytes": 32141312
+    },
+    {
+     "id": "gosec",
+     "name": "gosec",
+     "version": "2.30.0",
+     "commit": "2385f2cc274ab1654795dbba53c74e74ea8a296d",
+     "status": "ok",
+     "metrics": {
+      "tp": 5,
+      "fp": 4,
+      "tn": 2,
+      "fn": 4,
+      "errors": 0,
+      "skipped": 131,
+      "cases": 15,
+      "precision": 0.5556,
+      "recall": 0.5556,
+      "f1": 0.5556,
+      "fpr": 0.6667,
+      "youden_j": -0.1111
+     },
+     "coverage": {
+      "languages": [
+       "go"
+      ],
+      "cases": 15,
+      "of": 146
+     },
+     "scan_seconds_median": 0.566,
+     "peak_rss_bytes": 271421440
+    },
+    {
+     "id": "njsscan",
+     "name": "njsscan",
+     "version": "1.0.2",
+     "commit": "7cf982f07d1b04f32951b532e296b705ba370a46",
+     "status": "ok",
+     "metrics": {
+      "tp": 2,
+      "fp": 1,
+      "tn": 12,
+      "fn": 13,
+      "errors": 0,
+      "skipped": 118,
+      "cases": 28,
+      "precision": 0.6667,
+      "recall": 0.1333,
+      "f1": 0.2222,
+      "fpr": 0.0769,
+      "youden_j": 0.0564
+     },
+     "coverage": {
+      "languages": [
+       "javascript",
+       "typescript"
+      ],
+      "cases": 28,
+      "of": 146
+     },
+     "scan_seconds_median": 3.995,
+     "peak_rss_bytes": 167186432
+    },
+    {
+     "id": "cppcheck",
+     "name": "Cppcheck",
+     "version": "2.22.0",
+     "commit": "a436ca35ed1887bee789765122b65ed2d7a7e045",
+     "status": "ok",
+     "metrics": {
+      "tp": 1,
+      "fp": 1,
+      "tn": 6,
+      "fn": 7,
+      "errors": 0,
+      "skipped": 131,
+      "cases": 15,
+      "precision": 0.5,
+      "recall": 0.125,
+      "f1": 0.2,
+      "fpr": 0.1429,
+      "youden_j": -0.0179
+     },
+     "coverage": {
+      "languages": [
+       "c",
+       "cpp"
+      ],
+      "cases": 15,
+      "of": 146
+     },
+     "scan_seconds_median": 0.122,
+     "peak_rss_bytes": 32141312
+    },
+    {
+     "id": "flawfinder",
+     "name": "Flawfinder",
+     "version": "2.0.20",
+     "commit": null,
+     "status": "ok",
+     "metrics": {
+      "tp": 8,
+      "fp": 5,
+      "tn": 2,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 131,
+      "cases": 15,
+      "precision": 0.6154,
+      "recall": 1.0,
+      "f1": 0.7619,
+      "fpr": 0.7143,
+      "youden_j": 0.2857
+     },
+     "coverage": {
+      "languages": [
+       "c",
+       "cpp"
+      ],
+      "cases": 15,
+      "of": 146
+     },
+     "scan_seconds_median": 0.083,
+     "peak_rss_bytes": 32141312
+    }
+   ]
+  },
+  {
+   "run_id": "20261207-233245-nightly-juliet-c-cpp-77da357d",
+   "created_at": "2026-12-07T23:32:45Z",
+   "channel": "nightly",
+   "status": "complete",
+   "label": "Local reference run in the development container; Nyx built from master at 4cc338c; timings are indicative only",
+   "runner": "local-dev-container",
+   "dataset": {
+    "id": "juliet-c-cpp",
+    "title": "Juliet Test Suite for C/C++ v1.3",
+    "first_party": false,
+    "commit": "f88433e3443648a17671398797a04ea1f8e1a274",
+    "version": "1.3",
+    "case_count": 66518,
+    "scoring_mode": "file",
+    "vulnerable": 33259,
+    "safe": 33259
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28",
+     "status": "ok",
+     "metrics": {
+      "tp": 12536,
+      "fp": 1959,
+      "tn": 31300,
+      "fn": 20723,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 66518,
+      "precision": 0.8648,
+      "recall": 0.3769,
+      "f1": 0.525,
+      "fpr": 0.0589,
+      "youden_j": 0.318
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 66518,
+      "of": 66518
+     },
+     "scan_seconds_median": 154.281,
+     "peak_rss_bytes": 4805337088
+    }
+   ]
+  },
+  {
+   "run_id": "20261207-233234-nightly-nyx-corpus-587c0423",
+   "created_at": "2026-12-07T23:32:34Z",
+   "channel": "nightly",
+   "status": "complete",
+   "label": "Local reference run in the development container; Nyx built from master at 4cc338c; timings are indicative only",
+   "runner": "local-dev-container",
+   "dataset": {
+    "id": "nyx-corpus",
+    "title": "Nyx first-party corpus",
+    "first_party": true,
+    "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28",
+    "version": "master@2026-12-06",
+    "case_count": 1141,
+    "scoring_mode": "file",
+    "vulnerable": 593,
+    "safe": 548
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28",
+     "status": "ok",
+     "metrics": {
+      "tp": 522,
+      "fp": 1,
+      "tn": 547,
+      "fn": 71,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1141,
+      "precision": 0.9981,
+      "recall": 0.8803,
+      "f1": 0.9355,
+      "fpr": 0.0018,
+      "youden_j": 0.8784
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 1141,
+      "of": 1141
+     },
+     "scan_seconds_median": 1.924,
+     "peak_rss_bytes": 226398208
+    }
+   ]
+  },
+  {
+   "run_id": "20261207-233151-nightly-owasp-java-8490d595",
+   "created_at": "2026-12-07T23:31:51Z",
+   "channel": "nightly",
+   "status": "complete",
+   "label": "Local reference run in the development container; Nyx built from master at 4cc338c; timings are indicative only",
+   "runner": "local-dev-container",
+   "dataset": {
+    "id": "owasp-java",
+    "title": "OWASP Benchmark for Java v1.2",
+    "first_party": false,
+    "commit": "cf1a3e951c25e07dee587d5d6f5474f22f81928c",
+    "version": "1.2",
+    "case_count": 2740,
+    "scoring_mode": "class",
+    "vulnerable": 1415,
+    "safe": 1325
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28",
+     "status": "ok",
+     "metrics": {
+      "tp": 1154,
+      "fp": 107,
+      "tn": 1218,
+      "fn": 261,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2740,
+      "precision": 0.9151,
+      "recall": 0.8155,
+      "f1": 0.8625,
+      "fpr": 0.0808,
+      "youden_j": 0.7348
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 2740,
+      "of": 2740
+     },
+     "scan_seconds_median": 13.669,
+     "peak_rss_bytes": 1404731392
+    }
+   ]
+  },
+  {
+   "run_id": "20261207-233132-nightly-benchproctor-js-ts-41160fe6",
+   "created_at": "2026-12-07T23:31:32Z",
+   "channel": "nightly",
+   "status": "complete",
+   "label": "Local reference run in the development container; Nyx built from master at 4cc338c; timings are indicative only",
+   "runner": "local-dev-container",
+   "dataset": {
+    "id": "benchproctor-js-ts",
+    "title": "BenchProctor 2026.12.01 (JavaScript and TypeScript)",
+    "first_party": false,
+    "commit": "1861ecbdf1d70f8f0d09174bf05c34b088499c39",
+    "version": "2026.12.01",
+    "case_count": 2880,
+    "scoring_mode": "class",
+    "vulnerable": 1440,
+    "safe": 1440
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28",
+     "status": "ok",
+     "metrics": {
+      "tp": 498,
+      "fp": 179,
+      "tn": 1261,
+      "fn": 942,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2880,
+      "precision": 0.7356,
+      "recall": 0.3458,
+      "f1": 0.4705,
+      "fpr": 0.1243,
+      "youden_j": 0.2215
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 2880,
+      "of": 2880
+     },
+     "scan_seconds_median": 6.209,
+     "peak_rss_bytes": 173711360
+    }
+   ]
+  },
+  {
+   "run_id": "20261207-233118-nightly-benchproctor-python-05ead0cc",
+   "created_at": "2026-12-07T23:31:18Z",
+   "channel": "nightly",
+   "status": "complete",
+   "label": "Local reference run in the development container; Nyx built from master at 4cc338c; timings are indicative only",
+   "runner": "local-dev-container",
+   "dataset": {
+    "id": "benchproctor-python",
+    "title": "BenchProctor 2026.12.01 (Python)",
+    "first_party": false,
+    "commit": "1861ecbdf1d70f8f0d09174bf05c34b088499c39",
+    "version": "2026.12.01",
+    "case_count": 2160,
+    "scoring_mode": "class",
+    "vulnerable": 1080,
+    "safe": 1080
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28",
+     "status": "ok",
+     "metrics": {
+      "tp": 516,
+      "fp": 268,
+      "tn": 812,
+      "fn": 564,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2160,
+      "precision": 0.6582,
+      "recall": 0.4778,
+      "f1": 0.5536,
+      "fpr": 0.2481,
+      "youden_j": 0.2296
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 2160,
+      "of": 2160
+     },
+     "scan_seconds_median": 4.228,
+     "peak_rss_bytes": 140009472
+    }
+   ]
+  },
+  {
+   "run_id": "20261207-233109-nightly-benchproctor-rust-6b971329",
+   "created_at": "2026-12-07T23:31:09Z",
+   "channel": "nightly",
+   "status": "complete",
+   "label": "Local reference run in the development container; Nyx built from master at 4cc338c; timings are indicative only",
+   "runner": "local-dev-container",
+   "dataset": {
+    "id": "benchproctor-rust",
+    "title": "BenchProctor 2026.12.01 (Rust)",
+    "first_party": false,
+    "commit": "1861ecbdf1d70f8f0d09174bf05c34b088499c39",
+    "version": "2026.12.01",
+    "case_count": 1200,
+    "scoring_mode": "class",
+    "vulnerable": 600,
+    "safe": 600
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28",
+     "status": "ok",
+     "metrics": {
+      "tp": 84,
+      "fp": 64,
+      "tn": 536,
+      "fn": 516,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1200,
+      "precision": 0.5676,
+      "recall": 0.14,
+      "f1": 0.2246,
+      "fpr": 0.1067,
+      "youden_j": 0.0333
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 1200,
+      "of": 1200
+     },
+     "scan_seconds_median": 2.857,
+     "peak_rss_bytes": 208539648
+    }
+   ]
+  },
+  {
+   "run_id": "20261207-233101-nightly-benchproctor-go-9b21061e",
+   "created_at": "2026-12-07T23:31:01Z",
+   "channel": "nightly",
+   "status": "complete",
+   "label": "Local reference run in the development container; Nyx built from master at 4cc338c; timings are indicative only",
+   "runner": "local-dev-container",
+   "dataset": {
+    "id": "benchproctor-go",
+    "title": "BenchProctor 2026.12.01 (Go)",
+    "first_party": false,
+    "commit": "1861ecbdf1d70f8f0d09174bf05c34b088499c39",
+    "version": "2026.12.01",
+    "case_count": 1200,
+    "scoring_mode": "class",
+    "vulnerable": 600,
+    "safe": 600
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28",
+     "status": "ok",
+     "metrics": {
+      "tp": 338,
+      "fp": 127,
+      "tn": 473,
+      "fn": 262,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1200,
+      "precision": 0.7269,
+      "recall": 0.5633,
+      "f1": 0.6347,
+      "fpr": 0.2117,
+      "youden_j": 0.3517
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 1200,
+      "of": 1200
+     },
+     "scan_seconds_median": 2.314,
+     "peak_rss_bytes": 133738496
+    }
+   ]
+  },
+  {
+   "run_id": "20261207-233049-nightly-owasp-python-ae8af2fd",
+   "created_at": "2026-12-07T23:30:49Z",
+   "channel": "nightly",
+   "status": "complete",
+   "label": "Local reference run in the development container; Nyx built from master at 4cc338c; timings are indicative only",
+   "runner": "local-dev-container",
+   "dataset": {
+    "id": "owasp-python",
+    "title": "OWASP Benchmark for Python v0.1",
+    "first_party": false,
+    "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+    "version": "0.1",
+    "case_count": 1230,
+    "scoring_mode": "class",
+    "vulnerable": 452,
+    "safe": 778
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28",
+     "status": "ok",
+     "metrics": {
+      "tp": 355,
+      "fp": 104,
+      "tn": 674,
+      "fn": 97,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1230,
+      "precision": 0.7734,
+      "recall": 0.7854,
+      "f1": 0.7794,
+      "fpr": 0.1337,
+      "youden_j": 0.6517
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 1230,
+      "of": 1230
+     },
+     "scan_seconds_median": 3.998,
+     "peak_rss_bytes": 518164480
+    }
+   ]
+  },
+  {
+   "run_id": "20261207-232236-nightly-snyk-vulnbench-d9d14a45",
+   "created_at": "2026-12-07T23:22:36Z",
+   "channel": "nightly",
+   "status": "complete",
+   "label": "Local reference run in the development container; Nyx built from master at 4cc338c; timings are indicative only",
+   "runner": "local-dev-container",
+   "dataset": {
+    "id": "snyk-vulnbench",
+    "title": "Snyk VulnBench 2.0 (attacker-reachable)",
+    "first_party": false,
+    "commit": "385a3751046b62f30b61f9dfadb26d6d7dfc52aa",
+    "version": "main@2026-10-28",
+    "case_count": 104,
+    "scoring_mode": "class",
+    "vulnerable": 104,
+    "safe": 0
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28",
+     "status": "ok",
+     "metrics": {
+      "tp": 76,
+      "fp": 0,
+      "tn": 0,
+      "fn": 28,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 104,
+      "precision": null,
+      "recall": 0.7308,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 104,
+      "of": 104
+     },
+     "scan_seconds_median": 171.107,
+     "peak_rss_bytes": 4866347008
+    }
+   ]
+  },
+  {
+   "run_id": "20261207-232233-nightly-cve-replay-2c06dc34",
+   "created_at": "2026-12-07T23:22:33Z",
+   "channel": "nightly",
+   "status": "complete",
+   "label": "Local reference run in the development container; Nyx built from master at 4cc338c; timings are indicative only",
+   "runner": "local-dev-container",
+   "dataset": {
+    "id": "cve-replay",
+    "title": "CVE replay pairs (first-party reductions)",
+    "first_party": true,
+    "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28",
+    "version": "master@2026-12-06",
+    "case_count": 146,
+    "scoring_mode": "file",
+    "vulnerable": 78,
+    "safe": 68
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28",
+     "status": "ok",
+     "metrics": {
+      "tp": 69,
+      "fp": 0,
+      "tn": 68,
+      "fn": 9,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 146,
+      "precision": 1.0,
+      "recall": 0.8846,
+      "f1": 0.9388,
+      "fpr": 0.0,
+      "youden_j": 0.8846
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 146,
+      "of": 146
+     },
+     "scan_seconds_median": 1.092,
+     "peak_rss_bytes": 118243328
+    }
+   ]
+  },
+  {
+   "run_id": "20261207-222452-stable-juliet-c-cpp-d390ee3e",
+   "created_at": "2026-12-07T22:24:52Z",
+   "channel": "stable",
+   "status": "complete",
+   "label": "Local reference run in the development container; timings are indicative only",
+   "runner": "local-dev-container",
+   "dataset": {
+    "id": "juliet-c-cpp",
+    "title": "Juliet Test Suite for C/C++ v1.3",
+    "first_party": false,
+    "commit": "f88433e3443648a17671398797a04ea1f8e1a274",
+    "version": "1.3",
+    "case_count": 66518,
+    "scoring_mode": "file",
+    "vulnerable": 33259,
+    "safe": 33259
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "commit": "9514f7a5f5024d55e69108b9e133c09c6d22c571",
+     "status": "ok",
+     "metrics": {
+      "tp": 3911,
+      "fp": 2021,
+      "tn": 31238,
+      "fn": 29348,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 66518,
+      "precision": 0.6593,
+      "recall": 0.1176,
+      "f1": 0.1996,
+      "fpr": 0.0608,
+      "youden_j": 0.0568
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 66518,
+      "of": 66518
+     },
+     "scan_seconds_median": 159.19,
+     "peak_rss_bytes": 4154212352
+    },
+    {
+     "id": "opengrep",
+     "name": "OpenGrep",
+     "version": "2.1.0",
+     "commit": "68a00d2db5c33efc871c59524053887280f2cd7c",
+     "status": "ok",
+     "metrics": {
+      "tp": 6276,
+      "fp": 6790,
+      "tn": 26469,
+      "fn": 26983,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 66518,
+      "precision": 0.4803,
+      "recall": 0.1887,
+      "f1": 0.271,
+      "fpr": 0.2042,
+      "youden_j": -0.0155
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 66518,
+      "of": 66518
+     },
+     "scan_seconds_median": 138.699,
+     "peak_rss_bytes": 663687168
+    },
+    {
+     "id": "semgrep",
+     "name": "Semgrep CE",
+     "version": "1.188.0",
+     "commit": "009c04115dde67c5ebc25d35e19a00507067b7f2",
+     "status": "ok",
+     "metrics": {
+      "tp": 6276,
+      "fp": 6790,
+      "tn": 26469,
+      "fn": 26983,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 66518,
+      "precision": 0.4803,
+      "recall": 0.1887,
+      "f1": 0.271,
+      "fpr": 0.2042,
+      "youden_j": -0.0155
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 66518,
+      "of": 66518
+     },
+     "scan_seconds_median": 635.246,
+     "peak_rss_bytes": 374632448
+    },
+    {
+     "id": "cppcheck",
+     "name": "Cppcheck",
+     "version": "2.22.0",
+     "commit": "a436ca35ed1887bee789765122b65ed2d7a7e045",
+     "status": "ok",
+     "metrics": {
+      "tp": 6907,
+      "fp": 3712,
+      "tn": 29547,
+      "fn": 26352,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 66518,
+      "precision": 0.6504,
+      "recall": 0.2077,
+      "f1": 0.3148,
+      "fpr": 0.1116,
+      "youden_j": 0.0961
+     },
+     "coverage": {
+      "languages": [
+       "c",
+       "cpp"
+      ],
+      "cases": 66518,
+      "of": 66518
+     },
+     "scan_seconds_median": 173.923,
+     "peak_rss_bytes": 198283264
+    },
+    {
+     "id": "flawfinder",
+     "name": "Flawfinder",
+     "version": "2.0.20",
+     "commit": null,
+     "status": "ok",
+     "metrics": {
+      "tp": 24124,
+      "fp": 24144,
+      "tn": 9115,
+      "fn": 9135,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 66518,
+      "precision": 0.4998,
+      "recall": 0.7253,
+      "f1": 0.5918,
+      "fpr": 0.7259,
+      "youden_j": -0.0006
+     },
+     "coverage": {
+      "languages": [
+       "c",
+       "cpp"
+      ],
+      "cases": 66518,
+      "of": 66518
+     },
+     "scan_seconds_median": 36.512,
+     "peak_rss_bytes": 540274688
+    }
+   ]
+  },
+  {
+   "run_id": "20261207-221646-stable-nyx-corpus-a6d5a742",
+   "created_at": "2026-12-07T22:16:46Z",
+   "channel": "stable",
+   "status": "complete",
+   "label": "Local reference run in the development container; timings are indicative only",
+   "runner": "local-dev-container",
+   "dataset": {
+    "id": "nyx-corpus",
+    "title": "Nyx first-party corpus",
+    "first_party": true,
+    "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28",
+    "version": "master@2026-12-06",
+    "case_count": 1141,
+    "scoring_mode": "file",
+    "vulnerable": 593,
+    "safe": 548
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "commit": "9514f7a5f5024d55e69108b9e133c09c6d22c571",
+     "status": "ok",
+     "metrics": {
+      "tp": 581,
+      "fp": 6,
+      "tn": 542,
+      "fn": 12,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1141,
+      "precision": 0.9898,
+      "recall": 0.9798,
+      "f1": 0.9847,
+      "fpr": 0.0109,
+      "youden_j": 0.9688
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 1141,
+      "of": 1141
+     },
+     "scan_seconds_median": 2.003,
+     "peak_rss_bytes": 204345344
+    },
+    {
+     "id": "opengrep",
+     "name": "OpenGrep",
+     "version": "2.1.0",
+     "commit": "68a00d2db5c33efc871c59524053887280f2cd7c",
+     "status": "ok",
+     "metrics": {
+      "tp": 287,
+      "fp": 162,
+      "tn": 386,
+      "fn": 306,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1141,
+      "precision": 0.6392,
+      "recall": 0.484,
+      "f1": 0.5509,
+      "fpr": 0.2956,
+      "youden_j": 0.1884
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 1141,
+      "of": 1141
+     },
+     "scan_seconds_median": 11.784,
+     "peak_rss_bytes": 426926080
+    },
+    {
+     "id": "semgrep",
+     "name": "Semgrep CE",
+     "version": "1.188.0",
+     "commit": "009c04115dde67c5ebc25d35e19a00507067b7f2",
+     "status": "ok",
+     "metrics": {
+      "tp": 287,
+      "fp": 162,
+      "tn": 386,
+      "fn": 306,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1141,
+      "precision": 0.6392,
+      "recall": 0.484,
+      "f1": 0.5509,
+      "fpr": 0.2956,
+      "youden_j": 0.1884
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 1141,
+      "of": 1141
+     },
+     "scan_seconds_median": 32.798,
+     "peak_rss_bytes": 281362432
+    },
+    {
+     "id": "sighthound",
+     "name": "Sighthound",
+     "version": "0.1.1",
+     "commit": "c4608eb2b6ca256daf4dbd1e74aadc3570343685",
+     "status": "ok",
+     "metrics": {
+      "tp": 224,
+      "fp": 133,
+      "tn": 288,
+      "fn": 229,
+      "errors": 0,
+      "skipped": 267,
+      "cases": 874,
+      "precision": 0.6275,
+      "recall": 0.4945,
+      "f1": 0.5531,
+      "fpr": 0.3159,
+      "youden_j": 0.1786
+     },
+     "coverage": {
+      "languages": [
+       "python",
+       "javascript",
+       "typescript",
+       "java",
+       "go",
+       "csharp",
+       "ruby",
+       "php"
+      ],
+      "cases": 874,
+      "of": 1141
+     },
+     "scan_seconds_median": 64.725,
+     "peak_rss_bytes": 563458048
+    },
+    {
+     "id": "bandit",
+     "name": "Bandit",
+     "version": "1.9.4",
+     "commit": "92ae8b82fb422a639f0ed8d99e96cea769594e08",
+     "status": "ok",
+     "metrics": {
+      "tp": 50,
+      "fp": 23,
+      "tn": 60,
+      "fn": 50,
+      "errors": 0,
+      "skipped": 958,
+      "cases": 183,
+      "precision": 0.6849,
+      "recall": 0.5,
+      "f1": 0.578,
+      "fpr": 0.2771,
+      "youden_j": 0.2229
+     },
+     "coverage": {
+      "languages": [
+       "python"
+      ],
+      "cases": 183,
+      "of": 1141
+     },
+     "scan_seconds_median": 0.368,
+     "peak_rss_bytes": 47509504
+    },
+    {
+     "id": "gosec",
+     "name": "gosec",
+     "version": "2.30.0",
+     "commit": "2385f2cc274ab1654795dbba53c74e74ea8a296d",
+     "status": "ok",
+     "metrics": {
+      "tp": 35,
+      "fp": 7,
+      "tn": 64,
+      "fn": 31,
+      "errors": 0,
+      "skipped": 1004,
+      "cases": 137,
+      "precision": 0.8333,
+      "recall": 0.5303,
+      "f1": 0.6481,
+      "fpr": 0.0986,
+      "youden_j": 0.4317
+     },
+     "coverage": {
+      "languages": [
+       "go"
+      ],
+      "cases": 137,
+      "of": 1141
+     },
+     "scan_seconds_median": 0.97,
+     "peak_rss_bytes": 279941120
+    },
+    {
+     "id": "njsscan",
+     "name": "njsscan",
+     "version": "1.0.2",
+     "commit": "7cf982f07d1b04f32951b532e296b705ba370a46",
+     "status": "ok",
+     "metrics": {
+      "tp": 44,
+      "fp": 25,
+      "tn": 102,
+      "fn": 99,
+      "errors": 0,
+      "skipped": 871,
+      "cases": 270,
+      "precision": 0.6377,
+      "recall": 0.3077,
+      "f1": 0.4151,
+      "fpr": 0.1969,
+      "youden_j": 0.1108
+     },
+     "coverage": {
+      "languages": [
+       "javascript",
+       "typescript"
+      ],
+      "cases": 270,
+      "of": 1141
+     },
+     "scan_seconds_median": 4.676,
+     "peak_rss_bytes": 170348544
+    },
+    {
+     "id": "cppcheck",
+     "name": "Cppcheck",
+     "version": "2.22.0",
+     "commit": "a436ca35ed1887bee789765122b65ed2d7a7e045",
+     "status": "ok",
+     "metrics": {
+      "tp": 4,
+      "fp": 3,
+      "tn": 39,
+      "fn": 43,
+      "errors": 0,
+      "skipped": 1052,
+      "cases": 89,
+      "precision": 0.5714,
+      "recall": 0.0851,
+      "f1": 0.1481,
+      "fpr": 0.0714,
+      "youden_j": 0.0137
+     },
+     "coverage": {
+      "languages": [
+       "c",
+       "cpp"
+      ],
+      "cases": 89,
+      "of": 1141
+     },
+     "scan_seconds_median": 0.163,
+     "peak_rss_bytes": 47509504
+    },
+    {
+     "id": "flawfinder",
+     "name": "Flawfinder",
+     "version": "2.0.20",
+     "commit": null,
+     "status": "ok",
+     "metrics": {
+      "tp": 45,
+      "fp": 35,
+      "tn": 7,
+      "fn": 2,
+      "errors": 0,
+      "skipped": 1052,
+      "cases": 89,
+      "precision": 0.5625,
+      "recall": 0.9574,
+      "f1": 0.7087,
+      "fpr": 0.8333,
+      "youden_j": 0.1241
+     },
+     "coverage": {
+      "languages": [
+       "c",
+       "cpp"
+      ],
+      "cases": 89,
+      "of": 1141
+     },
+     "scan_seconds_median": 0.082,
+     "peak_rss_bytes": 47509504
+    }
+   ]
+  },
+  {
+   "run_id": "20261207-220606-stable-owasp-java-bbdd7512",
+   "created_at": "2026-12-07T22:06:06Z",
+   "channel": "stable",
+   "status": "complete",
+   "label": "Local reference run in the development container; timings are indicative only",
+   "runner": "local-dev-container",
+   "dataset": {
+    "id": "owasp-java",
+    "title": "OWASP Benchmark for Java v1.2",
+    "first_party": false,
+    "commit": "cf1a3e951c25e07dee587d5d6f5474f22f81928c",
+    "version": "1.2",
+    "case_count": 2740,
+    "scoring_mode": "class",
+    "vulnerable": 1415,
+    "safe": 1325
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "commit": "9514f7a5f5024d55e69108b9e133c09c6d22c571",
+     "status": "ok",
+     "metrics": {
+      "tp": 838,
+      "fp": 240,
+      "tn": 1085,
+      "fn": 577,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2740,
+      "precision": 0.7774,
+      "recall": 0.5922,
+      "f1": 0.6723,
+      "fpr": 0.1811,
+      "youden_j": 0.4111
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 2740,
+      "of": 2740
+     },
+     "scan_seconds_median": 15.995,
+     "peak_rss_bytes": 1263656960
+    },
+    {
+     "id": "opengrep",
+     "name": "OpenGrep",
+     "version": "2.1.0",
+     "commit": "68a00d2db5c33efc871c59524053887280f2cd7c",
+     "status": "ok",
+     "metrics": {
+      "tp": 1145,
+      "fp": 511,
+      "tn": 814,
+      "fn": 270,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2740,
+      "precision": 0.6914,
+      "recall": 0.8092,
+      "f1": 0.7457,
+      "fpr": 0.3857,
+      "youden_j": 0.4235
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 2740,
+      "of": 2740
+     },
+     "scan_seconds_median": 32.393,
+     "peak_rss_bytes": 361205760
+    },
+    {
+     "id": "semgrep",
+     "name": "Semgrep CE",
+     "version": "1.188.0",
+     "commit": "009c04115dde67c5ebc25d35e19a00507067b7f2",
+     "status": "ok",
+     "metrics": {
+      "tp": 1118,
+      "fp": 552,
+      "tn": 773,
+      "fn": 297,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2740,
+      "precision": 0.6695,
+      "recall": 0.7901,
+      "f1": 0.7248,
+      "fpr": 0.4166,
+      "youden_j": 0.3735
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 2740,
+      "of": 2740
+     },
+     "scan_seconds_median": 61.86,
+     "peak_rss_bytes": 493551616
+    },
+    {
+     "id": "sighthound",
+     "name": "Sighthound",
+     "version": "0.1.1",
+     "commit": "c4608eb2b6ca256daf4dbd1e74aadc3570343685",
+     "status": "ok",
+     "metrics": {
+      "tp": 335,
+      "fp": 186,
+      "tn": 1139,
+      "fn": 1080,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2740,
+      "precision": 0.643,
+      "recall": 0.2367,
+      "f1": 0.3461,
+      "fpr": 0.1404,
+      "youden_j": 0.0964
+     },
+     "coverage": {
+      "languages": [
+       "python",
+       "javascript",
+       "typescript",
+       "java",
+       "go",
+       "csharp",
+       "ruby",
+       "php"
+      ],
+      "cases": 2740,
+      "of": 2740
+     },
+     "scan_seconds_median": 2.743,
+     "peak_rss_bytes": 88551424
+    },
+    {
+     "id": "findsecbugs",
+     "name": "SpotBugs + Find Security Bugs",
+     "version": "4.10.5",
+     "commit": "c0214488f0a1bc37562f1e9abc05972f0947617c",
+     "status": "ok",
+     "metrics": {
+      "tp": 1375,
+      "fp": 640,
+      "tn": 685,
+      "fn": 40,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2740,
+      "precision": 0.6824,
+      "recall": 0.9717,
+      "f1": 0.8017,
+      "fpr": 0.483,
+      "youden_j": 0.4887
+     },
+     "coverage": {
+      "languages": [
+       "java"
+      ],
+      "cases": 2740,
+      "of": 2740
+     },
+     "scan_seconds_median": 65.518,
+     "peak_rss_bytes": 939380736
+    }
+   ]
+  },
+  {
+   "run_id": "20261207-214019-stable-benchproctor-js-ts-3c162457",
+   "created_at": "2026-12-07T21:40:19Z",
+   "channel": "stable",
+   "status": "partial",
+   "label": "Local reference run in the development container; timings are indicative only",
+   "runner": "local-dev-container",
+   "dataset": {
+    "id": "benchproctor-js-ts",
+    "title": "BenchProctor 2026.12.01 (JavaScript and TypeScript)",
+    "first_party": false,
+    "commit": "1861ecbdf1d70f8f0d09174bf05c34b088499c39",
+    "version": "2026.12.01",
+    "case_count": 2880,
+    "scoring_mode": "class",
+    "vulnerable": 1440,
+    "safe": 1440
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "commit": "9514f7a5f5024d55e69108b9e133c09c6d22c571",
+     "status": "ok",
+     "metrics": {
+      "tp": 458,
+      "fp": 226,
+      "tn": 1214,
+      "fn": 982,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2880,
+      "precision": 0.6696,
+      "recall": 0.3181,
+      "f1": 0.4313,
+      "fpr": 0.1569,
+      "youden_j": 0.1611
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 2880,
+      "of": 2880
+     },
+     "scan_seconds_median": 7.287,
+     "peak_rss_bytes": 147202048
+    },
+    {
+     "id": "opengrep",
+     "name": "OpenGrep",
+     "version": "2.1.0",
+     "commit": "68a00d2db5c33efc871c59524053887280f2cd7c",
+     "status": "ok",
+     "metrics": {
+      "tp": 291,
+      "fp": 196,
+      "tn": 1244,
+      "fn": 1149,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2880,
+      "precision": 0.5975,
+      "recall": 0.2021,
+      "f1": 0.302,
+      "fpr": 0.1361,
+      "youden_j": 0.066
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 2880,
+      "of": 2880
+     },
+     "scan_seconds_median": 35.262,
+     "peak_rss_bytes": 303419392
+    },
+    {
+     "id": "semgrep",
+     "name": "Semgrep CE",
+     "version": "1.188.0",
+     "commit": "009c04115dde67c5ebc25d35e19a00507067b7f2",
+     "status": "ok",
+     "metrics": {
+      "tp": 291,
+      "fp": 196,
+      "tn": 1244,
+      "fn": 1149,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2880,
+      "precision": 0.5975,
+      "recall": 0.2021,
+      "f1": 0.302,
+      "fpr": 0.1361,
+      "youden_j": 0.066
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 2880,
+      "of": 2880
+     },
+     "scan_seconds_median": 92.587,
+     "peak_rss_bytes": 194064384
+    },
+    {
+     "id": "sighthound",
+     "name": "Sighthound",
+     "version": "0.1.1",
+     "commit": "c4608eb2b6ca256daf4dbd1e74aadc3570343685",
+     "status": "ok",
+     "metrics": {
+      "tp": 52,
+      "fp": 72,
+      "tn": 1368,
+      "fn": 1388,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2880,
+      "precision": 0.4194,
+      "recall": 0.0361,
+      "f1": 0.0665,
+      "fpr": 0.05,
+      "youden_j": -0.0139
+     },
+     "coverage": {
+      "languages": [
+       "python",
+       "javascript",
+       "typescript",
+       "java",
+       "go",
+       "csharp",
+       "ruby",
+       "php"
+      ],
+      "cases": 2880,
+      "of": 2880
+     },
+     "scan_seconds_median": 312.44,
+     "peak_rss_bytes": 381206528
+    },
+    {
+     "id": "njsscan",
+     "name": "njsscan",
+     "version": "1.0.2",
+     "commit": "7cf982f07d1b04f32951b532e296b705ba370a46",
+     "status": "partial",
+     "metrics": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 720,
+      "fn": 720,
+      "errors": 1440,
+      "skipped": 0,
+      "cases": 1440,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "coverage": {
+      "languages": [
+       "javascript",
+       "typescript"
+      ],
+      "cases": 2880,
+      "of": 2880
+     },
+     "scan_seconds_median": null,
+     "peak_rss_bytes": 186265600
+    }
+   ]
+  },
+  {
+   "run_id": "20261207-212834-stable-benchproctor-python-3f4ec382",
+   "created_at": "2026-12-07T21:28:34Z",
+   "channel": "stable",
+   "status": "complete",
+   "label": "Local reference run in the development container; timings are indicative only",
+   "runner": "local-dev-container",
+   "dataset": {
+    "id": "benchproctor-python",
+    "title": "BenchProctor 2026.12.01 (Python)",
+    "first_party": false,
+    "commit": "1861ecbdf1d70f8f0d09174bf05c34b088499c39",
+    "version": "2026.12.01",
+    "case_count": 2160,
+    "scoring_mode": "class",
+    "vulnerable": 1080,
+    "safe": 1080
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "commit": "9514f7a5f5024d55e69108b9e133c09c6d22c571",
+     "status": "ok",
+     "metrics": {
+      "tp": 442,
+      "fp": 271,
+      "tn": 809,
+      "fn": 638,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2160,
+      "precision": 0.6199,
+      "recall": 0.4093,
+      "f1": 0.493,
+      "fpr": 0.2509,
+      "youden_j": 0.1583
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 2160,
+      "of": 2160
+     },
+     "scan_seconds_median": 5.217,
+     "peak_rss_bytes": 119496704
+    },
+    {
+     "id": "opengrep",
+     "name": "OpenGrep",
+     "version": "2.1.0",
+     "commit": "68a00d2db5c33efc871c59524053887280f2cd7c",
+     "status": "ok",
+     "metrics": {
+      "tp": 308,
+      "fp": 212,
+      "tn": 868,
+      "fn": 772,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2160,
+      "precision": 0.5923,
+      "recall": 0.2852,
+      "f1": 0.385,
+      "fpr": 0.1963,
+      "youden_j": 0.0889
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 2160,
+      "of": 2160
+     },
+     "scan_seconds_median": 90.826,
+     "peak_rss_bytes": 356519936
+    },
+    {
+     "id": "semgrep",
+     "name": "Semgrep CE",
+     "version": "1.188.0",
+     "commit": "009c04115dde67c5ebc25d35e19a00507067b7f2",
+     "status": "ok",
+     "metrics": {
+      "tp": 308,
+      "fp": 215,
+      "tn": 865,
+      "fn": 772,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2160,
+      "precision": 0.5889,
+      "recall": 0.2852,
+      "f1": 0.3843,
+      "fpr": 0.1991,
+      "youden_j": 0.0861
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 2160,
+      "of": 2160
+     },
+     "scan_seconds_median": 96.931,
+     "peak_rss_bytes": 185143296
+    },
+    {
+     "id": "sighthound",
+     "name": "Sighthound",
+     "version": "0.1.1",
+     "commit": "c4608eb2b6ca256daf4dbd1e74aadc3570343685",
+     "status": "ok",
+     "metrics": {
+      "tp": 325,
+      "fp": 219,
+      "tn": 861,
+      "fn": 755,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2160,
+      "precision": 0.5974,
+      "recall": 0.3009,
+      "f1": 0.4002,
+      "fpr": 0.2028,
+      "youden_j": 0.0981
+     },
+     "coverage": {
+      "languages": [
+       "python",
+       "javascript",
+       "typescript",
+       "java",
+       "go",
+       "csharp",
+       "ruby",
+       "php"
+      ],
+      "cases": 2160,
+      "of": 2160
+     },
+     "scan_seconds_median": 3.023,
+     "peak_rss_bytes": 39112704
+    },
+    {
+     "id": "bandit",
+     "name": "Bandit",
+     "version": "1.9.4",
+     "commit": "92ae8b82fb422a639f0ed8d99e96cea769594e08",
+     "status": "ok",
+     "metrics": {
+      "tp": 258,
+      "fp": 95,
+      "tn": 985,
+      "fn": 822,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2160,
+      "precision": 0.7309,
+      "recall": 0.2389,
+      "f1": 0.3601,
+      "fpr": 0.088,
+      "youden_j": 0.1509
+     },
+     "coverage": {
+      "languages": [
+       "python"
+      ],
+      "cases": 2160,
+      "of": 2160
+     },
+     "scan_seconds_median": 4.993,
+     "peak_rss_bytes": 39112704
+    }
+   ]
+  },
+  {
+   "run_id": "20261207-212608-stable-benchproctor-rust-fa4d3a32",
+   "created_at": "2026-12-07T21:26:08Z",
+   "channel": "stable",
+   "status": "complete",
+   "label": "Local reference run in the development container; timings are indicative only",
+   "runner": "local-dev-container",
+   "dataset": {
+    "id": "benchproctor-rust",
+    "title": "BenchProctor 2026.12.01 (Rust)",
+    "first_party": false,
+    "commit": "1861ecbdf1d70f8f0d09174bf05c34b088499c39",
+    "version": "2026.12.01",
+    "case_count": 1200,
+    "scoring_mode": "class",
+    "vulnerable": 600,
+    "safe": 600
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "commit": "9514f7a5f5024d55e69108b9e133c09c6d22c571",
+     "status": "ok",
+     "metrics": {
+      "tp": 91,
+      "fp": 72,
+      "tn": 528,
+      "fn": 509,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1200,
+      "precision": 0.5583,
+      "recall": 0.1517,
+      "f1": 0.2385,
+      "fpr": 0.12,
+      "youden_j": 0.0317
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 1200,
+      "of": 1200
+     },
+     "scan_seconds_median": 3.073,
+     "peak_rss_bytes": 190115840
+    },
+    {
+     "id": "opengrep",
+     "name": "OpenGrep",
+     "version": "2.1.0",
+     "commit": "68a00d2db5c33efc871c59524053887280f2cd7c",
+     "status": "ok",
+     "metrics": {
+      "tp": 26,
+      "fp": 0,
+      "tn": 600,
+      "fn": 574,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1200,
+      "precision": 1.0,
+      "recall": 0.0433,
+      "f1": 0.0831,
+      "fpr": 0.0,
+      "youden_j": 0.0433
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 1200,
+      "of": 1200
+     },
+     "scan_seconds_median": 2.102,
+     "peak_rss_bytes": 292024320
+    },
+    {
+     "id": "semgrep",
+     "name": "Semgrep CE",
+     "version": "1.188.0",
+     "commit": "009c04115dde67c5ebc25d35e19a00507067b7f2",
+     "status": "ok",
+     "metrics": {
+      "tp": 26,
+      "fp": 0,
+      "tn": 600,
+      "fn": 574,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1200,
+      "precision": 1.0,
+      "recall": 0.0433,
+      "f1": 0.0831,
+      "fpr": 0.0,
+      "youden_j": 0.0433
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 1200,
+      "of": 1200
+     },
+     "scan_seconds_median": 9.983,
+     "peak_rss_bytes": 147509248
+    }
+   ]
+  },
+  {
+   "run_id": "20261207-212234-stable-benchproctor-go-a711af55",
+   "created_at": "2026-12-07T21:22:34Z",
+   "channel": "stable",
+   "status": "partial",
+   "label": "Local reference run in the development container; timings are indicative only",
+   "runner": "local-dev-container",
+   "dataset": {
+    "id": "benchproctor-go",
+    "title": "BenchProctor 2026.12.01 (Go)",
+    "first_party": false,
+    "commit": "1861ecbdf1d70f8f0d09174bf05c34b088499c39",
+    "version": "2026.12.01",
+    "case_count": 1200,
+    "scoring_mode": "class",
+    "vulnerable": 600,
+    "safe": 600
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "commit": "9514f7a5f5024d55e69108b9e133c09c6d22c571",
+     "status": "ok",
+     "metrics": {
+      "tp": 213,
+      "fp": 95,
+      "tn": 505,
+      "fn": 387,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1200,
+      "precision": 0.6916,
+      "recall": 0.355,
+      "f1": 0.4692,
+      "fpr": 0.1583,
+      "youden_j": 0.1967
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 1200,
+      "of": 1200
+     },
+     "scan_seconds_median": 2.401,
+     "peak_rss_bytes": 113803264
+    },
+    {
+     "id": "opengrep",
+     "name": "OpenGrep",
+     "version": "2.1.0",
+     "commit": "68a00d2db5c33efc871c59524053887280f2cd7c",
+     "status": "ok",
+     "metrics": {
+      "tp": 176,
+      "fp": 38,
+      "tn": 562,
+      "fn": 424,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1200,
+      "precision": 0.8224,
+      "recall": 0.2933,
+      "f1": 0.4324,
+      "fpr": 0.0633,
+      "youden_j": 0.23
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 1200,
+      "of": 1200
+     },
+     "scan_seconds_median": 4.85,
+     "peak_rss_bytes": 270561280
+    },
+    {
+     "id": "semgrep",
+     "name": "Semgrep CE",
+     "version": "1.188.0",
+     "commit": "009c04115dde67c5ebc25d35e19a00507067b7f2",
+     "status": "ok",
+     "metrics": {
+      "tp": 176,
+      "fp": 38,
+      "tn": 562,
+      "fn": 424,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1200,
+      "precision": 0.8224,
+      "recall": 0.2933,
+      "f1": 0.4324,
+      "fpr": 0.0633,
+      "youden_j": 0.23
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 1200,
+      "of": 1200
+     },
+     "scan_seconds_median": 19.696,
+     "peak_rss_bytes": 143843328
+    },
+    {
+     "id": "sighthound",
+     "name": "Sighthound",
+     "version": "0.1.1",
+     "commit": "c4608eb2b6ca256daf4dbd1e74aadc3570343685",
+     "status": "ok",
+     "metrics": {
+      "tp": 154,
+      "fp": 42,
+      "tn": 558,
+      "fn": 446,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1200,
+      "precision": 0.7857,
+      "recall": 0.2567,
+      "f1": 0.3869,
+      "fpr": 0.07,
+      "youden_j": 0.1867
+     },
+     "coverage": {
+      "languages": [
+       "python",
+       "javascript",
+       "typescript",
+       "java",
+       "go",
+       "csharp",
+       "ruby",
+       "php"
+      ],
+      "cases": 1200,
+      "of": 1200
+     },
+     "scan_seconds_median": 1.21,
+     "peak_rss_bytes": 36507648
+    },
+    {
+     "id": "gosec",
+     "name": "gosec",
+     "version": "2.30.0",
+     "commit": "2385f2cc274ab1654795dbba53c74e74ea8a296d",
+     "status": "partial",
+     "metrics": {
+      "tp": 82,
+      "fp": 24,
+      "tn": 276,
+      "fn": 218,
+      "errors": 600,
+      "skipped": 0,
+      "cases": 600,
+      "precision": 0.7736,
+      "recall": 0.2733,
+      "f1": 0.4039,
+      "fpr": 0.08,
+      "youden_j": 0.1933
+     },
+     "coverage": {
+      "languages": [
+       "go"
+      ],
+      "cases": 1200,
+      "of": 1200
+     },
+     "scan_seconds_median": null,
+     "peak_rss_bytes": 275886080
+    }
+   ]
+  },
+  {
+   "run_id": "20261207-211210-stable-owasp-python-b9d25263",
+   "created_at": "2026-12-07T21:12:10Z",
+   "channel": "stable",
+   "status": "complete",
+   "label": "Local reference run in the development container; timings are indicative only",
+   "runner": "local-dev-container",
+   "dataset": {
+    "id": "owasp-python",
+    "title": "OWASP Benchmark for Python v0.1",
+    "first_party": false,
+    "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+    "version": "0.1",
+    "case_count": 1230,
+    "scoring_mode": "class",
+    "vulnerable": 452,
+    "safe": 778
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "commit": "9514f7a5f5024d55e69108b9e133c09c6d22c571",
+     "status": "ok",
+     "metrics": {
+      "tp": 140,
+      "fp": 142,
+      "tn": 636,
+      "fn": 312,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1230,
+      "precision": 0.4965,
+      "recall": 0.3097,
+      "f1": 0.3815,
+      "fpr": 0.1825,
+      "youden_j": 0.1272
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 1230,
+      "of": 1230
+     },
+     "scan_seconds_median": 4.02,
+     "peak_rss_bytes": 439123968
+    },
+    {
+     "id": "opengrep",
+     "name": "OpenGrep",
+     "version": "2.1.0",
+     "commit": "68a00d2db5c33efc871c59524053887280f2cd7c",
+     "status": "ok",
+     "metrics": {
+      "tp": 91,
+      "fp": 106,
+      "tn": 672,
+      "fn": 361,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1230,
+      "precision": 0.4619,
+      "recall": 0.2013,
+      "f1": 0.2804,
+      "fpr": 0.1362,
+      "youden_j": 0.0651
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 1230,
+      "of": 1230
+     },
+     "scan_seconds_median": 40.993,
+     "peak_rss_bytes": 436334592
+    },
+    {
+     "id": "semgrep",
+     "name": "Semgrep CE",
+     "version": "1.188.0",
+     "commit": "009c04115dde67c5ebc25d35e19a00507067b7f2",
+     "status": "ok",
+     "metrics": {
+      "tp": 91,
+      "fp": 106,
+      "tn": 672,
+      "fn": 361,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1230,
+      "precision": 0.4619,
+      "recall": 0.2013,
+      "f1": 0.2804,
+      "fpr": 0.1362,
+      "youden_j": 0.0651
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 1230,
+      "of": 1230
+     },
+     "scan_seconds_median": 30.794,
+     "peak_rss_bytes": 362803200
+    },
+    {
+     "id": "sighthound",
+     "name": "Sighthound",
+     "version": "0.1.1",
+     "commit": "c4608eb2b6ca256daf4dbd1e74aadc3570343685",
+     "status": "ok",
+     "metrics": {
+      "tp": 71,
+      "fp": 103,
+      "tn": 675,
+      "fn": 381,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1230,
+      "precision": 0.408,
+      "recall": 0.1571,
+      "f1": 0.2268,
+      "fpr": 0.1324,
+      "youden_j": 0.0247
+     },
+     "coverage": {
+      "languages": [
+       "python",
+       "javascript",
+       "typescript",
+       "java",
+       "go",
+       "csharp",
+       "ruby",
+       "php"
+      ],
+      "cases": 1230,
+      "of": 1230
+     },
+     "scan_seconds_median": 85.443,
+     "peak_rss_bytes": 542593024
+    },
+    {
+     "id": "bandit",
+     "name": "Bandit",
+     "version": "1.9.4",
+     "commit": "92ae8b82fb422a639f0ed8d99e96cea769594e08",
+     "status": "ok",
+     "metrics": {
+      "tp": 108,
+      "fp": 25,
+      "tn": 753,
+      "fn": 344,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1230,
+      "precision": 0.812,
+      "recall": 0.2389,
+      "f1": 0.3692,
+      "fpr": 0.0321,
+      "youden_j": 0.2068
+     },
+     "coverage": {
+      "languages": [
+       "python"
+      ],
+      "cases": 1230,
+      "of": 1230
+     },
+     "scan_seconds_median": 3.024,
+     "peak_rss_bytes": 74403840
+    }
+   ]
+  },
+  {
+   "run_id": "20261207-202310-stable-snyk-vulnbench-2015655c",
+   "created_at": "2026-12-07T20:23:10Z",
+   "channel": "stable",
+   "status": "partial",
+   "label": "Local reference run in the development container; timings are indicative only",
+   "runner": "local-dev-container",
+   "dataset": {
+    "id": "snyk-vulnbench",
+    "title": "Snyk VulnBench 2.0 (attacker-reachable)",
+    "first_party": false,
+    "commit": "385a3751046b62f30b61f9dfadb26d6d7dfc52aa",
+    "version": "main@2026-10-28",
+    "case_count": 104,
+    "scoring_mode": "class",
+    "vulnerable": 104,
+    "safe": 0
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "commit": "9514f7a5f5024d55e69108b9e133c09c6d22c571",
+     "status": "partial",
+     "metrics": {
+      "tp": 62,
+      "fp": 0,
+      "tn": 0,
+      "fn": 37,
+      "errors": 5,
+      "skipped": 0,
+      "cases": 99,
+      "precision": null,
+      "recall": 0.6263,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 104,
+      "of": 104
+     },
+     "scan_seconds_median": null,
+     "peak_rss_bytes": 3917729792
+    },
+    {
+     "id": "opengrep",
+     "name": "OpenGrep",
+     "version": "2.1.0",
+     "commit": "68a00d2db5c33efc871c59524053887280f2cd7c",
+     "status": "ok",
+     "metrics": {
+      "tp": 37,
+      "fp": 0,
+      "tn": 0,
+      "fn": 67,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 104,
+      "precision": null,
+      "recall": 0.3558,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 104,
+      "of": 104
+     },
+     "scan_seconds_median": 51.674,
+     "peak_rss_bytes": 457199616
+    },
+    {
+     "id": "semgrep",
+     "name": "Semgrep CE",
+     "version": "1.188.0",
+     "commit": "009c04115dde67c5ebc25d35e19a00507067b7f2",
+     "status": "ok",
+     "metrics": {
+      "tp": 38,
+      "fp": 0,
+      "tn": 0,
+      "fn": 66,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 104,
+      "precision": null,
+      "recall": 0.3654,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 104,
+      "of": 104
+     },
+     "scan_seconds_median": 599.991,
+     "peak_rss_bytes": 299802624
+    },
+    {
+     "id": "sighthound",
+     "name": "Sighthound",
+     "version": "0.1.1",
+     "commit": "c4608eb2b6ca256daf4dbd1e74aadc3570343685",
+     "status": "ok",
+     "metrics": {
+      "tp": 42,
+      "fp": 0,
+      "tn": 0,
+      "fn": 62,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 104,
+      "precision": null,
+      "recall": 0.4038,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "coverage": {
+      "languages": [
+       "python",
+       "javascript",
+       "typescript",
+       "java",
+       "go",
+       "csharp",
+       "ruby",
+       "php"
+      ],
+      "cases": 104,
+      "of": 104
+     },
+     "scan_seconds_median": 192.324,
+     "peak_rss_bytes": 588615680
+    },
+    {
+     "id": "bandit",
+     "name": "Bandit",
+     "version": "1.9.4",
+     "commit": "92ae8b82fb422a639f0ed8d99e96cea769594e08",
+     "status": "ok",
+     "metrics": {
+      "tp": 11,
+      "fp": 0,
+      "tn": 0,
+      "fn": 22,
+      "errors": 0,
+      "skipped": 71,
+      "cases": 33,
+      "precision": null,
+      "recall": 0.3333,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "coverage": {
+      "languages": [
+       "python"
+      ],
+      "cases": 33,
+      "of": 104
+     },
+     "scan_seconds_median": 3.658,
+     "peak_rss_bytes": 53460992
+    },
+    {
+     "id": "gosec",
+     "name": "gosec",
+     "version": "2.30.0",
+     "commit": "2385f2cc274ab1654795dbba53c74e74ea8a296d",
+     "status": "partial",
+     "metrics": {
+      "tp": 5,
+      "fp": 0,
+      "tn": 0,
+      "fn": 9,
+      "errors": 15,
+      "skipped": 75,
+      "cases": 14,
+      "precision": null,
+      "recall": 0.3571,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "coverage": {
+      "languages": [
+       "go"
+      ],
+      "cases": 29,
+      "of": 104
+     },
+     "scan_seconds_median": null,
+     "peak_rss_bytes": 281268224
+    },
+    {
+     "id": "njsscan",
+     "name": "njsscan",
+     "version": "1.0.2",
+     "commit": "7cf982f07d1b04f32951b532e296b705ba370a46",
+     "status": "ok",
+     "metrics": {
+      "tp": 3,
+      "fp": 0,
+      "tn": 0,
+      "fn": 27,
+      "errors": 0,
+      "skipped": 74,
+      "cases": 30,
+      "precision": null,
+      "recall": 0.1,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "coverage": {
+      "languages": [
+       "javascript",
+       "typescript"
+      ],
+      "cases": 30,
+      "of": 104
+     },
+     "scan_seconds_median": 43.619,
+     "peak_rss_bytes": 224522240
+    }
+   ]
+  },
+  {
    "run_id": "20261207-192640-nightly-nyx-corpus-c0c596a7",
    "created_at": "2026-12-07T19:26:40Z",
    "channel": "nightly",
@@ -15,7 +2461,9 @@
     "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28",
     "version": "master@2026-12-06",
     "case_count": 1141,
-    "scoring_mode": "file"
+    "scoring_mode": "file",
+    "vulnerable": 593,
+    "safe": 548
    },
    "scanners": [
     {
@@ -100,7 +2548,9 @@
     "commit": "cf1a3e951c25e07dee587d5d6f5474f22f81928c",
     "version": "1.2",
     "case_count": 2740,
-    "scoring_mode": "class"
+    "scoring_mode": "class",
+    "vulnerable": 1415,
+    "safe": 1325
    },
    "scanners": [
     {
@@ -185,7 +2635,9 @@
     "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28",
     "version": "master@2026-12-06",
     "case_count": 146,
-    "scoring_mode": "file"
+    "scoring_mode": "file",
+    "vulnerable": 78,
+    "safe": 68
    },
    "scanners": [
     {
@@ -270,7 +2722,9 @@
     "commit": "1861ecbdf1d70f8f0d09174bf05c34b088499c39",
     "version": "2026.12.01",
     "case_count": 2880,
-    "scoring_mode": "class"
+    "scoring_mode": "class",
+    "vulnerable": 1440,
+    "safe": 1440
    },
    "scanners": [
     {
@@ -355,7 +2809,9 @@
     "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28",
     "version": "master@2026-12-06",
     "case_count": 1141,
-    "scoring_mode": "file"
+    "scoring_mode": "file",
+    "vulnerable": 593,
+    "safe": 548
    },
    "scanners": [
     {
@@ -440,7 +2896,9 @@
     "commit": "cf1a3e951c25e07dee587d5d6f5474f22f81928c",
     "version": "1.2",
     "case_count": 2740,
-    "scoring_mode": "class"
+    "scoring_mode": "class",
+    "vulnerable": 1415,
+    "safe": 1325
    },
    "scanners": [
     {
@@ -525,7 +2983,9 @@
     "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28",
     "version": "master@2026-12-06",
     "case_count": 146,
-    "scoring_mode": "file"
+    "scoring_mode": "file",
+    "vulnerable": 78,
+    "safe": 68
    },
    "scanners": [
     {
@@ -610,7 +3070,9 @@
     "commit": "1861ecbdf1d70f8f0d09174bf05c34b088499c39",
     "version": "2026.12.01",
     "case_count": 2880,
-    "scoring_mode": "class"
+    "scoring_mode": "class",
+    "vulnerable": 1440,
+    "safe": 1440
    },
    "scanners": [
     {

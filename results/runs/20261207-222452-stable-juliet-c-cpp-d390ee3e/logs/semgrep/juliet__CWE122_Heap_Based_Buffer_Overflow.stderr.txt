@@ -1,0 +1,24 @@
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 10116 files with 991 Code rules:
+                                                                                                                        
+  Language      Rules   Files          Origin   Rules                                                                   
+ ─────────────────────────────        ────────────────                                                                  
+  <multilang>       4   10116          Custom     991                                                                   
+  c                16    4142                                                                                           
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 2947 (2947 blocking)
+ • Rules run: 20
+ • Targets scanned: 10116
+ • Parsed lines: ~100.0%
+ • No ignore information available
+Ran 20 rules on 10116 files: 2947 findings.

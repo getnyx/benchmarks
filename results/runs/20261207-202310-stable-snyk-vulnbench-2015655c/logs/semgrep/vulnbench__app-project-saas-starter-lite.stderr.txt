@@ -1,0 +1,26 @@
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 88 files with 991 Code rules:
+                                                                                                                        
+  Language      Rules   Files          Origin   Rules                                                                   
+ ─────────────────────────────        ────────────────                                                                  
+  <multilang>      20      88          Custom     991                                                                   
+  ts              202      67                                                                                           
+  js              192       1                                                                                           
+  yaml              2       1                                                                                           
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 40 (40 blocking)
+ • Rules run: 224
+ • Targets scanned: 88
+ • Parsed lines: ~100.0%
+ • No ignore information available
+Ran 224 rules on 88 files: 40 findings.

@@ -1,0 +1,414 @@
+{
+ "schema_version": "1",
+ "run_id": "20261207-233049-nightly-owasp-python-ae8af2fd",
+ "created_at": "2026-12-07T23:30:49Z",
+ "channel": "nightly",
+ "status": "complete",
+ "label": "Local reference run in the development container; Nyx built from master at 4cc338c; timings are indicative only",
+ "harness": {
+  "version": "0.2.0",
+  "commit": "b65adfabfc2efbc26ab34a95b354b7c466f4aca7"
+ },
+ "cache_key": "sha256:ae8af2fd58b900adeb1f3af8c5d228db8b623b0bee03828704dc88f5c8cce7fa",
+ "environment": {
+  "runner": "local-dev-container",
+  "os": "Linux",
+  "os_release": "6.18.44-fc-v1300",
+  "distro": "Ubuntu 24.04.5 LTS",
+  "arch": "x86_64",
+  "cpu_model": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "logical_cpus": 4,
+  "cpus_available": 4,
+  "memory_bytes": 16868765696,
+  "python": "3.13.18",
+  "github_run_url": null,
+  "runner_image": null
+ },
+ "dataset": {
+  "id": "owasp-python",
+  "title": "OWASP Benchmark for Python v0.1",
+  "upstream": "https://github.com/OWASP-Benchmark/BenchmarkPython",
+  "license": "GPL-3.0",
+  "first_party": false,
+  "languages": [
+   "python"
+  ],
+  "scoring_mode": "class",
+  "scoring": "Per test case, as for the Java edition: a case is detected when a security finding on its file names the case's class (via its CWE family); a safe case is a false positive when a finding on its file names its class. Findings on helpers and the Flask app are not scored.",
+  "description": "1,230 Python (Flask) test cases across 14 weakness classes from the OWASP Benchmark project's expectedresults-0.1.csv. Version 0.1 is the project's first Python release.",
+  "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+  "version": "0.1",
+  "pinned": true,
+  "case_count": 1230,
+  "vulnerable": 452,
+  "safe": 778,
+  "staging_seconds": 0.229,
+  "suites": [
+   {
+    "id": "owasp-python",
+    "language": "python",
+    "cases": 1230,
+    "classes": [
+     "cmdi",
+     "codeinj",
+     "deserial",
+     "ldapi",
+     "path_traversal",
+     "redirect",
+     "securecookie",
+     "sqli",
+     "trustbound",
+     "weakcipher",
+     "weakhash",
+     "weakrand",
+     "xpathi",
+     "xss",
+     "xxe"
+    ]
+   }
+  ]
+ },
+ "measurement": {
+  "repeats": 3,
+  "threads": 4,
+  "timeout_seconds": 2400.0,
+  "sequential": true,
+  "scan_kind": "cold",
+  "notes": "Scanners run one at a time on the same machine with no other benchmark work. Scan time excludes install and dataset staging. Accuracy comes from the first repeat; later repeats only add timing samples and a determinism check."
+ },
+ "scanners": [
+  {
+   "id": "nyx",
+   "name": "Nyx",
+   "homepage": "https://github.com/getnyx/nyx",
+   "license": "GPL-3.0-or-later",
+   "version": "0.9.0",
+   "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28",
+   "channel": "nightly",
+   "artifact": {
+    "source": "local-override",
+    "sha256": "sha256:4cefa177deac7327921a5e7a4e261e75e56cfdb2afedfe85d6e7f5fb18113e65",
+    "install_seconds": 0.159
+   },
+   "coverage": {
+    "languages": null,
+    "cases": 1230,
+    "of": 1230
+   },
+   "ruleset": {
+    "id": "nyx-builtin",
+    "version": "0.9.0",
+    "digest": "sha256:4cefa177deac7327921a5e7a4e261e75e56cfdb2afedfe85d6e7f5fb18113e65",
+    "source": "built-in"
+   },
+   "config": {
+    "args": [
+     "--format",
+     "json",
+     "--quiet",
+     "--no-verify",
+     "--all",
+     "--index",
+     "off"
+    ],
+    "threads": 4,
+    "engine_profile": "default (balanced)",
+    "notes": "--all turns off Nyx's display budgets, which by default hide LOW findings past 20 and roll up repeats; Semgrep and OpenGrep have no such caps.",
+    "ruleset": "built-in",
+    "digest": "sha256:95b436c7ea710ee5bf49929a0d97261e9a5d4bc31bf9665d6eabeb7877d67c3f"
+   },
+   "status": "ok",
+   "failures": [],
+   "timing": {
+    "scan_seconds_median": 3.998,
+    "scan_seconds_min": 3.952,
+    "scan_seconds_max": 4.3,
+    "scan_seconds_stdev": 0.189,
+    "samples": [
+     3.952,
+     3.998,
+     4.3
+    ],
+    "user_cpu_seconds": 12.904,
+    "system_cpu_seconds": 0.342
+   },
+   "memory": {
+    "peak_rss_bytes": 518164480,
+    "peak_tree_rss_bytes": 515993600
+   },
+   "findings": {
+    "findings_total": 1261,
+    "security_findings": 1261,
+    "unscored_findings": 1,
+    "unclassified_on_cases": 0
+   },
+   "deterministic": true,
+   "metrics": {
+    "overall": {
+     "tp": 355,
+     "fp": 104,
+     "tn": 674,
+     "fn": 97,
+     "errors": 0,
+     "skipped": 0,
+     "cases": 1230,
+     "precision": 0.7734,
+     "recall": 0.7854,
+     "f1": 0.7794,
+     "fpr": 0.1337,
+     "youden_j": 0.6517
+    },
+    "by_category": {
+     "cmdi": {
+      "tp": 7,
+      "fp": 5,
+      "tn": 2,
+      "fn": 6,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 20,
+      "precision": 0.5833,
+      "recall": 0.5385,
+      "f1": 0.56,
+      "fpr": 0.7143,
+      "youden_j": -0.1758
+     },
+     "codeinj": {
+      "tp": 20,
+      "fp": 27,
+      "tn": 6,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 53,
+      "precision": 0.4255,
+      "recall": 1.0,
+      "f1": 0.597,
+      "fpr": 0.8182,
+      "youden_j": 0.1818
+     },
+     "deserial": {
+      "tp": 18,
+      "fp": 12,
+      "tn": 24,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 54,
+      "precision": 0.6,
+      "recall": 1.0,
+      "f1": 0.75,
+      "fpr": 0.3333,
+      "youden_j": 0.6667
+     },
+     "ldapi": {
+      "tp": 16,
+      "fp": 0,
+      "tn": 13,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 29,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "youden_j": 1.0
+     },
+     "path_traversal": {
+      "tp": 45,
+      "fp": 22,
+      "tn": 81,
+      "fn": 20,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 168,
+      "precision": 0.6716,
+      "recall": 0.6923,
+      "f1": 0.6818,
+      "fpr": 0.2136,
+      "youden_j": 0.4787
+     },
+     "redirect": {
+      "tp": 10,
+      "fp": 0,
+      "tn": 21,
+      "fn": 3,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 34,
+      "precision": 1.0,
+      "recall": 0.7692,
+      "f1": 0.8696,
+      "fpr": 0.0,
+      "youden_j": 0.7692
+     },
+     "securecookie": {
+      "tp": 24,
+      "fp": 0,
+      "tn": 15,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 39,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "youden_j": 1.0
+     },
+     "sqli": {
+      "tp": 5,
+      "fp": 0,
+      "tn": 11,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 16,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "youden_j": 1.0
+     },
+     "trustbound": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 19,
+      "fn": 18,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 37,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "weakhash": {
+      "tp": 37,
+      "fp": 0,
+      "tn": 80,
+      "fn": 34,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 151,
+      "precision": 1.0,
+      "recall": 0.5211,
+      "f1": 0.6852,
+      "fpr": 0.0,
+      "youden_j": 0.5211
+     },
+     "weakrand": {
+      "tp": 99,
+      "fp": 0,
+      "tn": 227,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 326,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "youden_j": 1.0
+     },
+     "xpathi": {
+      "tp": 39,
+      "fp": 19,
+      "tn": 116,
+      "fn": 12,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 186,
+      "precision": 0.6724,
+      "recall": 0.7647,
+      "f1": 0.7156,
+      "fpr": 0.1407,
+      "youden_j": 0.624
+     },
+     "xss": {
+      "tp": 29,
+      "fp": 11,
+      "tn": 47,
+      "fn": 2,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 89,
+      "precision": 0.725,
+      "recall": 0.9355,
+      "f1": 0.8169,
+      "fpr": 0.1897,
+      "youden_j": 0.7458
+     },
+     "xxe": {
+      "tp": 6,
+      "fp": 8,
+      "tn": 12,
+      "fn": 2,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 28,
+      "precision": 0.4286,
+      "recall": 0.75,
+      "f1": 0.5455,
+      "fpr": 0.4,
+      "youden_j": 0.35
+     }
+    },
+    "by_language": {
+     "python": {
+      "tp": 355,
+      "fp": 104,
+      "tn": 674,
+      "fn": 97,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1230,
+      "precision": 0.7734,
+      "recall": 0.7854,
+      "f1": 0.7794,
+      "fpr": 0.1337,
+      "youden_j": 0.6517
+     }
+    },
+    "by_suite": {
+     "owasp-python": {
+      "tp": 355,
+      "fp": 104,
+      "tn": 674,
+      "fn": 97,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1230,
+      "precision": 0.7734,
+      "recall": 0.7854,
+      "f1": 0.7794,
+      "fpr": 0.1337,
+      "youden_j": 0.6517
+     }
+    }
+   },
+   "file_level_metrics": {
+    "tp": 430,
+    "fp": 345,
+    "tn": 433,
+    "fn": 22,
+    "errors": 0,
+    "skipped": 0,
+    "cases": 1230,
+    "precision": 0.5548,
+    "recall": 0.9513,
+    "f1": 0.7009,
+    "fpr": 0.4434,
+    "youden_j": 0.5079
+   }
+  }
+ ],
+ "files": {
+  "cases": "cases.json",
+  "findings": {
+   "nyx": "findings/nyx.json.gz"
+  }
+ }
+}

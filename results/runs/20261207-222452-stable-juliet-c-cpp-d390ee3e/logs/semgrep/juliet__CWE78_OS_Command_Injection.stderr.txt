@@ -1,0 +1,24 @@
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 8200 files with 991 Code rules:
+                                                                                                                        
+  Language      Rules   Files          Origin   Rules                                                                   
+ ─────────────────────────────        ────────────────                                                                  
+  <multilang>       4    8200          Custom     991                                                                   
+  c                16    6000                                                                                           
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 4650 (4650 blocking)
+ • Rules run: 20
+ • Targets scanned: 8200
+ • Parsed lines: ~100.0%
+ • No ignore information available
+Ran 20 rules on 8200 files: 4650 findings.

@@ -1,0 +1,29 @@
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 229 files with 991 Code rules:
+                                                                                                                        
+  Language      Rules   Files          Origin   Rules                                                                   
+ ─────────────────────────────        ────────────────                                                                  
+  <multilang>      20     229          Custom     991                                                                   
+  go               82     104                                                                                           
+  ts              202      91                                                                                           
+  yaml              2       7                                                                                           
+  js              192       1                                                                                           
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 654 (654 blocking)
+ • Rules run: 306
+ • Targets scanned: 229
+ • Parsed lines: ~99.9%
+ • Scan skipped: 
+   ◦ Files matching .semgrepignore patterns: 34
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 306 rules on 229 files: 654 findings.
