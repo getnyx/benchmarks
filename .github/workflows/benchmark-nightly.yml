@@ -17,7 +17,8 @@ jobs:
   run:
     strategy:
       fail-fast: false
-      max-parallel: 2
+      # One job per dataset, all at once. Each runs on its own hosted runner, so
+      # they do not slow each other down or change the timings.
       matrix:
         dataset: [owasp-java, benchproctor-js-ts, benchproctor-go, benchproctor-rust, benchproctor-python, owasp-python, juliet-c-cpp, snyk-vulnbench, nyx-corpus, cve-replay]
     uses: ./.github/workflows/_run-benchmark.yml

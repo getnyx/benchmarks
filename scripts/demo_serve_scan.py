@@ -2,9 +2,9 @@
 
 The demo shows Nyx's own browser UI, not a copy of it. That UI reads scans from
 the project database that `nyx serve` writes, so the scan has to go through the
-server: start `nyx serve` on the checkout, start a static scan through its API
-(the same request the UI's "Start scan" button sends, with dynamic verification
-off), wait for it, then pack Nyx's config and data directories into a bundle.
+server: start `nyx serve` on the checkout, start a deep scan through its API
+(the same request the UI's "Start scan" button sends, with the deep engine
+profile and dynamic verification off), wait for it, then pack Nyx's config and data directories into a bundle.
 
 The demo container later unpacks the bundle and the same source tree at the same
 absolute paths and runs `nyx serve` again, so the UI opens on this scan.
@@ -89,7 +89,7 @@ def run_scan(nyx: Path, root: Path, source: Path, timeout_s: float) -> dict:
         deadline = time.monotonic() + timeout_s
         wait_healthy(port, proc, min(deadline, time.monotonic() + 60))
         csrf = call(port, "GET", "/api/session")["csrf_token"]
-        started = call(port, "POST", "/api/scans", {"verify": False}, csrf=csrf)
+        started = call(port, "POST", "/api/scans", {"verify": False, "engine_profile": "deep"}, csrf=csrf)
         job_id = (started or {}).get("job_id")
         if not job_id:
             raise ScanError(f"unexpected response to POST /api/scans: {started!r}")
