@@ -1,20 +1,31 @@
-"""Scan one repository with `nyx serve` and package the result for demo.getnyx.io.
+"""Scan one repository with `nyx serve` and snapshot what Nyx's UI shows, for demo.getnyx.io.
 
-The demo shows Nyx's own browser UI, not a copy of it. That UI reads scans from
-the project database that `nyx serve` writes, so the scan has to go through the
-server: start `nyx serve` on the checkout, start a deep scan through its API
-(the same request the UI's "Start scan" button sends, with the deep engine
-profile and dynamic verification off), wait for it, then pack Nyx's config and data directories into a bundle.
+The demo shows Nyx's own browser UI, not a copy of it, but runs no Nyx: the
+site is plain Cloudflare Workers on the free plan. So the scan happens here, in
+GitHub Actions: start `nyx serve` on the checkout, start a deep scan through
+its API (the same request the UI's "Start scan" button sends, with dynamic
+verification off), wait for it, then save Nyx's own answers to the requests its
+UI makes (overview, findings, each finding, source files, explorer, rules...)
+into one snapshot file. demo.getnyx.io serves the same Nyx version's UI files
+and answers their requests from that snapshot.
 
-The demo container later unpacks the bundle and the same source tree at the same
-absolute paths and runs `nyx serve` again, so the UI opens on this scan.
+Snapshot format (snapshot.bin): b"NYXSNAP1", a 4-byte big-endian header length,
+the header as JSON, then the bodies, each gzip-compressed, at the offsets the
+header gives:
 
-Usage (Actions, or locally to make a bundle for development):
+  {"schema": 1, "nyx_version": ..., "scan_root": ..., "summary": {...},
+   "entries": {"<api path>[?<sorted query>]": [status, content_type, offset, length], ...},
+   "omitted": {...}}
+
+API paths have no /api prefix. Source files are keyed "files:<path relative to
+the scan root>".
+
+Usage (Actions, or locally):
 
   python3 -I scripts/demo_serve_scan.py --checkout-name owner/repo   # prints the directory name
 
   python3 -I scripts/demo_serve_scan.py --nyx ./nyx --root /tmp/nyxdemo \\
-      --source /tmp/nyxdemo/src/juice-shop --bundle out/bundle.tar.gz --summary out/summary.json
+      --source /tmp/nyxdemo/src/juice-shop --snapshot out/snapshot.bin --summary out/summary.json
 """
 
 from __future__ import annotations
@@ -27,9 +38,11 @@ import signal
 import socket
 import subprocess
 import sys
-import tarfile
+import gzip
+import struct
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -78,7 +91,7 @@ def wait_healthy(port: int, proc: subprocess.Popen, deadline: float) -> None:
     raise ScanError("nyx serve did not become healthy")
 
 
-def run_scan(nyx: Path, root: Path, source: Path, timeout_s: float) -> dict:
+def run_scan(nyx: Path, root: Path, source: Path, timeout_s: float, capture=None) -> dict:
     port = free_port()
     log = open(root / "serve.log", "w")  # noqa: SIM115 - closed below
     proc = subprocess.Popen(
@@ -106,9 +119,11 @@ def run_scan(nyx: Path, root: Path, source: Path, timeout_s: float) -> dict:
             raise ScanError(f"scan ended with status {scan.get('status')}: {scan.get('error')}")
         summary = call(port, "GET", "/api/findings/summary") or {}
         health = call(port, "GET", "/api/health") or {}
-        return {"scan": scan, "summary": summary, "nyx_version": health.get("version")}
+        result = {"scan": scan, "summary": summary, "nyx_version": health.get("version")}
+        if capture is not None:
+            result["snapshot"] = capture(port, scan, source)
+        return result
     finally:
-        # SIGTERM lets the server close its database cleanly before we pack it.
         try:
             os.killpg(proc.pid, signal.SIGTERM)
             proc.wait(timeout=20)
@@ -117,12 +132,186 @@ def run_scan(nyx: Path, root: Path, source: Path, timeout_s: float) -> dict:
         log.close()
 
 
-def pack(root: Path, bundle: Path) -> None:
-    """Config and data only. The source tree is fetched again by commit, so the bundle stays small."""
-    bundle.parent.mkdir(parents=True, exist_ok=True)
-    with tarfile.open(bundle, "w:gz") as tar:
-        for sub in ("config", "data"):
-            tar.add(root / sub, arcname=sub)
+# Requests the UI makes that take no per-item parameters.
+FIXED = (
+    "health", "session", "overview", "overview/trends", "findings/summary", "findings/filters",
+    "scans", "scans/active", "targets", "rules", "surface",
+    "explorer/tree", "explorer/hotspots",
+    "config", "config/raw", "config/sources", "config/sinks", "config/sanitizers", "config/terminators", "config/profiles",
+    "triage", "triage/suppress", "triage/sync-status", "triage/audit",
+)
+
+# Bounds, so one scan cannot fill the website's database (D1, 500 MB on the free plan).
+MAX_FINDING_DETAILS = 1500
+MAX_FILES = 600
+MAX_FILE_BYTES = 1_000_000
+MAX_DIRS = 2000
+MAX_EXPLORER_FILES = 200  # files whose symbols and per-file findings are kept
+MAX_SNAPSHOT_BYTES = 24_000_000
+MAGIC = b"NYXSNAP1"
+
+
+def entry_key(path: str, query: dict | None = None) -> str:
+    """Key of one API answer: its path without /api, then its query sorted by name."""
+    if not query:
+        return path
+    return path + "?" + urllib.parse.urlencode(sorted((k, str(v)) for k, v in query.items()))
+
+
+def fetch(port: int, path: str, timeout: float = 60) -> tuple[int, str, bytes]:
+    req = urllib.request.Request(f"http://127.0.0.1:{port}{path}")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as res:  # noqa: S310 - loopback only
+            return res.status, res.headers.get("content-type", "application/json"), res.read()
+    except urllib.error.HTTPError as e:
+        return e.code, e.headers.get("content-type", "application/json"), e.read()
+
+
+class SnapshotWriter:
+    def __init__(self) -> None:
+        self.entries: dict[str, list] = {}
+        self.blobs: list[bytes] = []
+        self.size = 0
+
+    def add(self, key: str, status: int, ctype: str, body: bytes) -> None:
+        if key in self.entries:
+            return
+        gz = gzip.compress(body, compresslevel=9, mtime=0)
+        self.entries[key] = [status, ctype, self.size, len(gz)]
+        self.blobs.append(gz)
+        self.size += len(gz)
+
+    def full(self) -> bool:
+        return self.size > MAX_SNAPSHOT_BYTES
+
+    def write(self, out: Path, meta: dict) -> None:
+        header = json.dumps({"schema": 1, **meta, "entries": self.entries}, separators=(",", ":")).encode()
+        out.parent.mkdir(parents=True, exist_ok=True)
+        with open(out, "wb") as f:
+            f.write(MAGIC + struct.pack(">I", len(header)) + header)
+            for b in self.blobs:
+                f.write(b)
+
+
+def read_snapshot(path: Path) -> tuple[dict, bytes]:
+    """Header and the bodies' bytes. For tests and for checking a snapshot by hand."""
+    data = path.read_bytes()
+    if data[:8] != MAGIC:
+        raise ValueError("not a Nyx demo snapshot")
+    (n,) = struct.unpack(">I", data[8:12])
+    return json.loads(data[12 : 12 + n]), data[12 + n :]
+
+
+def snapshot_entry(header: dict, bodies: bytes, key: str) -> bytes:
+    _, _, off, n = header["entries"][key]
+    return gzip.decompress(bodies[off : off + n])
+
+
+def capture_snapshot(port: int, scan: dict, source: Path) -> tuple[SnapshotWriter, dict]:
+    """Ask the running `nyx serve` everything its UI can ask, within the bounds above."""
+    w = SnapshotWriter()
+    omitted: dict[str, int] = {}
+
+    def api(path: str, query: dict | None = None, key: str | None = None) -> tuple[int, bytes]:
+        url = "/api/" + path + ("?" + urllib.parse.urlencode(query) if query else "")
+        status, ctype, body = fetch(port, url)
+        w.add(key or entry_key(path, query), status, ctype, body)
+        return status, body
+
+    for path in FIXED:
+        api(path)
+
+    scan_id = scan["id"]
+    for path in (f"scans/{scan_id}", f"scans/{scan_id}/logs", f"scans/{scan_id}/metrics"):
+        api(path)
+
+    # Every finding, unfiltered. The website filters, sorts and pages this list
+    # the way Nyx does (src/server/routes/findings.rs).
+    _, body = api("findings", {"per_page": 10000}, key="findings:all")
+    findings = json.loads(body).get("findings") or []
+    # This route pages at most 200 at a time, so gather every page into one list.
+    page, scan_findings, total = 1, [], 0
+    while True:
+        status, _, body = fetch(port, f"/api/scans/{scan_id}/findings?" + urllib.parse.urlencode({"page": page, "per_page": 200}))
+        if status != 200:
+            break
+        got = json.loads(body)
+        total = int(got.get("total") or 0)
+        scan_findings.extend(got.get("findings") or [])
+        if not got.get("findings") or len(scan_findings) >= total or page >= 100:
+            break
+        page += 1
+    all_scan = {"findings": scan_findings, "total": total, "page": 1, "per_page": len(scan_findings)}
+    w.add(f"scans/{scan_id}/findings:all", 200, "application/json", json.dumps(all_scan, separators=(",", ":")).encode())
+
+    # The rules list, and each rule's detail in one map.
+    _, _, body = fetch(port, "/api/rules")
+    details = {}
+    for rule in json.loads(body):
+        status, _, d = fetch(port, "/api/rules/" + urllib.parse.quote(str(rule["id"]), safe=""))
+        if status == 200:
+            details[str(rule["id"])] = json.loads(d)
+    w.add("rules:details", 200, "application/json", json.dumps(details, separators=(",", ":")).encode())
+
+    # Each finding's detail, highest ranked first.
+    ranked = sorted(findings, key=lambda f: -(f.get("rank_score") or 0))
+    root = str(source)
+    files: list[str] = []
+    for i, f in enumerate(ranked):
+        if i >= MAX_FINDING_DETAILS or w.full():
+            omitted["finding_details"] = len(ranked) - i
+            break
+        idx = f["index"]
+        api(f"findings/{idx}")
+        if f.get("target_id") and f.get("scan_id"):
+            base = f"targets/{urllib.parse.quote(f['target_id'], safe='')}/scans/{urllib.parse.quote(f['scan_id'], safe='')}/findings/{idx}"
+            api(base)
+            api(base + "/history")
+        rel = os.path.relpath(f["path"], root) if os.path.isabs(f["path"]) else f["path"]
+        if not rel.startswith("..") and rel not in files:
+            files.append(rel)
+
+    # Source files: the ones with findings first, then the rest of the tree.
+    for dirpath, dirnames, filenames in os.walk(source):
+        dirnames.sort()
+        for name in sorted(filenames):
+            rel = os.path.relpath(os.path.join(dirpath, name), root)
+            if rel not in files:
+                files.append(rel)
+    kept = 0
+    for rel in files:
+        if kept >= MAX_FILES or w.full():
+            omitted["files"] = len(files) - kept
+            break
+        full = source / rel
+        try:
+            if full.stat().st_size > MAX_FILE_BYTES:
+                continue
+        except OSError:
+            continue
+        status, ctype, body = fetch(port, "/api/files?" + urllib.parse.urlencode({"path": rel}))
+        if status != 200:
+            continue  # binary or unreadable; the UI shows its own error
+        w.add("files:" + rel, status, ctype, body)
+        kept += 1
+        if kept <= MAX_EXPLORER_FILES:
+            api("explorer/symbols", {"path": rel})
+            api("explorer/findings", {"path": rel})
+
+    # Explorer tree, directory by directory.
+    queue = [""]
+    seen = 0
+    while queue:
+        d = queue.pop(0)
+        if seen >= MAX_DIRS or w.full():
+            omitted["dirs"] = len(queue) + 1
+            break
+        status, body = api("explorer/tree", {"path": d} if d else None)
+        seen += 1
+        if status == 200:
+            queue.extend(e["path"] for e in json.loads(body) if e.get("entry_type") == "dir")
+
+    return w, omitted
 
 
 def summarize(result: dict) -> dict:
@@ -165,9 +354,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--nyx", required=True, type=Path)
-    p.add_argument("--root", required=True, type=Path, help="state root; the container uses the same path")
+    p.add_argument("--root", required=True, type=Path, help="state root for nyx serve")
     p.add_argument("--source", required=True, type=Path, help="checkout to scan, normally ROOT/src/NAME")
-    p.add_argument("--bundle", required=True, type=Path)
+    p.add_argument("--snapshot", required=True, type=Path)
     p.add_argument("--summary", required=True, type=Path)
     p.add_argument("--timeout", type=float, default=900)
     a = p.parse_args(argv)
@@ -176,18 +365,20 @@ def main(argv: list[str] | None = None) -> int:
         print(f"no source tree at {source}", file=sys.stderr)
         return 2
     try:
-        result = run_scan(a.nyx.resolve(), root, source, a.timeout)
+        result = run_scan(a.nyx.resolve(), root, source, a.timeout, capture=capture_snapshot)
     except ScanError as exc:
         print(f"scan failed: {exc}", file=sys.stderr)
         log = root / "serve.log"
         if log.exists():
             print(log.read_text()[-4000:], file=sys.stderr)
         return 1
-    pack(root, a.bundle)
     doc = summarize(result)
+    writer, omitted = result["snapshot"]
+    writer.write(a.snapshot, {"nyx_version": doc["nyx_version"], "scan_root": str(source), "summary": doc, "omitted": omitted})
     a.summary.parent.mkdir(parents=True, exist_ok=True)
     a.summary.write_text(json.dumps(doc, indent=1) + "\n")
     print(f"scan {doc['scan_id']}: {doc['findings']['total']} findings in {doc['files_scanned']} files, {doc['duration_s']}s")
+    print(f"snapshot: {len(writer.entries)} answers, {writer.size // 1024} KiB" + (f", left out {omitted}" if omitted else ""))
     return 0
 
 

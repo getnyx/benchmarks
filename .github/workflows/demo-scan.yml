@@ -3,11 +3,12 @@ name: demo-scan
 # Runs one Nyx scan for demo.getnyx.io. The website backend dispatches it with a
 # job id it generated and one commit of a public GitHub repository, which it has
 # already checked. This workflow checks the inputs again, downloads that commit
-# as a tarball (no git, no submodules, no LFS, symlinks removed), and runs
-# `nyx serve` on it with dynamic verification off: Nyx reads the code and never
-# runs it. The scan job holds no secrets and cannot write anywhere. The callback
-# job, gated by the demo-callback environment, uploads Nyx's packed state and a
-# summary to the website, which opens it in Nyx's own UI.
+# as a tarball (no git, no submodules, no LFS, symlinks removed), and runs a
+# deep scan through `nyx serve` with dynamic verification off: Nyx reads the
+# code and never runs it. It then saves what Nyx's UI shows for that scan as
+# one snapshot file (scripts/demo_serve_scan.py) and uploads it as an artifact.
+# The website's API downloads that artifact with its own read-only token and
+# serves Nyx's UI from it. The job holds no secrets and cannot write anywhere.
 
 run-name: "demo-scan ${{ inputs.job_id }} ${{ inputs.repository }}"
 
@@ -98,56 +99,20 @@ jobs:
           unzip -q -j "$RUNNER_TEMP/$NYX_ZIP" target/x86_64-unknown-linux-gnu/release/nyx -d "$RUNNER_TEMP/bin"
           "$RUNNER_TEMP/bin/nyx" --version
 
-      - name: Scan with nyx serve
+      - name: Deep scan with nyx serve, then snapshot its UI
         env:
           SOURCE: ${{ steps.source.outputs.dir }}
         run: |
           python3 -I harness/scripts/demo_serve_scan.py --nyx "$RUNNER_TEMP/bin/nyx" --root "$STATE_ROOT" \
-            --source "$SOURCE" --bundle out/bundle.tar.gz --summary out/summary.json --timeout 900
+            --source "$SOURCE" --snapshot out/snapshot.bin --summary out/summary.json --timeout 900
           ls -l out
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: nyx-demo-${{ inputs.job_id }}
           path: out/
-          retention-days: 7
+          # The website reads the snapshot out of the zip without unpacking it,
+          # and its bodies are gzip already.
+          compression-level: 0
+          retention-days: 3
           if-no-files-found: error
-
-  callback:
-    needs: scan
-    if: always()
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    environment: demo-callback
-    permissions:
-      actions: read
-    env:
-      JOB_ID: ${{ inputs.job_id }}
-      SCAN_RESULT: ${{ needs.scan.result }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          path: harness
-          persist-credentials: false
-          sparse-checkout: scripts/demo_callback.py
-          sparse-checkout-cone-mode: false
-
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        if: needs.scan.result == 'success'
-        with:
-          name: nyx-demo-${{ inputs.job_id }}
-          path: in
-
-      - name: Send the result to the website
-        env:
-          DEMO_CALLBACK_URL: ${{ vars.DEMO_CALLBACK_URL }}
-          DEMO_CALLBACK_SECRET: ${{ secrets.DEMO_CALLBACK_SECRET }}
-        run: |
-          [[ "$JOB_ID" =~ ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ ]] || exit 1
-          [[ "$SCAN_RESULT" =~ ^(success|failure|cancelled|skipped)$ ]] || exit 1
-          if [[ -z "$DEMO_CALLBACK_URL" || -z "$DEMO_CALLBACK_SECRET" ]]; then
-            echo "::warning::demo-callback environment is not configured; the result stays in the artifact only."
-            exit 0
-          fi
-          python3 -I harness/scripts/demo_callback.py --job-id "$JOB_ID" --status "$SCAN_RESULT" \
-            --summary in/summary.json --bundle in/bundle.tar.gz

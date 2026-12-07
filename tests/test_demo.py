@@ -1,5 +1,4 @@
-import hashlib
-import hmac
+import tempfile
 import json
 import re
 import sys
@@ -9,41 +8,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import demo_callback  # noqa: E402
 import demo_serve_scan  # noqa: E402
 
 JOB = "0b7e2a3c-1d4f-4a5b-9c6d-7e8f9a0b1c2d"
 SUMMARY = {"schema_version": "2", "scan_id": "x", "findings": {"total": 1, "high": 1, "medium": 0, "low": 0}}
-
-
-class CallbackTest(unittest.TestCase):
-    def test_signature_matches_spec(self):
-        body = demo_callback.build_body(JOB, "success", SUMMARY, env={"GITHUB_RUN_ID": "5"})
-        sig = demo_callback.sign("k", "100", body)
-        want = hmac.new(b"k", b"100." + body, hashlib.sha256).hexdigest()
-        self.assertEqual(sig, "sha256=" + want)
-        doc = json.loads(body)
-        self.assertEqual(doc["kind"], "demo.completed")
-        self.assertEqual(doc["summary"], SUMMARY)
-        self.assertEqual(doc["github"]["run_id"], 5)
-
-    def test_success_without_summary_is_failure(self):
-        body = json.loads(demo_callback.build_body(JOB, "success", None, env={}))
-        self.assertEqual(body["kind"], "demo.failed")
-        self.assertEqual(body["status"], "failure")
-        self.assertIsNone(body["summary"])
-
-    def test_failure_drops_any_summary(self):
-        body = json.loads(demo_callback.build_body(JOB, "cancelled", SUMMARY, env={}))
-        self.assertEqual(body["kind"], "demo.failed")
-        self.assertEqual(body["status"], "cancelled")
-        self.assertIsNone(body["summary"])
-
-    def test_rejects_bad_input(self):
-        with self.assertRaises(ValueError):
-            demo_callback.build_body("not-a-uuid", "failure", None, env={})
-        with self.assertRaises(ValueError):
-            demo_callback.build_body(JOB, "weird", None, env={})
 
 
 class ServeScanTest(unittest.TestCase):
@@ -87,3 +55,23 @@ class WorkflowTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SnapshotTest(unittest.TestCase):
+    def test_round_trip(self):
+        w = demo_serve_scan.SnapshotWriter()
+        w.add("overview", 200, "application/json", b'{"a":1}')
+        w.add("overview", 200, "application/json", b'{"a":2}')  # first answer wins
+        w.add("scans/active", 404, "application/json", b"")
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "snapshot.bin"
+            w.write(out, {"nyx_version": "0.9.0", "scan_root": "/tmp/x", "summary": SUMMARY, "omitted": {}})
+            header, bodies = demo_serve_scan.read_snapshot(out)
+        self.assertEqual(header["schema"], 1)
+        self.assertEqual(header["nyx_version"], "0.9.0")
+        self.assertEqual(demo_serve_scan.snapshot_entry(header, bodies, "overview"), b'{"a":1}')
+        self.assertEqual(header["entries"]["scans/active"][0], 404)
+
+    def test_entry_key_sorts_query(self):
+        self.assertEqual(demo_serve_scan.entry_key("explorer/tree"), "explorer/tree")
+        self.assertEqual(demo_serve_scan.entry_key("x", {"b": 2, "a": "p/q"}), "x?a=p%2Fq&b=2")

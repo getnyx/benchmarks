@@ -55,7 +55,7 @@ labelled `local-override` and is never published.
 | `benchmark-nightly.yml` | daily | read | none |
 | `reproduce-benchmark.yml` | manual | read | none |
 | `publish-results.yml` | benchmark run finished on `main` | `contents: write` | `results-publication` environment: R2 and ingest keys |
-| `demo-scan.yml` | dispatched by the website | scan: read; callback: `actions: read` | `demo-callback` environment: callback secret |
+| `demo-scan.yml` | dispatched by the website | scan: `contents: read` | none; the website downloads the snapshot artifact with its own token |
 
 Scan jobs never hold secrets. Every action is pinned to a full commit SHA.
 See [SECURITY.md](SECURITY.md).

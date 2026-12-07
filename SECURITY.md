@@ -17,12 +17,14 @@ repository. Please do not open public issues for them.
 * **No secrets in scan jobs.** Jobs that run scanners on third-party code hold no
   secrets, use `persist-credentials: false`, and strip `GITHUB_TOKEN`, `GH_TOKEN`
   and `ACTIONS_*` from the scanner environment. Secrets live in GitHub
-  environments (`results-publication`, `demo-callback`) used only by separate
+  environments (`results-publication`) used only by separate
   jobs that never execute scanned code.
 * **Validated inputs.** Dispatch inputs are passed through environment variables,
   never interpolated into scripts, and checked against strict patterns. Demo scans
-  accept only a target id from `demo/allowlist.json`; the repository and commit
-  come from that file, and the checked-out commit is verified.
+  accept a job id, a public repository and a full commit SHA; the workflow checks
+  the repository is public and small enough, and that the downloaded tarball is
+  that commit. The website reads the scan's snapshot artifact with its own
+  read-only token; the workflow holds no secrets.
 * **No code execution.** Nyx runs with `--no-verify`, so its dynamic
   verification never executes scanned code. Submodules and LFS objects are not
   fetched.
