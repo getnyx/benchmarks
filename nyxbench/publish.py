@@ -27,6 +27,7 @@ def summarize(run: dict) -> dict:
                 "id": s["id"],
                 "name": s["name"],
                 "version": s["version"],
+                "commit": s.get("commit"),
                 "status": s["status"],
                 "metrics": s["metrics"]["overall"],
                 "scan_seconds_median": s["timing"]["scan_seconds_median"],

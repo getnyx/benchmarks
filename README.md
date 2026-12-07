@@ -20,7 +20,6 @@ time and memory are measured and what the limitations are is in
 | `datasets/<id>/` | Notes on each dataset and how it is labelled |
 | `schemas/` | JSON Schemas for the published files |
 | `results/` | Published run bundles and `index.json` |
-| `demo/allowlist.json` | The only repositories and commits demo scans may use |
 | `scripts/` | Fetching, candidate builds, staging, upload and signed callbacks |
 | `.github/workflows/` | CI, version resolution, scanner builds, benchmark runs, publication, demo scans |
 

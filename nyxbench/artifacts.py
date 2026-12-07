@@ -61,7 +61,7 @@ def obtain(scanner: str, entry: dict, channel: str, cache: Path, override: str |
         exe = Path(override).resolve()
         if not exe.is_file():
             raise ArtifactError(f"override for {scanner} not found: {exe}")
-        art = ScannerArtifact(scanner, entry.get("version", "unknown"), channel, str(exe), "local-override", entry.get("commit"), file_sha256(exe))
+        art = ScannerArtifact(scanner, entry.get("version"), channel, str(exe), "local-override", entry.get("commit"), file_sha256(exe))
         return art, time.monotonic() - t0
 
     src = entry["source"]

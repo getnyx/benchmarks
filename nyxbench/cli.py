@@ -86,22 +86,37 @@ def cmd_run(args: argparse.Namespace) -> int:
 
     manifest = load_manifest(ROOT / "manifests" / "scanners.json")
     channel = manifest["channels"][args.channel]
-    overrides, rulesets = _kv(args.scanner_path), _kv(args.ruleset)
+    overrides, rulesets, commits = _kv(args.scanner_path), _kv(args.ruleset), _kv(args.scanner_commit)
     cache = Path(args.cache).resolve()
     artifacts = {}
     install_seconds = {}
     for sid in args.scanners.split(","):
         entry = channel.get(sid)
+        entry_channel = args.channel
+        if not entry and args.channel == "nightly" and sid != "nyx":
+            # OpenGrep and Semgrep CE publish no nightly builds, so a nightly run
+            # compares Nyx's nightly build against their pinned stable releases
+            # (METHODOLOGY.md, "Caveats"). The run records each scanner's channel.
+            entry, entry_channel = manifest["channels"]["stable"].get(sid), "stable"
+        if not entry and sid in overrides:
+            # A local build before the channel has a published one (for example a
+            # nightly built from source on this machine). The version comes from
+            # the executable itself and the source is recorded as local-override.
+            entry = {"version": None, "commit": commits.get(sid), "ruleset": {"id": f"{sid}-builtin"} if sid == "nyx" else {}}
         if not entry:
             print(f"{sid} has no pinned build on the {args.channel} channel", file=sys.stderr)
             return 2
         try:
-            art, secs = obtain(sid, entry, args.channel, cache, overrides.get(sid))
+            art, secs = obtain(sid, entry, entry_channel, cache, overrides.get(sid))
             attach_ruleset(art, entry, rulesets.get(sid), args.allow_unpinned)
         except ArtifactError as exc:
             print(f"artifact error: {exc}", file=sys.stderr)
             return 2
         reported = ADAPTERS[sid].probe_version(art)
+        if art.version is None:
+            art.version = reported
+            if art.ruleset and art.ruleset.get("source") == "built-in":
+                art.ruleset["version"] = reported
         if reported != art.version:
             print(f"{sid}: manifest says {art.version}, executable reports {reported}", file=sys.stderr)
             return 2
@@ -342,6 +357,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--channel", default="stable", choices=["stable", "nightly"])
     r.add_argument("--scanners", default="nyx,opengrep,semgrep")
     r.add_argument("--scanner-path", action="append", help="NAME=PATH local executable (recorded as local-override)")
+    r.add_argument("--scanner-commit", action="append", help="NAME=SHA source commit of a --scanner-path build that has no manifest entry")
     r.add_argument("--ruleset", action="append", help="NAME=PATH checkout of the scanner's pinned rule repository")
     r.add_argument("--cache", default=".cache/artifacts")
     r.add_argument("--out", default="results/runs")

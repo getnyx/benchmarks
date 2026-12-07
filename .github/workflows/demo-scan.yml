@@ -1,12 +1,15 @@
 name: demo-scan
 
-# Runs one Nyx scan for demo.getnyx.io. The website backend dispatches it with
-# a job id it generated and a target id from demo/allowlist.json; nobody can
-# choose a repository or commit here. The scan job holds no secrets and only
-# reads code. The callback job, gated by the demo-callback environment, signs
-# and posts the validated result back to the website.
+# Runs one Nyx scan for demo.getnyx.io. The website backend dispatches it with a
+# job id it generated and one commit of a public GitHub repository, which it has
+# already checked. This workflow checks the inputs again, downloads that commit
+# as a tarball (no git, no submodules, no LFS, symlinks removed), and runs
+# `nyx serve` on it with dynamic verification off: Nyx reads the code and never
+# runs it. The scan job holds no secrets and cannot write anywhere. The callback
+# job, gated by the demo-callback environment, uploads Nyx's packed state and a
+# summary to the website, which opens it in Nyx's own UI.
 
-run-name: "demo-scan ${{ inputs.job_id }} ${{ inputs.target }}"
+run-name: "demo-scan ${{ inputs.job_id }} ${{ inputs.repository }}"
 
 on:
   workflow_dispatch:
@@ -15,17 +18,14 @@ on:
         description: "Website job id (lowercase UUID)"
         required: true
         type: string
-      target:
-        description: "Allowlisted target id"
+      repository:
+        description: "Public GitHub repository, owner/name"
         required: true
-        type: choice
-        options: [juice-shop, nodegoat, webgoat, pygoat, dvwa]
-      preset:
-        description: "default = Nyx's normal output; full = every finding (--all)"
-        required: false
-        default: default
-        type: choice
-        options: [default, full]
+        type: string
+      commit:
+        description: "Full commit SHA to scan"
+        required: true
+        type: string
 
 permissions: {}
 
@@ -34,115 +34,77 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  NYX_ACTION_REF: getnyx/nyx@9514f7a5f5024d55e69108b9e133c09c6d22c571 # v0.9.0
+  # Same pinned build as the benchmark's stable channel (manifests/scanners.json).
+  NYX_VERSION: v0.9.0
+  NYX_ZIP: nyx-x86_64-unknown-linux-gnu.zip
+  NYX_SHA256: 92c7c4f694db3a52aa9f5d817b20f6502d7bab68298fa4c50ad685bdb0371ce8
+  MAX_REPO_MB: "250"
+  MAX_FILES: "200000"
+  STATE_ROOT: /tmp/nyxdemo
 
 jobs:
   scan:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 20
     permissions:
       contents: read
     env:
       JOB_ID: ${{ inputs.job_id }}
-      TARGET: ${{ inputs.target }}
-      PRESET: ${{ inputs.preset }}
-    outputs:
-      ok: ${{ steps.normalize.outcome == 'success' }}
+      REPOSITORY: ${{ inputs.repository }}
+      COMMIT: ${{ inputs.commit }}
     steps:
       - name: Validate inputs
         run: |
           [[ "$JOB_ID" =~ ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ ]] || { echo "bad job id"; exit 1; }
-          [[ "$TARGET" =~ ^[a-z0-9-]{1,40}$ ]] || { echo "bad target"; exit 1; }
-          [[ "$PRESET" =~ ^(default|full)$ ]] || { echo "bad preset"; exit 1; }
+          [[ "$REPOSITORY" =~ ^[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9._-]{1,100}$ ]] || { echo "bad repository"; exit 1; }
+          [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "bad commit"; exit 1; }
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: harness
           persist-credentials: false
+          sparse-checkout: scripts/demo_serve_scan.py
+          sparse-checkout-cone-mode: false
 
-      - name: Resolve target from the allowlist
-        id: target
-        run: |
-          python3 -I - <<'PY'
-          import json, os, re
-          allow = json.load(open("harness/demo/allowlist.json"))
-          t = {x["id"]: x for x in allow["targets"]}.get(os.environ["TARGET"])
-          if t is None:
-              raise SystemExit("target is not on the allowlist")
-          assert re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", t["repository"])
-          assert re.fullmatch(r"[0-9a-f]{40}", t["commit"])
-          lim = allow["limits"]
-          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
-              fh.write(f"repository={t['repository']}\ncommit={t['commit']}\n")
-              fh.write(f"max_mb={lim['max_checkout_mb']}\nmax_files={lim['max_files']}\n")
-          PY
-
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: ${{ steps.target.outputs.repository }}
-          ref: ${{ steps.target.outputs.commit }}
-          path: target
-          fetch-depth: 1
-          persist-credentials: false
-          submodules: false
-          lfs: false
-
-      - name: Check commit and size
+      - name: Check the repository is public and small enough
         env:
-          WANT: ${{ steps.target.outputs.commit }}
-          MAX_MB: ${{ steps.target.outputs.max_mb }}
-          MAX_FILES: ${{ steps.target.outputs.max_files }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          got=$(git -C target rev-parse HEAD)
-          [[ "$got" == "$WANT" ]] || { echo "checked out $got, expected $WANT"; exit 1; }
-          rm -rf target/.git
-          mb=$(du -sm target | cut -f1)
-          files=$(find target -type f | wc -l)
-          echo "checkout: ${mb} MB, ${files} files"
-          (( mb <= MAX_MB )) || { echo "checkout too large"; exit 1; }
+          read -r private size < <(gh api "repos/$REPOSITORY" --jq '"\(.private) \(.size)"')
+          [[ "$private" == false ]] || { echo "repository is not public"; exit 1; }
+          (( size / 1024 <= MAX_REPO_MB )) || { echo "repository is about $((size / 1024)) MB"; exit 1; }
+
+      - name: Download the commit
+        id: source
+        run: |
+          name=$(python3 -I harness/scripts/demo_serve_scan.py --checkout-name "$REPOSITORY")
+          dest="$STATE_ROOT/src/$name"
+          mkdir -p "$dest"
+          curl -fsSL --proto '=https' --max-filesize $((MAX_REPO_MB * 1024 * 1024)) \
+            -o "$RUNNER_TEMP/src.tar.gz" "https://codeload.github.com/$REPOSITORY/tar.gz/$COMMIT"
+          got=$(gzip -dc "$RUNNER_TEMP/src.tar.gz" | git get-tar-commit-id)
+          [[ "$got" == "$COMMIT" ]] || { echo "tarball is for $got, expected $COMMIT"; exit 1; }
+          tar -xzf "$RUNNER_TEMP/src.tar.gz" -C "$dest" --strip-components=1 --no-same-owner --no-same-permissions
+          find "$dest" -type l -delete
+          files=$(find "$dest" -type f | wc -l)
+          echo "downloaded $(du -sm "$dest" | cut -f1) MB, $files files"
           (( files <= MAX_FILES )) || { echo "too many files"; exit 1; }
-          echo "STARTED=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
-          echo "T0=$(date +%s.%N)" >> "$GITHUB_ENV"
+          echo "dir=$dest" >> "$GITHUB_OUTPUT"
 
-      - name: Preset arguments
-        id: preset
+      - name: Install Nyx ${{ env.NYX_VERSION }}
         run: |
-          args="--no-verify --index off"
-          if [[ "$PRESET" == full ]]; then args="$args --all"; fi
-          echo "args=$args" >> "$GITHUB_OUTPUT"
+          curl -fsSL --proto '=https' -o "$RUNNER_TEMP/$NYX_ZIP" "https://github.com/getnyx/nyx/releases/download/$NYX_VERSION/$NYX_ZIP"
+          echo "$NYX_SHA256  $RUNNER_TEMP/$NYX_ZIP" | sha256sum -c -
+          unzip -q -j "$RUNNER_TEMP/$NYX_ZIP" target/x86_64-unknown-linux-gnu/release/nyx -d "$RUNNER_TEMP/bin"
+          "$RUNNER_TEMP/bin/nyx" --version
 
-      - name: Nyx scan (JSON)
-        id: nyx
-        uses: getnyx/nyx@9514f7a5f5024d55e69108b9e133c09c6d22c571 # v0.9.0
-        with:
-          path: target
-          version: v0.9.0
-          format: json
-          args: ${{ steps.preset.outputs.args }}
-
-      - name: Nyx scan (SARIF)
+      - name: Scan with nyx serve
         env:
-          ARGS: ${{ steps.preset.outputs.args }}
+          SOURCE: ${{ steps.source.outputs.dir }}
         run: |
-          read -ra extra <<< "$ARGS"
-          nyx scan target --quiet --format sarif "${extra[@]}" > "$RUNNER_TEMP/nyx-results.sarif" || [[ $? -eq 1 ]]
-          echo "FINISHED=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
-          echo "DURATION=$(python3 -I -c 'import sys,time; print(round(time.time()-float(sys.argv[1]),2))' "$T0")" >> "$GITHUB_ENV"
-
-      - name: Normalize and validate
-        id: normalize
-        env:
-          NYX_VERSION: ${{ steps.nyx.outputs.nyx-version }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          mkdir -p out
-          python3 -I harness/scripts/demo_normalize.py \
-            --raw "$RUNNER_TEMP/nyx-results.json" --sarif "$RUNNER_TEMP/nyx-results.sarif" \
-            --root target --target "$TARGET" --allowlist harness/demo/allowlist.json \
-            --out out/result.json --job-id "$JOB_ID" --nyx-version "$NYX_VERSION" \
-            --action-ref "$NYX_ACTION_REF" --preset "$PRESET" \
-            --started "$STARTED" --finished "$FINISHED" --duration-s "$DURATION" --run-url "$RUN_URL"
-          cp "$RUNNER_TEMP/nyx-results.sarif" out/nyx-results.sarif
+          python3 -I harness/scripts/demo_serve_scan.py --nyx "$RUNNER_TEMP/bin/nyx" --root "$STATE_ROOT" \
+            --source "$SOURCE" --bundle out/bundle.tar.gz --summary out/summary.json --timeout 900
+          ls -l out
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -176,7 +138,7 @@ jobs:
           name: nyx-demo-${{ inputs.job_id }}
           path: in
 
-      - name: Post signed result to the website
+      - name: Send the result to the website
         env:
           DEMO_CALLBACK_URL: ${{ vars.DEMO_CALLBACK_URL }}
           DEMO_CALLBACK_SECRET: ${{ secrets.DEMO_CALLBACK_SECRET }}
@@ -184,9 +146,8 @@ jobs:
           [[ "$JOB_ID" =~ ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ ]] || exit 1
           [[ "$SCAN_RESULT" =~ ^(success|failure|cancelled|skipped)$ ]] || exit 1
           if [[ -z "$DEMO_CALLBACK_URL" || -z "$DEMO_CALLBACK_SECRET" ]]; then
-            echo "::warning::demo-callback environment is not configured; result stays in the artifact only."
+            echo "::warning::demo-callback environment is not configured; the result stays in the artifact only."
             exit 0
           fi
-          args=(--job-id "$JOB_ID" --status "$SCAN_RESULT")
-          [[ -f in/result.json ]] && args+=(--result in/result.json)
-          python3 -I harness/scripts/demo_callback.py "${args[@]}"
+          python3 -I harness/scripts/demo_callback.py --job-id "$JOB_ID" --status "$SCAN_RESULT" \
+            --summary in/summary.json --bundle in/bundle.tar.gz

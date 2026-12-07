@@ -2,6 +2,346 @@
  "schema_version": "1",
  "runs": [
   {
+   "run_id": "20261207-192640-nightly-nyx-corpus-c0c596a7",
+   "created_at": "2026-12-07T19:26:40Z",
+   "channel": "nightly",
+   "status": "complete",
+   "label": "Local reference run in the development container; Nyx built from master at 4cc338c; timings are indicative only",
+   "runner": "local-dev-container",
+   "dataset": {
+    "id": "nyx-corpus",
+    "title": "Nyx first-party corpus",
+    "first_party": true,
+    "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28",
+    "version": "master@2026-12-06",
+    "case_count": 1141,
+    "scoring_mode": "file"
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28",
+     "status": "ok",
+     "metrics": {
+      "tp": 522,
+      "fp": 1,
+      "tn": 547,
+      "fn": 71,
+      "errors": 0,
+      "cases": 1141,
+      "precision": 0.9981,
+      "recall": 0.8803,
+      "f1": 0.9355,
+      "fpr": 0.0018,
+      "youden_j": 0.8784
+     },
+     "scan_seconds_median": 2.175,
+     "peak_rss_bytes": 222150656
+    },
+    {
+     "id": "opengrep",
+     "name": "OpenGrep",
+     "version": "2.1.0",
+     "commit": "68a00d2db5c33efc871c59524053887280f2cd7c",
+     "status": "ok",
+     "metrics": {
+      "tp": 287,
+      "fp": 162,
+      "tn": 386,
+      "fn": 306,
+      "errors": 0,
+      "cases": 1141,
+      "precision": 0.6392,
+      "recall": 0.484,
+      "f1": 0.5509,
+      "fpr": 0.2956,
+      "youden_j": 0.1884
+     },
+     "scan_seconds_median": 11.645,
+     "peak_rss_bytes": 431452160
+    },
+    {
+     "id": "semgrep",
+     "name": "Semgrep CE",
+     "version": "1.188.0",
+     "commit": "009c04115dde67c5ebc25d35e19a00507067b7f2",
+     "status": "ok",
+     "metrics": {
+      "tp": 287,
+      "fp": 162,
+      "tn": 386,
+      "fn": 306,
+      "errors": 0,
+      "cases": 1141,
+      "precision": 0.6392,
+      "recall": 0.484,
+      "f1": 0.5509,
+      "fpr": 0.2956,
+      "youden_j": 0.1884
+     },
+     "scan_seconds_median": 35.022,
+     "peak_rss_bytes": 279482368
+    }
+   ]
+  },
+  {
+   "run_id": "20261207-191847-nightly-owasp-java-5bc80e36",
+   "created_at": "2026-12-07T19:18:47Z",
+   "channel": "nightly",
+   "status": "complete",
+   "label": "Local reference run in the development container; Nyx built from master at 4cc338c; timings are indicative only",
+   "runner": "local-dev-container",
+   "dataset": {
+    "id": "owasp-java",
+    "title": "OWASP Benchmark for Java v1.2",
+    "first_party": false,
+    "commit": "cf1a3e951c25e07dee587d5d6f5474f22f81928c",
+    "version": "1.2",
+    "case_count": 2740,
+    "scoring_mode": "class"
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28",
+     "status": "ok",
+     "metrics": {
+      "tp": 1154,
+      "fp": 107,
+      "tn": 1218,
+      "fn": 261,
+      "errors": 0,
+      "cases": 2740,
+      "precision": 0.9151,
+      "recall": 0.8155,
+      "f1": 0.8625,
+      "fpr": 0.0808,
+      "youden_j": 0.7348
+     },
+     "scan_seconds_median": 18.457,
+     "peak_rss_bytes": 1399746560
+    },
+    {
+     "id": "opengrep",
+     "name": "OpenGrep",
+     "version": "2.1.0",
+     "commit": "68a00d2db5c33efc871c59524053887280f2cd7c",
+     "status": "ok",
+     "metrics": {
+      "tp": 1145,
+      "fp": 511,
+      "tn": 814,
+      "fn": 270,
+      "errors": 0,
+      "cases": 2740,
+      "precision": 0.6914,
+      "recall": 0.8092,
+      "f1": 0.7457,
+      "fpr": 0.3857,
+      "youden_j": 0.4235
+     },
+     "scan_seconds_median": 37.789,
+     "peak_rss_bytes": 358584320
+    },
+    {
+     "id": "semgrep",
+     "name": "Semgrep CE",
+     "version": "1.188.0",
+     "commit": "009c04115dde67c5ebc25d35e19a00507067b7f2",
+     "status": "ok",
+     "metrics": {
+      "tp": 1118,
+      "fp": 552,
+      "tn": 773,
+      "fn": 297,
+      "errors": 0,
+      "cases": 2740,
+      "precision": 0.6695,
+      "recall": 0.7901,
+      "f1": 0.7248,
+      "fpr": 0.4166,
+      "youden_j": 0.3735
+     },
+     "scan_seconds_median": 61.787,
+     "peak_rss_bytes": 494002176
+    }
+   ]
+  },
+  {
+   "run_id": "20261207-191512-nightly-cve-replay-5bd3289a",
+   "created_at": "2026-12-07T19:15:12Z",
+   "channel": "nightly",
+   "status": "complete",
+   "label": "Local reference run in the development container; Nyx built from master at 4cc338c; timings are indicative only",
+   "runner": "local-dev-container",
+   "dataset": {
+    "id": "cve-replay",
+    "title": "CVE replay pairs (first-party reductions)",
+    "first_party": true,
+    "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28",
+    "version": "master@2026-12-06",
+    "case_count": 146,
+    "scoring_mode": "file"
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28",
+     "status": "ok",
+     "metrics": {
+      "tp": 69,
+      "fp": 0,
+      "tn": 68,
+      "fn": 9,
+      "errors": 0,
+      "cases": 146,
+      "precision": 1.0,
+      "recall": 0.8846,
+      "f1": 0.9388,
+      "fpr": 0.0,
+      "youden_j": 0.8846
+     },
+     "scan_seconds_median": 1.234,
+     "peak_rss_bytes": 114020352
+    },
+    {
+     "id": "opengrep",
+     "name": "OpenGrep",
+     "version": "2.1.0",
+     "commit": "68a00d2db5c33efc871c59524053887280f2cd7c",
+     "status": "ok",
+     "metrics": {
+      "tp": 37,
+      "fp": 18,
+      "tn": 50,
+      "fn": 41,
+      "errors": 0,
+      "cases": 146,
+      "precision": 0.6727,
+      "recall": 0.4744,
+      "f1": 0.5564,
+      "fpr": 0.2647,
+      "youden_j": 0.2097
+     },
+     "scan_seconds_median": 2.924,
+     "peak_rss_bytes": 420884480
+    },
+    {
+     "id": "semgrep",
+     "name": "Semgrep CE",
+     "version": "1.188.0",
+     "commit": "009c04115dde67c5ebc25d35e19a00507067b7f2",
+     "status": "ok",
+     "metrics": {
+      "tp": 37,
+      "fp": 18,
+      "tn": 50,
+      "fn": 41,
+      "errors": 0,
+      "cases": 146,
+      "precision": 0.6727,
+      "recall": 0.4744,
+      "f1": 0.5564,
+      "fpr": 0.2647,
+      "youden_j": 0.2097
+     },
+     "scan_seconds_median": 33.733,
+     "peak_rss_bytes": 237228032
+    }
+   ]
+  },
+  {
+   "run_id": "20261207-190338-nightly-benchproctor-js-ts-c33352eb",
+   "created_at": "2026-12-07T19:03:38Z",
+   "channel": "nightly",
+   "status": "complete",
+   "label": "Local reference run in the development container; Nyx built from master at 4cc338c; timings are indicative only",
+   "runner": "local-dev-container",
+   "dataset": {
+    "id": "benchproctor-js-ts",
+    "title": "BenchProctor 2026.12.01 (JavaScript and TypeScript)",
+    "first_party": false,
+    "commit": "1861ecbdf1d70f8f0d09174bf05c34b088499c39",
+    "version": "2026.12.01",
+    "case_count": 2880,
+    "scoring_mode": "class"
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28",
+     "status": "ok",
+     "metrics": {
+      "tp": 498,
+      "fp": 179,
+      "tn": 1261,
+      "fn": 942,
+      "errors": 0,
+      "cases": 2880,
+      "precision": 0.7356,
+      "recall": 0.3458,
+      "f1": 0.4705,
+      "fpr": 0.1243,
+      "youden_j": 0.2215
+     },
+     "scan_seconds_median": 9.78,
+     "peak_rss_bytes": 168349696
+    },
+    {
+     "id": "opengrep",
+     "name": "OpenGrep",
+     "version": "2.1.0",
+     "commit": "68a00d2db5c33efc871c59524053887280f2cd7c",
+     "status": "ok",
+     "metrics": {
+      "tp": 291,
+      "fp": 196,
+      "tn": 1244,
+      "fn": 1149,
+      "errors": 0,
+      "cases": 2880,
+      "precision": 0.5975,
+      "recall": 0.2021,
+      "f1": 0.302,
+      "fpr": 0.1361,
+      "youden_j": 0.066
+     },
+     "scan_seconds_median": 57.561,
+     "peak_rss_bytes": 300199936
+    },
+    {
+     "id": "semgrep",
+     "name": "Semgrep CE",
+     "version": "1.188.0",
+     "commit": "009c04115dde67c5ebc25d35e19a00507067b7f2",
+     "status": "ok",
+     "metrics": {
+      "tp": 291,
+      "fp": 196,
+      "tn": 1244,
+      "fn": 1149,
+      "errors": 0,
+      "cases": 2880,
+      "precision": 0.5975,
+      "recall": 0.2021,
+      "f1": 0.302,
+      "fpr": 0.1361,
+      "youden_j": 0.066
+     },
+     "scan_seconds_median": 133.246,
+     "peak_rss_bytes": 194277376
+    }
+   ]
+  },
+  {
    "run_id": "20261207-171533-stable-nyx-corpus-305ed3c3",
    "created_at": "2026-12-07T17:15:33Z",
    "channel": "stable",
@@ -22,6 +362,7 @@
      "id": "nyx",
      "name": "Nyx",
      "version": "0.9.0",
+     "commit": "9514f7a5f5024d55e69108b9e133c09c6d22c571",
      "status": "ok",
      "metrics": {
       "tp": 581,
@@ -43,6 +384,7 @@
      "id": "opengrep",
      "name": "OpenGrep",
      "version": "2.1.0",
+     "commit": "68a00d2db5c33efc871c59524053887280f2cd7c",
      "status": "ok",
      "metrics": {
       "tp": 287,
@@ -64,6 +406,7 @@
      "id": "semgrep",
      "name": "Semgrep CE",
      "version": "1.188.0",
+     "commit": "009c04115dde67c5ebc25d35e19a00507067b7f2",
      "status": "ok",
      "metrics": {
       "tp": 287,
@@ -104,6 +447,7 @@
      "id": "nyx",
      "name": "Nyx",
      "version": "0.9.0",
+     "commit": "9514f7a5f5024d55e69108b9e133c09c6d22c571",
      "status": "ok",
      "metrics": {
       "tp": 838,
@@ -125,6 +469,7 @@
      "id": "opengrep",
      "name": "OpenGrep",
      "version": "2.1.0",
+     "commit": "68a00d2db5c33efc871c59524053887280f2cd7c",
      "status": "ok",
      "metrics": {
       "tp": 1145,
@@ -146,6 +491,7 @@
      "id": "semgrep",
      "name": "Semgrep CE",
      "version": "1.188.0",
+     "commit": "009c04115dde67c5ebc25d35e19a00507067b7f2",
      "status": "ok",
      "metrics": {
       "tp": 1118,
@@ -186,6 +532,7 @@
      "id": "nyx",
      "name": "Nyx",
      "version": "0.9.0",
+     "commit": "9514f7a5f5024d55e69108b9e133c09c6d22c571",
      "status": "ok",
      "metrics": {
       "tp": 78,
@@ -207,6 +554,7 @@
      "id": "opengrep",
      "name": "OpenGrep",
      "version": "2.1.0",
+     "commit": "68a00d2db5c33efc871c59524053887280f2cd7c",
      "status": "ok",
      "metrics": {
       "tp": 37,
@@ -228,6 +576,7 @@
      "id": "semgrep",
      "name": "Semgrep CE",
      "version": "1.188.0",
+     "commit": "009c04115dde67c5ebc25d35e19a00507067b7f2",
      "status": "ok",
      "metrics": {
       "tp": 37,
@@ -268,6 +617,7 @@
      "id": "nyx",
      "name": "Nyx",
      "version": "0.9.0",
+     "commit": "9514f7a5f5024d55e69108b9e133c09c6d22c571",
      "status": "ok",
      "metrics": {
       "tp": 458,
@@ -289,6 +639,7 @@
      "id": "opengrep",
      "name": "OpenGrep",
      "version": "2.1.0",
+     "commit": "68a00d2db5c33efc871c59524053887280f2cd7c",
      "status": "ok",
      "metrics": {
       "tp": 291,
@@ -310,6 +661,7 @@
      "id": "semgrep",
      "name": "Semgrep CE",
      "version": "1.188.0",
+     "commit": "009c04115dde67c5ebc25d35e19a00507067b7f2",
      "status": "ok",
      "metrics": {
       "tp": 291,
