@@ -90,8 +90,12 @@ def obtain(scanner: str, entry: dict, channel: str, cache: Path, override: str |
                 info = zf.getinfo(names[0])
                 if info.file_size > 512 * 1024 * 1024:
                     raise ArtifactError("refusing to extract an executable over 512 MiB")
-                with zf.open(info) as src_fh, open(exe, "wb") as out:
+                # Write beside it and rename, so a copy that is running (another
+                # run, a demo server) is replaced rather than written over.
+                tmp = exe.with_suffix(".tmp")
+                with zf.open(info) as src_fh, open(tmp, "wb") as out:
                     shutil.copyfileobj(src_fh, out)
+                os.replace(tmp, exe)
         else:
             exe = blob
         exe.chmod(0o755)
@@ -157,8 +161,10 @@ def _untar(blob: Path, dest_dir: Path, asset: dict) -> Path:
         if names[0].size > 512 * 1024 * 1024:
             raise ArtifactError("refusing to extract an executable over 512 MiB")
         exe = dest_dir / member
-        with tf.extractfile(names[0]) as src_fh, open(exe, "wb") as out_fh:  # type: ignore[union-attr]
+        tmp = exe.with_suffix(".tmp")
+        with tf.extractfile(names[0]) as src_fh, open(tmp, "wb") as out_fh:  # type: ignore[union-attr]
             shutil.copyfileobj(src_fh, out_fh)
+        os.replace(tmp, exe)
         return exe
 
 
