@@ -41,6 +41,21 @@ ALL_LANGS = ("python", "javascript", "typescript", "go", "java", "php", "ruby", 
 _SEVERITY = {"error": "high", "warning": "medium", "info": "low", "critical": "critical", "high": "high", "medium": "medium", "low": "low"}
 
 
+_LANG_DIRS = {d for dirs in RULE_DIRS.values() for d in dirs}
+
+
+def short_rule_id(check_id: str) -> str:
+    """Drop the local checkout path Semgrep prefixes to ids of rules loaded from disk.
+
+    ``home.user.rules.semgrep-rules.java.lang.security.x`` -> ``java.lang.security.x``
+    """
+    parts = check_id.split(".")
+    for i, seg in enumerate(parts[:-1]):
+        if seg in _LANG_DIRS and i + 1 < len(parts) and parts[i + 1] not in _LANG_DIRS:
+            return ".".join(parts[i:])
+    return check_id
+
+
 def rule_paths(ruleset_root: str, language: str | None) -> list[str]:
     langs = (language,) if language else ALL_LANGS
     dirs: list[str] = []
@@ -116,7 +131,7 @@ class _SemgrepFamily(ScannerAdapter):
             out.append(
                 Finding(
                     scanner=self.id,
-                    rule_id=str(r.get("check_id", "")),
+                    rule_id=short_rule_id(str(r.get("check_id", ""))),
                     path=rel_posix(str(r.get("path", "")), suite.scan_root),
                     line=int((r.get("start") or {}).get("line") or 0),
                     severity=_SEVERITY.get(str(extra.get("severity", "")).lower(), "info"),

@@ -109,6 +109,7 @@ class NyxAdapter(ScannerAdapter):
             "json",
             "--quiet",
             "--no-verify",  # static analysis only: no build, no execution
+            "--all",  # disable display budgets (LOW caps, rollups) so every finding is emitted
             "--index",
             "off",  # cold scan: never reuse a previous index
         ]
@@ -121,6 +122,7 @@ class NyxAdapter(ScannerAdapter):
                 "args": argv[3:],
                 "threads": threads,
                 "engine_profile": "default (balanced)",
+                "notes": "--all turns off Nyx's display budgets, which by default hide LOW findings past 20 and roll up repeats; Semgrep and OpenGrep have no such caps.",
                 "ruleset": "built-in",
             },
         )

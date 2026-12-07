@@ -63,7 +63,7 @@ def _stage(suite: Suite, work: Path) -> tuple[Path, float]:
 
 def _gz_write(path: Path, data: bytes) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    with gzip.open(path, "wb", compresslevel=6, mtime=0) as fh:
+    with open(path, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", compresslevel=6, mtime=0) as fh:
         fh.write(data)
 
 
