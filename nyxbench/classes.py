@@ -52,6 +52,7 @@ CLASSES: dict[str, tuple[str, int, tuple[int, ...]]] = {
     "auth": ("Missing authorization", 862, (285, 639, 862, 863)),
     "data_exfil": ("Sensitive data exposure", 200, (200, 201, 359, 532)),
     "resource": ("Resource lifecycle", 772, (772, 775, 404)),
+    "redos": ("Regular expression denial of service", 1333, (1333,)),
 }
 
 _CWE_TO_CLASS: dict[int, str] = {}
@@ -104,6 +105,14 @@ OWASP_JAVA_CATEGORIES = {
     "weakrand": "weakrand",
     "securecookie": "securecookie",
     "trustbound": "trustbound",
+}
+
+OWASP_PYTHON_CATEGORIES = {
+    **OWASP_JAVA_CATEGORIES,
+    "codeinj": "codeinj",
+    "deserialization": "deserial",
+    "redirect": "redirect",
+    "xxe": "xxe",
 }
 
 BENCHPROCTOR_CATEGORIES = {

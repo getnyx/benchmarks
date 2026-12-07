@@ -21,7 +21,8 @@ def summarize(run: dict) -> dict:
         "status": run["status"],
         "label": run.get("label"),
         "runner": run["environment"].get("runner"),
-        "dataset": {k: run["dataset"][k] for k in ("id", "title", "first_party", "commit", "version", "case_count", "scoring_mode")},
+        "dataset": {k: run["dataset"][k] for k in ("id", "title", "first_party", "commit", "version", "case_count", "scoring_mode")}
+        | {k: run["dataset"][k] for k in ("vulnerable", "safe") if k in run["dataset"]},
         "scanners": [
             {
                 "id": s["id"],
@@ -30,6 +31,7 @@ def summarize(run: dict) -> dict:
                 "commit": s.get("commit"),
                 "status": s["status"],
                 "metrics": s["metrics"]["overall"],
+                **({"coverage": s["coverage"]} if s.get("coverage") else {}),
                 "scan_seconds_median": s["timing"]["scan_seconds_median"],
                 "peak_rss_bytes": s["memory"]["peak_rss_bytes"],
             }

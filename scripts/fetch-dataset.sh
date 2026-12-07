@@ -48,7 +48,7 @@ if [[ "$actual" != "$commit" ]]; then
   echo "fetched $actual, expected $commit" >&2
   exit 1
 fi
-if [[ "$name" == "benchproctor-js-ts" ]]; then
+if [[ "$name" == benchproctor-* ]]; then
   (cd "$dest/Benchmarks" && sha256sum --quiet -c SHASUMS256.txt)
 fi
 echo "$kind $name: $repo@$commit -> $dest"

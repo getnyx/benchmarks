@@ -25,6 +25,10 @@ class Case:
     cwe: int | None = None
     provenance: str | None = None
     notes: str | None = None
+    # Line ranges that decide the case, as (path, first line, last line). Empty
+    # means the whole of ``path`` decides it. Juliet puts a flawed function and
+    # its fixed twins in one file, so its cases are regions, not files.
+    regions: tuple[tuple[str, int, int], ...] = ()
 
     def to_json(self) -> dict[str, Any]:
         return asdict(self)

@@ -10,7 +10,8 @@ on:
     inputs:
       channel: { type: string, required: true }
       dataset: { type: string, required: true }
-      scanners: { type: string, required: false, default: "nyx,opengrep,semgrep" }
+      # "all": every pinned scanner that reads at least one of the dataset's languages.
+      scanners: { type: string, required: false, default: "all" }
       repeats: { type: string, required: false, default: "3" }
 
 permissions:
@@ -35,36 +36,43 @@ jobs:
       - name: Validate inputs
         run: |
           [[ "$CHANNEL" =~ ^(stable|nightly)$ ]] || exit 1
-          [[ "$DATASET" =~ ^(owasp-java|benchproctor-js-ts|nyx-corpus|cve-replay)$ ]] || exit 1
-          [[ "$SCANNERS" =~ ^(nyx|opengrep|semgrep)(,(nyx|opengrep|semgrep)){0,2}$ ]] || exit 1
+          python3 -I -c 'import json,os,sys; sys.exit(os.environ["DATASET"] not in json.load(open("manifests/datasets.json"))["datasets"])'
+          ids='nyx|opengrep|semgrep|sighthound|findsecbugs|bandit|gosec|njsscan'
+          [[ "$SCANNERS" == all || "$SCANNERS" =~ ^($ids)(,($ids)){0,7}$ ]] || exit 1
           [[ "$REPEATS" =~ ^[1-5]$ ]] || exit 1
       - name: Fetch pinned dataset
         run: scripts/fetch-dataset.sh dataset "$DATASET" .work/dataset
+      - name: Record toolchains
+        # gosec type-checks with Go, SpotBugs runs on Java, Sighthound builds with
+        # cargo; all three come preinstalled on ubuntu-24.04 and their versions
+        # are recorded here and in each bundle's environment.
+        run: go version; java -version; mvn -v | head -1; cargo --version
       - name: Fetch pinned rulesets
+        # Only scanners whose rules live in their own repository (OpenGrep, Semgrep).
         run: |
-          for s in ${SCANNERS//,/ }; do
-            if [[ "$s" != nyx ]]; then scripts/fetch-dataset.sh ruleset "$s" ".work/rules/$s"; fi
-          done
-      - name: Drop scanners without a build on this channel
-        id: available
-        run: |
-          avail=$(python3 -I -c '
+          for s in $(python3 -I -c '
           import json, os
-          ch = json.load(open("manifests/scanners.json"))["channels"][os.environ["CHANNEL"]]
-          want = os.environ["SCANNERS"].split(",")
-          print(",".join(s for s in want if ch.get(s)))')
-          echo "scanners=$avail" >> "$GITHUB_OUTPUT"
-          echo "Running: $avail"
+          ch = json.load(open("manifests/scanners.json"))["channels"]["stable"]
+          want = os.environ["SCANNERS"]
+          ids = list(ch) if want == "all" else want.split(",")
+          print(" ".join(s for s in ids if (ch.get(s) or {}).get("ruleset", {}).get("repo")))'); do
+            scripts/fetch-dataset.sh ruleset "$s" ".work/rules/$s"
+          done
+      - name: Compile Java for bytecode scanners
+        if: inputs.dataset == 'owasp-java'
+        run: scripts/build-java-bytecode.sh .work/dataset .work/bytecode
       - name: Run benchmark
-        env:
-          AVAILABLE: ${{ steps.available.outputs.scanners }}
+        # Scanners with no nightly build run their pinned stable release on the
+        # nightly channel; the bundle records each scanner's channel.
         run: |
           rulesets=()
-          for s in ${AVAILABLE//,/ }; do
-            if [[ "$s" != nyx ]]; then rulesets+=(--ruleset "$s=.work/rules/$s"); fi
+          for d in .work/rules/*/; do
+            [[ -d "$d" ]] && rulesets+=(--ruleset "$(basename "$d")=$d")
           done
+          extra=()
+          [[ -d .work/bytecode ]] && extra+=(--bytecode .work/bytecode)
           python3 -I -m nyxbench run --dataset "$DATASET" --dataset-root .work/dataset \
-            --channel "$CHANNEL" --scanners "$AVAILABLE" "${rulesets[@]}" \
+            --channel "$CHANNEL" --scanners "$SCANNERS" "${rulesets[@]}" "${extra[@]}" \
             --cache .work/cache --out bundles --threads 4 --repeats "$REPEATS" \
             --timeout 5400 --runner-label github-hosted-ubuntu-24.04
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

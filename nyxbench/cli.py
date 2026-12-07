@@ -90,7 +90,21 @@ def cmd_run(args: argparse.Namespace) -> int:
     cache = Path(args.cache).resolve()
     artifacts = {}
     install_seconds = {}
-    for sid in args.scanners.split(","):
+    if args.scanners == "all":
+        # Every scanner pinned in the manifest that reads at least one of the
+        # dataset's languages. Nightly runs fall back to stable builds below.
+        pinned = {k for ch in manifest["channels"].values() for k, v in ch.items() if v}
+        wanted = [sid for sid, a in ADAPTERS.items() if sid in pinned and any(covers(a.languages, c) for c in cases)]
+        if args.bytecode is None:
+            for sid in [w for w in wanted if ADAPTERS[w].needs_bytecode]:
+                print(f"leaving out {sid}: it needs --bytecode", file=sys.stderr)
+            wanted = [sid for sid in wanted if not ADAPTERS[sid].needs_bytecode]
+    else:
+        wanted = args.scanners.split(",")
+    for sid in wanted:
+        if sid not in ADAPTERS:
+            print(f"unknown scanner {sid!r}", file=sys.stderr)
+            return 2
         entry = channel.get(sid)
         entry_channel = args.channel
         if not entry and args.channel == "nightly" and sid != "nyx":
@@ -382,7 +396,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--dataset-root", required=True)
     r.add_argument("--suite", action="append", help="only these suite ids (repeatable)")
     r.add_argument("--channel", default="stable", choices=["stable", "nightly"])
-    r.add_argument("--scanners", default="nyx,opengrep,semgrep")
+    r.add_argument("--scanners", default="all", help="comma-separated ids, or 'all': every pinned scanner that reads the dataset's languages")
     r.add_argument("--scanner-path", action="append", help="NAME=PATH local executable (recorded as local-override)")
     r.add_argument("--scanner-commit", action="append", help="NAME=SHA source commit of a --scanner-path build that has no manifest entry")
     r.add_argument("--ruleset", action="append", help="NAME=PATH checkout of the scanner's pinned rule repository")

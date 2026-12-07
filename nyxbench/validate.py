@@ -45,6 +45,8 @@ def _check_metrics(m: dict, where: str, problems: list[str]) -> None:
         problems.append(f"{where}: precision must be null with no positive predictions")
     if m["fp"] + m["tn"] == 0 and m["fpr"] is not None:
         problems.append(f"{where}: fpr must be null with no safe cases")
+    if m["fp"] + m["tn"] > 0 and m["tp"] + m["fp"] > 0 and m["precision"] is None:
+        problems.append(f"{where}: precision missing")
     if m["tp"] + m["fp"] > 0 and m["precision"] is not None and abs(m["precision"] - m["tp"] / (m["tp"] + m["fp"])) > 1e-3:
         problems.append(f"{where}: precision does not match counts")
     if m["tp"] + m["fn"] > 0 and m["recall"] is not None and abs(m["recall"] - m["tp"] / (m["tp"] + m["fn"])) > 1e-3:

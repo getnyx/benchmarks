@@ -11,6 +11,17 @@ published.
 | Nyx | Official release binary (stable) or a build from `master` (nightly) | Compiled into the binary |
 | OpenGrep | Official release binary | `opengrep/opengrep-rules` at a pinned commit |
 | Semgrep CE | Official PyPI wheel, installed in a fresh virtualenv | `semgrep/semgrep-rules` at a pinned commit |
+| Sighthound | Built with `cargo install --locked` from `Corgea/Sighthound` at a pinned commit | Built in |
+| SpotBugs + Find Security Bugs | Official SpotBugs release tarball, Find Security Bugs plugin jar from Maven Central | Built in (plugin) |
+| Bandit | Official PyPI wheel with pinned dependencies | Built in |
+| gosec | Official release binary | Built in |
+| njsscan | Official PyPI wheel with pinned dependencies | Built in |
+
+Each scanner is scored only on the languages it reads (see Coverage below):
+Bandit on Python, gosec on Go, njsscan on JavaScript and TypeScript,
+SpotBugs + Find Security Bugs on Java (from compiled bytecode), Sighthound on
+Python, JavaScript, TypeScript, Java, Go, C#, Ruby and PHP. Nyx, Semgrep CE and
+OpenGrep are scored on every case.
 
 Every artifact is pinned by version and SHA-256 in `manifests/scanners.json`, and
 every rule repository by commit. The harness refuses to run with an artifact or
@@ -43,6 +54,18 @@ both are stored in every result (`scanners[].config`).
   --no-git-ignore --timeout 30 --jobs N --config <rule dirs> <root>`.
 * **OpenGrep:** the same flags as Semgrep CE without `--metrics` and
   `--disable-version-check`, which OpenGrep does not accept.
+* **Sighthound:** `sighthound <root> -o json --include-test-fixtures
+  --skip-minified false --threads N`. The two switches stop it skipping test
+  directories and minified files, which it does by default.
+* **SpotBugs + Find Security Bugs:** `spotbugs -textui -quiet -effort:max -low
+  -pluginList <plugin> -auxclasspath <cp> -sourcepath <root> -xml:withMessages`
+  over classes built by `scripts/build-java-bytecode.sh` (Maven compile, tests
+  skipped). Build time is not part of the scan time. Only findings in SpotBugs'
+  `SECURITY` category are scored.
+* **Bandit:** `bandit -r <root> -f json -q`.
+* **gosec:** `gosec -fmt json -quiet -no-fail -concurrency=N ./...`, run from the
+  suite root with module downloads switched off (`GOPROXY=off`).
+* **njsscan:** `njsscan --json <root>`.
 
 Before scanning, each suite is copied to a neutral directory without `.git`,
 `.gitignore` or `.semgrepignore` files (an empty `.semgrepignore` is written), so
@@ -59,9 +82,16 @@ finding is filtered by anything other than the published scoring rules below.
 | BenchProctor JS/TS | TheAuditorTool/BenchProctor 2026.12.01 | Apache-2.0 | 2880 (8 suites) | class | no |
 | Nyx corpus | getnyx/nyx `tests/benchmark` | GPL-3.0-or-later | 1141 | file | **yes** |
 | CVE replay | getnyx/nyx `tests/benchmark/cve_corpus` | per advisory | 146 | file | **yes** |
+| BenchProctor Go | TheAuditorTool/BenchProctor 2026.12.01 | Apache-2.0 | 1200 (4 suites) | class | no |
+| BenchProctor Rust | TheAuditorTool/BenchProctor 2026.12.01 | Apache-2.0 | 1200 (4 suites) | class | no |
+| BenchProctor Python | TheAuditorTool/BenchProctor 2026.12.01 | Apache-2.0 | 2160 (7 suites) | class | no |
+| OWASP Benchmark (Python) | OWASP-Benchmark/BenchmarkPython v0.1 | GPL-3.0 | 1230 | class | no |
+| Juliet C/C++ | NIST Juliet 1.3, arichardson/juliet-test-suite-c mirror | public domain / CC0-1.0 | 66518 (16 suites) | file, by function | no |
+| Snyk VulnBench | snyk-labs/snyk-vulnbench, 2.0 ground truth | Apache-2.0 | 104 flows in 20 apps | class, recall only | no |
 
 Datasets are fetched at a pinned commit by `scripts/fetch-dataset.sh` and never
 copied into this repository. BenchProctor's published checksums are verified.
+Each dataset's notes are in `datasets/<id>/README.md`.
 
 **First-party datasets are marked as such everywhere they appear.** The Nyx
 corpus and the CVE replay set are maintained by the Nyx project and used to
@@ -72,7 +102,8 @@ its release; that is reported, not corrected.
 
 ## Scoring
 
-A case is one labelled file: vulnerable or safe, with a vulnerability class.
+A case is one labelled file, or line ranges in files (Juliet, VulnBench):
+vulnerable or safe, with a vulnerability class.
 
 * Only findings the scanner marks as security findings count. For Nyx that is
   `category == "Security"`; for Semgrep CE and OpenGrep it is
@@ -99,9 +130,28 @@ A case is one labelled file: vulnerable or safe, with a vulnerability class.
   class-aware mode, and the count of such findings on case files is published
   as `unclassified_on_cases`.
 
+* **Coverage:** a scanner that only reads some languages is scored only on
+  cases in those languages. The rest are `SKIP`: left out of its counts,
+  reported as `skipped`, and its row says how many cases it covered. A
+  Python-only tool is not charged with misses on Java files it never claims to
+  read. A dataset none of a scanner's languages appear in is not run for it.
+* **Regions:** where a case is a line range rather than a file, only findings
+  inside the range decide it. Juliet keeps a flawed function and its fixed
+  twins in one file, so the flawed part is one vulnerable case and the fixed
+  parts one safe case; a finding in a fixed function is a false positive even
+  though the file also holds the flaw. Juliet's test driver (`INCLUDEMAIN`) is
+  not scored.
+* **Recall only:** Snyk VulnBench labels real flows in real applications and
+  has no safe cases, so there is nothing to be wrong about and precision, F1
+  and FPR are not reported. A flow is found when a finding that names its
+  class lands within 2 lines of its sink, the tolerance VulnBench's own scorer
+  uses. Its leaderboard ranks by recall.
+
 Metrics: precision, recall, F1, false-positive rate and Youden's J
 (recall − FPR, the OWASP Benchmark score). A rate whose denominator is zero is
-reported as `null` and shown as "n/a", never as 0.
+reported as `null` and shown as "n/a", never as 0. Precision is also `null`
+when no safe cases were scored, because it would read 1.0 for any scanner that
+finds anything.
 
 ## Failures
 

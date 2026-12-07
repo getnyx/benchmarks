@@ -21,7 +21,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        dataset: [owasp-java, benchproctor-js-ts, nyx-corpus, cve-replay]
+        dataset: [owasp-java, benchproctor-js-ts, benchproctor-go, benchproctor-rust, benchproctor-python, owasp-python, juliet-c-cpp, snyk-vulnbench, nyx-corpus, cve-replay]
     uses: ./.github/workflows/_run-benchmark.yml
     with:
       channel: stable

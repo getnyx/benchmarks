@@ -7,6 +7,8 @@ Rules (also published in METHODOLOGY.md):
   relative to the suite's scan root. Findings on other files (helpers,
   libraries, fixtures) are counted as ``unscored_findings`` and do not affect
   any metric.
+* Regions: where a case lists line ranges (Juliet), only findings inside those
+  ranges decide it; the rest of the file is like a helper file.
 * Duplicates: a case is one decision. Ten findings on one file count once.
 * ``class`` mode: a vulnerable case is a TP when a finding on its file names the
   case's class; otherwise FN. A safe case is an FP when a finding on its file
@@ -21,7 +23,8 @@ Rules (also published in METHODOLOGY.md):
   (reported as ``skipped``), so a Python-only tool is not charged with misses
   on Java files it never claims to read. Its row says how much it covered.
 * Undefined rates are ``None``, not 0: precision with no positive predictions,
-  FPR with no safe cases, and so on.
+  precision and FPR with no safe cases, and so on. A dataset with no safe
+  cases (Snyk VulnBench) therefore reports recall alone.
 """
 
 from __future__ import annotations
@@ -52,7 +55,9 @@ class Counts:
 
     def metrics(self) -> dict:
         tp, fp, tn, fn = self.tp, self.fp, self.tn, self.fn
-        precision = tp / (tp + fp) if tp + fp else None
+        # Without safe cases there is nothing to be wrong about, so precision
+        # would read 1.0 for any scanner that finds anything. Leave it undefined.
+        precision = tp / (tp + fp) if tp + fp and fp + tn else None
         recall = tp / (tp + fn) if tp + fn else None
         if precision is None or recall is None:
             f1 = None
@@ -107,7 +112,7 @@ def score_suite(
     """
     by_path: dict[str, list[Finding]] = defaultdict(list)
     stats = {"findings_total": 0, "security_findings": 0, "unscored_findings": 0, "unclassified_on_cases": 0}
-    case_paths = {c.path for c in cases}
+    case_paths = {c.path for c in cases} | {r[0] for c in cases for r in c.regions}
     if findings is not None:
         for f in findings:
             stats["findings_total"] += 1
@@ -128,7 +133,10 @@ def score_suite(
         if findings is None:
             outcomes.append({"case_id": c.case_id, "outcome": "ERROR", "file_outcome": "ERROR", "rules": []})
             continue
-        hits = by_path.get(c.path, [])
+        if c.regions:
+            hits = [f for (path, first, last) in c.regions for f in by_path.get(path, []) if first <= f.line <= last]
+        else:
+            hits = by_path.get(c.path, [])
         outcome, rules = _decide(c, hits, mode)
         file_outcome, _ = _decide(c, hits, "file")
         outcomes.append({"case_id": c.case_id, "outcome": outcome, "file_outcome": file_outcome, "rules": rules[:5]})
