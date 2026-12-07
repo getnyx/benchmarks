@@ -264,6 +264,50 @@
           "version": "1.0.2",
           "note": "njsscan's rules run on Semgrep CE, pinned in pins."
         }
+      },
+      "cppcheck": {
+        "version": "2.22.0",
+        "commit": "a436ca35ed1887bee789765122b65ed2d7a7e045",
+        "source": {
+          "type": "cmake-git",
+          "repo": "danmar/cppcheck",
+          "tag": "2.22.0",
+          "cmake_args": [
+            "-DBUILD_GUI=OFF",
+            "-DBUILD_TESTS=OFF",
+            "-DUSE_MATCHCOMPILER=Off",
+            "-DFILESDIR={prefix}/share/Cppcheck"
+          ],
+          "assets": {
+            "linux-x86_64": {
+              "member": "cppcheck"
+            }
+          }
+        },
+        "ruleset": {
+          "id": "cppcheck-builtin",
+          "version": "2.22.0",
+          "note": "Checks are built in; library configs (cfg/) are installed with the binary."
+        }
+      },
+      "flawfinder": {
+        "version": "2.0.20",
+        "source": {
+          "type": "pypi",
+          "package": "flawfinder",
+          "version": "2.0.20",
+          "assets": {
+            "linux-x86_64": {
+              "name": "flawfinder-2.0.20-py2.py3-none-any.whl",
+              "sha256": "4388670f27574cc42fed6bdb3c2dee42d1c383404240f3f56c8c079cc3fee321"
+            }
+          }
+        },
+        "ruleset": {
+          "id": "flawfinder-builtin",
+          "version": "2.0.20",
+          "note": "Rules are built in."
+        }
       }
     },
     "nightly": {
@@ -274,7 +318,9 @@
       "findsecbugs": null,
       "bandit": null,
       "gosec": null,
-      "njsscan": null
+      "njsscan": null,
+      "cppcheck": null,
+      "flawfinder": null
     }
   }
 }

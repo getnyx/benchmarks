@@ -131,6 +131,28 @@ def obtain(scanner: str, entry: dict, channel: str, cache: Path, override: str |
             )
         url = f"https://github.com/{src['repo']}/tree/{entry['commit']}"
         art = ScannerArtifact(scanner, entry["version"], channel, str(exe), f"cargo-git:{url}", entry.get("commit"), file_sha256(exe))
+    elif src["type"] == "cmake-git":
+        # Built from a pinned commit with CMake and installed under dest_dir.
+        # The bundle records the digest of the binary that actually ran.
+        exe = dest_dir / "bin" / asset.get("member", scanner)
+        if not exe.exists():
+            build = dest_dir / "src"
+            shutil.rmtree(build, ignore_errors=True)
+            build.mkdir(parents=True)
+            git = ["git", "-C", str(build), "-c", "core.hooksPath=/dev/null"]
+            subprocess.run(git[:3] + ["init", "-q"], check=True)
+            subprocess.run(git + ["fetch", "-q", "--depth", "1", f"https://github.com/{src['repo']}.git", entry["commit"]], check=True)
+            subprocess.run(git + ["checkout", "-q", "--detach", "FETCH_HEAD"], check=True)
+            if git_head(build) != entry["commit"]:
+                raise ArtifactError(f"{scanner}: fetched commit does not match the manifest")
+            out = build / "_build"
+            cmake_args = [a.replace("{prefix}", str(dest_dir)) for a in src.get("cmake_args", [])]
+            subprocess.run(["cmake", "-S", str(build), "-B", str(out), "-DCMAKE_BUILD_TYPE=Release", f"-DCMAKE_INSTALL_PREFIX={dest_dir}", *cmake_args], check=True)
+            subprocess.run(["cmake", "--build", str(out), "-j", str(os.cpu_count() or 2)], check=True)
+            subprocess.run(["cmake", "--install", str(out)], check=True)
+            shutil.rmtree(build, ignore_errors=True)
+        url = f"https://github.com/{src['repo']}/tree/{entry['commit']}"
+        art = ScannerArtifact(scanner, entry["version"], channel, str(exe), f"cmake-git:{url}", entry.get("commit"), file_sha256(exe))
     else:
         raise ArtifactError(f"unknown source type {src['type']!r}")
     plugin = entry.get("plugin")

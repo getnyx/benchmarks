@@ -89,3 +89,37 @@ class CoverageTest(unittest.TestCase):
         cases = [Case("j1", "s", "C.java", "java", True, None)]
         outcomes, _ = score_suite(cases, [], "file")
         self.assertEqual(outcomes[0]["outcome"], "FN")
+
+
+class CppcheckTest(unittest.TestCase):
+    def test_parse(self):
+        raw = b"""<?xml version="1.0" encoding="UTF-8"?>
+<results version="2"><cppcheck version="2.22.0"/><errors>
+<error id="nullPointer" severity="error" msg="Null pointer dereference: p" verbose="v" cwe="476" file0="/scan/root/a.c"><location file="/scan/root/a.c" line="12" column="5"/></error>
+<error id="variableScope" severity="style" msg="scope" verbose="v" cwe="398"><location file="/scan/root/a.c" line="3" column="1"/></error>
+<error id="toomanyconfigs" severity="information" msg="cfgs" verbose="v"/>
+</errors></results>"""
+        a, b = ADAPTERS["cppcheck"].parse(raw, SUITE)
+        self.assertEqual((a.path, a.line, a.cwes, a.security), ("a.c", 12, (476,), True))
+        self.assertIn("null_deref", a.classes)
+        self.assertFalse(b.security)
+
+    def test_malformed(self):
+        with self.assertRaises(MalformedOutput):
+            ADAPTERS["cppcheck"].parse(b"not xml", SUITE)
+
+
+class FlawfinderTest(unittest.TestCase):
+    def test_parse(self):
+        raw = (
+            "File,Line,Column,DefaultLevel,Level,Category,Name,Warning,Suggestion,Note,CWEs,Context,Fingerprint,ToolVersion,RuleId,HelpUri\n"
+            '/scan/root/b.c,7,5,4,4,format,printf,"If format strings can be influenced",Use a constant,,CWE-134,"printf(s);",abc,2.0.20,FF1016,https://x\n'
+        ).encode()
+        (f,) = ADAPTERS["flawfinder"].parse(raw, SUITE)
+        self.assertEqual((f.path, f.line, f.cwes, f.severity, f.rule_id), ("b.c", 7, (134,), "high", "FF1016"))
+        self.assertIn("format_string", f.classes)
+
+    def test_empty_and_malformed(self):
+        self.assertEqual(ADAPTERS["flawfinder"].parse(b"", SUITE), [])
+        with self.assertRaises(MalformedOutput):
+            ADAPTERS["flawfinder"].parse(b"garbage,here\n1,2\n", SUITE)

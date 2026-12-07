@@ -327,3 +327,109 @@ class FindSecBugsAdapter(ScannerAdapter):
             if re.fullmatch(r"\d+(\.\d+)+\S*", line.strip()):
                 return line.strip()
         return "unknown"
+
+
+class CppcheckAdapter(ScannerAdapter):
+    """Cppcheck with its default checks plus ``warning``.
+
+    Cppcheck has no security category, so findings of severity ``error`` and
+    ``warning`` count as security findings (memory safety, undefined behaviour,
+    buffer and pointer misuse); ``style``, ``performance``, ``portability`` and
+    ``information`` stay in the raw output.
+    """
+
+    id = "cppcheck"
+    name = "Cppcheck"
+    homepage = "https://cppcheck.sourceforge.io/"
+    license = "GPL-3.0"
+    languages = ("c", "cpp")
+    _SECURITY = {"error", "warning"}
+
+    def invocation(self, artifact: ScannerArtifact, suite: Suite, out_dir: Path, threads: int) -> Invocation:
+        out = out_dir / "cppcheck.xml"
+        # --max-configs=1: one preprocessor configuration per file. Juliet's
+        # OMITBAD/OMITGOOD guards are then all off, so both parts are checked.
+        args = ["--enable=warning", "--xml", "--xml-version=2", "--quiet", "--max-configs=1"]
+        argv = [artifact.executable, *args, f"-j{threads}", f"--output-file={out}", suite.scan_root]
+        return Invocation(argv=argv, env={}, output_file=str(out), output_on_stdout=False, config={"args": args, "threads": threads, "ruleset": "cppcheck-builtin"})
+
+    def parse(self, raw: bytes, suite: Suite) -> list[Finding]:
+        try:
+            root = ET.fromstring(raw)
+        except ET.ParseError as exc:
+            raise MalformedOutput(f"cppcheck output is not XML: {exc}") from exc
+        if root.tag != "results" or root.find("errors") is None:
+            raise MalformedOutput("cppcheck output has no <errors>")
+        out = []
+        for e in root.iter("error"):
+            loc = e.find("location")
+            if loc is None or not loc.get("file"):
+                continue
+            sev = e.get("severity", "")
+            cwes = _cwes(e.get("cwe"))
+            out.append(
+                Finding(
+                    scanner=self.id,
+                    rule_id=str(e.get("id", "")),
+                    path=rel_posix(str(loc.get("file")), suite.scan_root),
+                    line=int(loc.get("line") or 0),
+                    severity={"error": "high", "warning": "medium"}.get(sev, "info"),
+                    message=str(e.get("msg") or "")[:500],
+                    cwes=cwes,
+                    classes=_classes(cwes),
+                    security=sev in self._SECURITY,
+                )
+            )
+        return out
+
+    def probe_version(self, artifact: ScannerArtifact) -> str:
+        line = _version_line([artifact.executable, "--version"])
+        return line.split()[-1] if line.startswith("Cppcheck") else line
+
+
+class FlawfinderAdapter(ScannerAdapter):
+    """Flawfinder: a lexical scanner for risky C and C++ calls.
+
+    Every hit is a security finding at its default minimum level (1).
+    """
+
+    id = "flawfinder"
+    name = "Flawfinder"
+    homepage = "https://dwheeler.com/flawfinder/"
+    license = "GPL-2.0-or-later"
+    languages = ("c", "cpp")
+
+    def invocation(self, artifact: ScannerArtifact, suite: Suite, out_dir: Path, threads: int) -> Invocation:
+        out = out_dir / "flawfinder.csv"
+        args = ["--csv", "--dataonly", "--quiet"]
+        argv = [artifact.executable, *args, suite.scan_root]
+        return Invocation(argv=argv, env={}, output_file=str(out), output_on_stdout=True, config={"args": args, "threads": 1, "ruleset": "flawfinder-builtin"})
+
+    def parse(self, raw: bytes, suite: Suite) -> list[Finding]:
+        import csv
+        import io
+
+        text = raw.decode("utf-8", errors="replace")
+        rows = list(csv.DictReader(io.StringIO(text)))
+        if text.strip() and (not rows or "File" not in rows[0] or "Line" not in rows[0]):
+            raise MalformedOutput("flawfinder output is not its CSV format")
+        out = []
+        for r in rows:
+            cwes = _cwes(*re.findall(r"CWE-\d+", r.get("CWEs") or ""))
+            lvl = int(r.get("Level") or 0)
+            out.append(
+                Finding(
+                    scanner=self.id,
+                    rule_id=str(r.get("RuleId") or r.get("Name") or ""),
+                    path=rel_posix(str(r.get("File", "")), suite.scan_root),
+                    line=int(r.get("Line") or 0),
+                    severity="high" if lvl >= 4 else "medium" if lvl >= 2 else "low",
+                    message=str(r.get("Warning") or "")[:500],
+                    cwes=cwes,
+                    classes=_classes(cwes),
+                )
+            )
+        return out
+
+    def probe_version(self, artifact: ScannerArtifact) -> str:
+        return _version_line([artifact.executable, "--version"]).splitlines()[0].strip()

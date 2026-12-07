@@ -16,10 +16,13 @@ published.
 | Bandit | Official PyPI wheel with pinned dependencies | Built in |
 | gosec | Official release binary | Built in |
 | njsscan | Official PyPI wheel with pinned dependencies | Built in |
+| Cppcheck | Built with CMake from `danmar/cppcheck` at a pinned release commit | Built in |
+| Flawfinder | Official PyPI wheel | Built in |
 
 Each scanner is scored only on the languages it reads (see Coverage below):
 Bandit on Python, gosec on Go, njsscan on JavaScript and TypeScript,
-SpotBugs + Find Security Bugs on Java (from compiled bytecode), Sighthound on
+SpotBugs + Find Security Bugs on Java (from compiled bytecode), Cppcheck and
+Flawfinder on C and C++, Sighthound on
 Python, JavaScript, TypeScript, Java, Go, C#, Ruby and PHP. Nyx, Semgrep CE and
 OpenGrep are scored on every case.
 
@@ -66,6 +69,13 @@ both are stored in every result (`scanners[].config`).
 * **gosec:** `gosec -fmt json -quiet -no-fail -concurrency=N ./...`, run from the
   suite root with module downloads switched off (`GOPROXY=off`).
 * **njsscan:** `njsscan --json <root>`.
+* **Cppcheck:** `cppcheck --enable=warning --xml --xml-version=2 --quiet
+  --max-configs=1 -jN <root>`. Cppcheck has no security category, so findings
+  of severity `error` and `warning` are scored and style, performance and
+  portability notes are not. One preprocessor configuration per file is
+  checked, which keeps Juliet's flawed and fixed parts both in view.
+* **Flawfinder:** `flawfinder --csv --dataonly --quiet <root>`, at its default
+  minimum risk level. Every hit is scored.
 
 Before scanning, each suite is copied to a neutral directory without `.git`,
 `.gitignore` or `.semgrepignore` files (an empty `.semgrepignore` is written), so

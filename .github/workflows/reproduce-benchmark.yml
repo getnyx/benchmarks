@@ -16,7 +16,7 @@ on:
         options: [owasp-java, benchproctor-js-ts, benchproctor-go, benchproctor-rust, benchproctor-python, owasp-python, juliet-c-cpp, snyk-vulnbench, nyx-corpus, cve-replay]
       scanners:
         type: choice
-        options: ["all", "nyx", "opengrep", "semgrep", "sighthound", "findsecbugs", "bandit", "gosec", "njsscan"]
+        options: ["all", "nyx", "opengrep", "semgrep", "sighthound", "findsecbugs", "bandit", "gosec", "njsscan", "cppcheck", "flawfinder"]
         default: "all"
       repeats:
         type: choice
