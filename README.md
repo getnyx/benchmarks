@@ -62,6 +62,9 @@ See [SECURITY.md](SECURITY.md).
 
 ## Licences
 
+The harness, workflows and published results in this repository are
+GPL-3.0-or-later, the same as Nyx. See [LICENSE](LICENSE).
+
 Scanners, rules and datasets keep their own licences and are fetched from
 upstream at run time; none is redistributed here. Published results contain rule
 ids, file paths within datasets and counts, not rule or dataset content.
