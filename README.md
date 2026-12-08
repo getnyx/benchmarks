@@ -1,9 +1,9 @@
 # Nyx benchmarks
 
 Reproducible, published benchmarks of [Nyx](https://getnyx.io) against OpenGrep
-and Semgrep CE, and the workflow that runs scans for demo.getnyx.io.
+and Semgrep CE, and the workflow that runs scans for [demo.getnyx.io](https://demo.getnyx.io).
 
-Results are shown at benchmark.getnyx.io. Every number there comes from a run
+Results are shown at [benchmark.getnyx.io](https://benchmark.getnyx.io). Every number there comes from a run
 directory in `results/runs/`, produced by a workflow in this repository from
 pinned scanners, pinned rules and pinned datasets. How cases are scored, how
 time and memory are measured and what the limitations are is in
