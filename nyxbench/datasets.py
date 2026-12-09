@@ -432,7 +432,7 @@ def load_juliet(root: Path) -> list[Suite]:
                 langs[key] = "cpp"
             else:
                 langs.setdefault(key, "c")
-        suite = Suite(f"juliet/{folder}", str(cwe_dir), None, classes=(cls,))
+        suite = Suite(f"juliet/{folder}", str(cwe_dir), None, classes=(cls,), support_dirs=(str(root / "testcasesupport"),))
         for key, g in sorted(groups.items()):
             if not g["bad"] or not g["good"]:
                 raise DatasetError(f"Juliet test case {folder}/{key} lacks a bad or good part")

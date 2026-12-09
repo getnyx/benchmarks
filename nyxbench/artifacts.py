@@ -78,8 +78,10 @@ def obtain(scanner: str, entry: dict, channel: str, cache: Path, override: str |
         if not blob.exists():
             _download(url, blob, os.environ.get("NYXBENCH_GITHUB_TOKEN"))
         _verify(blob, asset["sha256"])
-        if asset["name"].endswith((".tar.gz", ".tgz")):
+        if asset["name"].endswith((".tar.gz", ".tgz", ".tar.xz")):
             exe = _untar(blob, dest_dir, asset)
+        elif blob.suffix == ".zip" and asset.get("tree"):
+            exe = _unzip_tree(blob, dest_dir, asset)
         elif blob.suffix == ".zip":
             member = asset.get("member", scanner)
             exe = dest_dir / member
@@ -155,6 +157,17 @@ def obtain(scanner: str, entry: dict, channel: str, cache: Path, override: str |
         art = ScannerArtifact(scanner, entry["version"], channel, str(exe), f"cmake-git:{url}", entry.get("commit"), file_sha256(exe))
     else:
         raise ArtifactError(f"unknown source type {src['type']!r}")
+    # Further pinned files a scanner needs beside its executable (Joern's query
+    # database), each verified like the scanner itself.
+    for extra in entry.get("extras", []):
+        path = dest_dir / extra["url"].rsplit("/", 1)[-1]
+        if not path.exists():
+            _download(extra["url"], path)
+        _verify(path, extra["sha256"])
+        art.extra.setdefault("extras", {})[extra["name"]] = str(path)
+        art.extra.setdefault("extras_sha256", {})[extra["name"]] = "sha256:" + extra["sha256"].removeprefix("sha256:")
+        if extra.get("ruleset"):
+            art.extra["ruleset_sha256"] = "sha256:" + extra["sha256"].removeprefix("sha256:")
     plugin = entry.get("plugin")
     if plugin:
         jar = dest_dir / plugin["url"].rsplit("/", 1)[-1]
@@ -165,14 +178,45 @@ def obtain(scanner: str, entry: dict, channel: str, cache: Path, override: str |
     return art, time.monotonic() - t0
 
 
+def _unzip_tree(blob: Path, dest_dir: Path, asset: dict) -> Path:
+    """Extract a whole release zip (``tree``), keeping executable bits."""
+    out = dest_dir / "tree"
+    if not out.exists():
+        tmp = dest_dir / "tree.tmp"
+        shutil.rmtree(tmp, ignore_errors=True)
+        with zipfile.ZipFile(blob) as zf:
+            for info in zf.infolist():
+                target = (tmp / info.filename).resolve()
+                if not str(target).startswith(str(tmp.resolve()) + os.sep):
+                    raise ArtifactError(f"{asset['name']}: entry {info.filename!r} escapes the archive")
+                zf.extract(info, tmp)
+                mode = (info.external_attr >> 16) & 0o777
+                if mode and not info.is_dir():
+                    target.chmod(mode)
+        os.replace(tmp, out)
+    exe = out / asset["member"]
+    if not exe.is_file():
+        raise ArtifactError(f"{asset['name']}: no '{asset['member']}' in the archive")
+    return exe
+
+
 def _untar(blob: Path, dest_dir: Path, asset: dict) -> Path:
-    """Extract a release tarball: one executable, or the whole tree (``tree``)."""
+    """Extract a release tarball: one executable, or the whole tree (``tree``).
+
+    ``members`` limits a tree to the listed path prefixes (the LLVM release
+    holds the whole toolchain; the benchmark needs clang and its headers).
+    """
     member = asset.get("member", blob.name.split("_")[0])
-    with tarfile.open(blob, "r:gz") as tf:
+    with tarfile.open(blob, "r:*") as tf:
         if asset.get("tree"):
             out = dest_dir / "tree"
             if not out.exists():
-                tf.extractall(out, filter="data")
+                prefixes = tuple(asset.get("members") or ())
+                wanted = [m for m in tf.getmembers() if not prefixes or m.name.startswith(prefixes)] if prefixes else None
+                tmp = dest_dir / "tree.tmp"
+                shutil.rmtree(tmp, ignore_errors=True)
+                tf.extractall(tmp, members=wanted, filter="data")
+                os.replace(tmp, out)
             exe = out / member
             if not exe.is_file():
                 raise ArtifactError(f"{asset['name']}: no '{member}' in the archive")
@@ -201,7 +245,7 @@ def git_head(path: Path) -> str | None:
 def attach_ruleset(art: ScannerArtifact, entry: dict, root: str | None, allow_unpinned: bool) -> None:
     rs = entry.get("ruleset") or {}
     if "repo" not in rs:  # built into the scanner
-        art.ruleset = {"id": rs.get("id", "builtin"), "version": rs.get("version"), "digest": art.extra.get("plugin_sha256") or art.sha256, "source": "built-in"}
+        art.ruleset = {"id": rs.get("id", "builtin"), "version": rs.get("version"), "digest": art.extra.get("ruleset_sha256") or art.extra.get("plugin_sha256") or art.sha256, "source": "built-in"}
         return
     if not root:
         raise ArtifactError(f"{art.scanner} needs a checkout of {rs['repo']} (pass --ruleset {art.scanner}=PATH)")

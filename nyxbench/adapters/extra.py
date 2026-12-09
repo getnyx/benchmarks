@@ -4,10 +4,12 @@ Each of these covers only some languages, listed in ``languages``. A case in a
 language the scanner does not cover is scored ``SKIP``: it is left out of that
 scanner's counts rather than read as a miss (METHODOLOGY.md, "Coverage").
 
-Every scanner runs with its built-in rules and default settings, apart from
-switching off anything that would hide files from it (test-directory or
-minified-file skipping). Findings are classified with the CWE ids the scanner
-itself reports; nothing is tuned per dataset.
+Every scanner runs with its built-in rules in the strongest analysis mode it
+documents as supported (Cppcheck's exhaustive check level, gosec's audit mode,
+SpotBugs at maximum effort), and with anything switched off that would hide
+files from it (test-directory or minified-file skipping). Findings are
+classified with the CWE ids the scanner itself reports; nothing is tuned per
+dataset.
 """
 
 from __future__ import annotations
@@ -104,10 +106,12 @@ class GosecAdapter(ScannerAdapter):
         # staged tree and off the network.
         cache = out_dir / "go"
         env = {"GOCACHE": str(cache / "build"), "GOPATH": str(cache / "path"), "GOFLAGS": "-mod=mod", "GOPROXY": "off", "GOTOOLCHAIN": "local", "GO111MODULE": "auto"}
-        argv = [artifact.executable, "-fmt", "json", "-out", str(out), "-quiet", "-no-fail", f"-concurrency={threads}", "./..."]
+        # -enable-audit: gosec's audit mode, which turns on its extra checks.
+        # -tests: test files are scanned too, like every other staged file.
+        argv = [artifact.executable, "-fmt", "json", "-out", str(out), "-quiet", "-no-fail", "-enable-audit", "-tests", f"-concurrency={threads}", "./..."]
         # gosec resolves ./... against its working directory.
         argv = ["sh", "-c", 'cd "$1" && shift && exec "$@"', "gosec", suite.scan_root, *argv]
-        return Invocation(argv=argv, env=env, output_file=str(out), output_on_stdout=False, config={"args": ["-fmt", "json", "-quiet", "-no-fail", "./..."], "threads": threads, "ruleset": "gosec-builtin"})
+        return Invocation(argv=argv, env=env, output_file=str(out), output_on_stdout=False, config={"args": ["-fmt", "json", "-quiet", "-no-fail", "-enable-audit", "-tests", "./..."], "threads": threads, "ruleset": "gosec-builtin"})
 
     def parse(self, raw: bytes, suite: Suite) -> list[Finding]:
         doc = _json(raw, self.id)
@@ -349,7 +353,9 @@ class CppcheckAdapter(ScannerAdapter):
         out = out_dir / "cppcheck.xml"
         # --max-configs=1: one preprocessor configuration per file. Juliet's
         # OMITBAD/OMITGOOD guards are then all off, so both parts are checked.
-        args = ["--enable=warning", "--xml", "--xml-version=2", "--quiet", "--max-configs=1"]
+        # --check-level=exhaustive: Cppcheck's deepest value-flow analysis
+        # (the default "normal" level limits it for speed).
+        args = ["--enable=warning", "--check-level=exhaustive", "--xml", "--xml-version=2", "--quiet", "--max-configs=1"]
         argv = [artifact.executable, *args, f"-j{threads}", f"--output-file={out}", suite.scan_root]
         return Invocation(argv=argv, env={}, output_file=str(out), output_on_stdout=False, config={"args": args, "threads": threads, "ruleset": "cppcheck-builtin"})
 

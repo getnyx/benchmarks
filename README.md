@@ -1,7 +1,8 @@
 # Nyx benchmarks
 
-Reproducible, published benchmarks of [Nyx](https://getnyx.io) against OpenGrep
-and Semgrep CE, and the workflow that runs scans for [demo.getnyx.io](https://demo.getnyx.io).
+Reproducible, published benchmarks of [Nyx](https://getnyx.io) against other
+free static analysers (OpenGrep, Semgrep CE, CodeQL, Joern, the Clang Static
+Analyzer and more), each run in its strongest supported configuration, and the workflow that runs scans for [demo.getnyx.io](https://demo.getnyx.io).
 
 Results are shown at [benchmark.getnyx.io](https://benchmark.getnyx.io). Every number there comes from a run
 directory in `results/runs/`, produced by a workflow in this repository from

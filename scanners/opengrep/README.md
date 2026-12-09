@@ -6,6 +6,9 @@
 * Rules: `opengrep/opengrep-rules` at a pinned commit (LGPL-2.1 with Commons
   Clause). Fetched at run time, never redistributed.
 * Invocation: `opengrep scan --json --output F --jobs N --timeout 30
-  --no-git-ignore --config <rule dirs> <root>`. OpenGrep has no `--metrics` flag.
+  --no-git-ignore --taint-intrafile --enable-interfile --interfile-depth=-1
+  --config <rule dirs> <root>`. The last three flags turn on OpenGrep's
+  inter-procedural and inter-file taint analysis with no depth limit, its
+  strongest documented mode. OpenGrep has no `--metrics` flag.
 * Security findings: `metadata.category == "security"`. Classes come from
   `metadata.cwe`.

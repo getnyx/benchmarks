@@ -112,6 +112,8 @@ class NyxAdapter(ScannerAdapter):
             "--all",  # disable display budgets (LOW caps, rollups) so every finding is emitted
             "--index",
             "off",  # cold scan: never reuse a previous index
+            "--engine-profile",
+            "deep",  # strongest documented profile: adds backwards taint to the default stack
         ]
         return Invocation(
             argv=argv,
@@ -121,7 +123,7 @@ class NyxAdapter(ScannerAdapter):
             config={
                 "args": argv[3:],
                 "threads": threads,
-                "engine_profile": "default (balanced)",
+                "engine_profile": "deep",
                 "notes": "--all turns off Nyx's display budgets, which by default hide LOW findings past 20 and roll up repeats; Semgrep and OpenGrep have no such caps.",
                 "ruleset": "built-in",
             },
