@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "updated_at": "2026-12-09T20:30:00Z",
+  "updated_at": "2026-12-10T18:43:12Z",
   "notes": "Pinned scanner builds per channel. Only resolve-versions.yml + build-scanners.yml update this file, and only after smoke tests pass. Artifacts are fetched from their upstream sources; this repository does not redistribute scanner binaries or rules.",
   "channels": {
     "stable": {
@@ -47,16 +47,16 @@
         }
       },
       "semgrep": {
-        "version": "1.188.0",
-        "commit": "009c04115dde67c5ebc25d35e19a00507067b7f2",
+        "version": "1.189.0",
+        "commit": "aa20ece06c260b325a7c0657bd6da380d87b1711",
         "source": {
           "type": "pypi",
           "package": "semgrep",
-          "version": "1.188.0",
+          "version": "1.189.0",
           "assets": {
             "linux-x86_64": {
-              "name": "semgrep-1.188.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl",
-              "sha256": "3f735055464fd2d3737b479d4e965d47e93803c59c872678efce552e84c69d9f"
+              "name": "semgrep-1.189.0-cp310.cp311.cp312.cp313.cp314.cp315.py310.py311.py312.py313.py314.py315-none-manylinux_2_34_x86_64.whl",
+              "sha256": "9e811f0c93b0ca03a3c7400aa9ba9626ff665ca077172070a0d0f97c45f88739"
             }
           }
         },
@@ -390,7 +390,27 @@
       }
     },
     "nightly": {
-      "nyx": null,
+      "nyx": {
+        "version": "0.9.0+3ccb7631cbf4",
+        "commit": "3ccb7631cbf4dca3eb43b68cdad9e22e4d430261",
+        "branch": "master",
+        "source": {
+          "type": "github-release",
+          "repo": "getnyx/benchmarks",
+          "tag": "nyx-nightly-3ccb7631cbf4",
+          "assets": {
+            "linux-x86_64": {
+              "name": "nyx.zip",
+              "sha256": "bc7d23b19855c6a4f75957ea586712323db91275001dd320b93d419d81578161",
+              "member": "nyx"
+            }
+          }
+        },
+        "ruleset": {
+          "id": "nyx-builtin",
+          "version": "0.9.0+3ccb7631cbf4"
+        }
+      },
       "opengrep": null,
       "semgrep": null,
       "sighthound": null,
