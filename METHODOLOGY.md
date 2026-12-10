@@ -295,6 +295,15 @@ or dispatch `reproduce-benchmark.yml` with the dataset and channel.
 
 ## Known limitations
 
+* Go toolchain: two BenchProctor Go suites declare Go 1.27 and some Snyk
+  VulnBench projects declare Go 1.25 or 1.27. gosec and CodeQL type-check
+  through the Go toolchain on `PATH` and run offline, so they need Go 1.27 or
+  newer to load those projects; with an older Go they score them as errors. The
+  workflows use Go 1.27.5, as did the reference runs of those two datasets (the
+  other reference runs, whose Go code loads with any recent Go, used Go 1.24).
+  Third-party modules are not downloaded, so both engines analyse each
+  project's own code without its dependencies' types; engines that parse Go
+  themselves are unaffected.
 * Directory scans: the harness scans each suite as one directory, the way people
   run these tools. Nyx's own corpus harness scans each case in isolation, so
   Nyx's numbers here can differ from the corpus's `RESULTS.md`.
