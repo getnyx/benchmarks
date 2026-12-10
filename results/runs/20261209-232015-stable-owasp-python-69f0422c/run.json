@@ -1,0 +1,2070 @@
+{
+ "schema_version": "1",
+ "run_id": "20261209-232015-stable-owasp-python-69f0422c",
+ "created_at": "2026-12-09T23:20:15Z",
+ "channel": "stable",
+ "status": "complete",
+ "label": "Local reference run in the development container; timings are indicative only",
+ "harness": {
+  "version": "0.2.0",
+  "commit": "42947d611d628c9ba08b760219667a217fd79d4f"
+ },
+ "cache_key": "sha256:69f0422cdbd9aec7f343dd0fddb03e1344d83f404c76aa2cf7d5900b346a0c95",
+ "environment": {
+  "runner": "local-dev-container",
+  "os": "Linux",
+  "os_release": "6.18.44-fc-v1422",
+  "distro": "Ubuntu 24.04.5 LTS",
+  "arch": "x86_64",
+  "cpu_model": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "logical_cpus": 4,
+  "cpus_available": 4,
+  "memory_bytes": 16868741120,
+  "python": "3.13.18",
+  "github_run_url": null,
+  "runner_image": null
+ },
+ "dataset": {
+  "id": "owasp-python",
+  "title": "OWASP Benchmark for Python v0.1",
+  "upstream": "https://github.com/OWASP-Benchmark/BenchmarkPython",
+  "license": "GPL-3.0",
+  "first_party": false,
+  "languages": [
+   "python"
+  ],
+  "scoring_mode": "class",
+  "scoring": "Per test case, as for the Java edition: a case is detected when a security finding on its file names the case's class (via its CWE family); a safe case is a false positive when a finding on its file names its class. Findings on helpers and the Flask app are not scored.",
+  "description": "1,230 Python (Flask) test cases across 14 weakness classes from the OWASP Benchmark project's expectedresults-0.1.csv. Version 0.1 is the project's first Python release.",
+  "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+  "version": "0.1",
+  "pinned": true,
+  "case_count": 1230,
+  "vulnerable": 452,
+  "safe": 778,
+  "staging_seconds": 0.252,
+  "suites": [
+   {
+    "id": "owasp-python",
+    "language": "python",
+    "cases": 1230,
+    "classes": [
+     "cmdi",
+     "codeinj",
+     "deserial",
+     "ldapi",
+     "path_traversal",
+     "redirect",
+     "securecookie",
+     "sqli",
+     "trustbound",
+     "weakcipher",
+     "weakhash",
+     "weakrand",
+     "xpathi",
+     "xss",
+     "xxe"
+    ]
+   }
+  ]
+ },
+ "measurement": {
+  "repeats": 1,
+  "threads": 4,
+  "timeout_seconds": 5400.0,
+  "sequential": true,
+  "scan_kind": "cold",
+  "notes": "Scanners run one at a time on the same machine with no other benchmark work. Scan time excludes install and dataset staging. Accuracy comes from the first repeat; later repeats only add timing samples and a determinism check."
+ },
+ "scanners": [
+  {
+   "id": "nyx",
+   "name": "Nyx",
+   "homepage": "https://github.com/getnyx/nyx",
+   "license": "GPL-3.0-or-later",
+   "version": "0.9.0",
+   "commit": "9514f7a5f5024d55e69108b9e133c09c6d22c571",
+   "channel": "stable",
+   "artifact": {
+    "source": "https://github.com/getnyx/nyx/releases/download/v0.9.0/nyx-x86_64-unknown-linux-gnu.zip",
+    "sha256": "sha256:92c7c4f694db3a52aa9f5d817b20f6502d7bab68298fa4c50ad685bdb0371ce8",
+    "install_seconds": 0.825
+   },
+   "coverage": {
+    "languages": null,
+    "cases": 1230,
+    "of": 1230
+   },
+   "ruleset": {
+    "id": "nyx-builtin",
+    "version": "0.9.0",
+    "digest": "sha256:92c7c4f694db3a52aa9f5d817b20f6502d7bab68298fa4c50ad685bdb0371ce8",
+    "source": "built-in"
+   },
+   "config": {
+    "args": [
+     "--format",
+     "json",
+     "--quiet",
+     "--no-verify",
+     "--all",
+     "--index",
+     "off",
+     "--engine-profile",
+     "deep"
+    ],
+    "threads": 4,
+    "engine_profile": "deep",
+    "notes": "--all turns off Nyx's display budgets, which by default hide LOW findings past 20 and roll up repeats; Semgrep and OpenGrep have no such caps.",
+    "ruleset": "built-in",
+    "digest": "sha256:a269858d99d3aa4bb7c01f2427ddaa0b534fab463c9356f11342aaaf0fb1f4af"
+   },
+   "status": "ok",
+   "failures": [],
+   "timing": {
+    "scan_seconds_median": 3.348,
+    "scan_seconds_min": 3.348,
+    "scan_seconds_max": 3.348,
+    "scan_seconds_stdev": null,
+    "samples": [
+     3.348
+    ],
+    "user_cpu_seconds": 11.161,
+    "system_cpu_seconds": 0.344
+   },
+   "memory": {
+    "peak_rss_bytes": 436039680,
+    "peak_tree_rss_bytes": 435748864
+   },
+   "findings": {
+    "findings_total": 579,
+    "security_findings": 579,
+    "unscored_findings": 1,
+    "unclassified_on_cases": 0
+   },
+   "deterministic": null,
+   "metrics": {
+    "overall": {
+     "tp": 140,
+     "fp": 142,
+     "tn": 636,
+     "fn": 312,
+     "errors": 0,
+     "skipped": 0,
+     "cases": 1230,
+     "precision": 0.4965,
+     "recall": 0.3097,
+     "f1": 0.3815,
+     "fpr": 0.1825,
+     "youden_j": 0.1272
+    },
+    "by_category": {
+     "cmdi": {
+      "tp": 7,
+      "fp": 6,
+      "tn": 1,
+      "fn": 6,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 20,
+      "precision": 0.5385,
+      "recall": 0.5385,
+      "f1": 0.5385,
+      "fpr": 0.8571,
+      "youden_j": -0.3187
+     },
+     "codeinj": {
+      "tp": 20,
+      "fp": 32,
+      "tn": 1,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 53,
+      "precision": 0.3846,
+      "recall": 1.0,
+      "f1": 0.5556,
+      "fpr": 0.9697,
+      "youden_j": 0.0303
+     },
+     "deserial": {
+      "tp": 18,
+      "fp": 12,
+      "tn": 24,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 54,
+      "precision": 0.6,
+      "recall": 1.0,
+      "f1": 0.75,
+      "fpr": 0.3333,
+      "youden_j": 0.6667
+     },
+     "ldapi": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 13,
+      "fn": 16,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 29,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "path_traversal": {
+      "tp": 26,
+      "fp": 27,
+      "tn": 76,
+      "fn": 39,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 168,
+      "precision": 0.4906,
+      "recall": 0.4,
+      "f1": 0.4407,
+      "fpr": 0.2621,
+      "youden_j": 0.1379
+     },
+     "redirect": {
+      "tp": 8,
+      "fp": 8,
+      "tn": 13,
+      "fn": 5,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 34,
+      "precision": 0.5,
+      "recall": 0.6154,
+      "f1": 0.5517,
+      "fpr": 0.381,
+      "youden_j": 0.2344
+     },
+     "securecookie": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 15,
+      "fn": 24,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 39,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "sqli": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 11,
+      "fn": 3,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 16,
+      "precision": 1.0,
+      "recall": 0.4,
+      "f1": 0.5714,
+      "fpr": 0.0,
+      "youden_j": 0.4
+     },
+     "trustbound": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 19,
+      "fn": 18,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 37,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "weakhash": {
+      "tp": 37,
+      "fp": 0,
+      "tn": 80,
+      "fn": 34,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 151,
+      "precision": 1.0,
+      "recall": 0.5211,
+      "f1": 0.6852,
+      "fpr": 0.0,
+      "youden_j": 0.5211
+     },
+     "weakrand": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 227,
+      "fn": 99,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 326,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "xpathi": {
+      "tp": 18,
+      "fp": 38,
+      "tn": 97,
+      "fn": 33,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 186,
+      "precision": 0.3214,
+      "recall": 0.3529,
+      "f1": 0.3364,
+      "fpr": 0.2815,
+      "youden_j": 0.0715
+     },
+     "xss": {
+      "tp": 0,
+      "fp": 7,
+      "tn": 51,
+      "fn": 31,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 89,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.1207,
+      "youden_j": -0.1207
+     },
+     "xxe": {
+      "tp": 4,
+      "fp": 12,
+      "tn": 8,
+      "fn": 4,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 28,
+      "precision": 0.25,
+      "recall": 0.5,
+      "f1": 0.3333,
+      "fpr": 0.6,
+      "youden_j": -0.1
+     }
+    },
+    "by_language": {
+     "python": {
+      "tp": 140,
+      "fp": 142,
+      "tn": 636,
+      "fn": 312,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1230,
+      "precision": 0.4965,
+      "recall": 0.3097,
+      "f1": 0.3815,
+      "fpr": 0.1825,
+      "youden_j": 0.1272
+     }
+    },
+    "by_suite": {
+     "owasp-python": {
+      "tp": 140,
+      "fp": 142,
+      "tn": 636,
+      "fn": 312,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1230,
+      "precision": 0.4965,
+      "recall": 0.3097,
+      "f1": 0.3815,
+      "fpr": 0.1825,
+      "youden_j": 0.1272
+     }
+    }
+   },
+   "file_level_metrics": {
+    "tp": 193,
+    "fp": 226,
+    "tn": 552,
+    "fn": 259,
+    "errors": 0,
+    "skipped": 0,
+    "cases": 1230,
+    "precision": 0.4606,
+    "recall": 0.427,
+    "f1": 0.4432,
+    "fpr": 0.2905,
+    "youden_j": 0.1365
+   }
+  },
+  {
+   "id": "opengrep",
+   "name": "OpenGrep",
+   "homepage": "https://github.com/opengrep/opengrep",
+   "license": "LGPL-2.1",
+   "version": "2.1.0",
+   "commit": "68a00d2db5c33efc871c59524053887280f2cd7c",
+   "channel": "stable",
+   "artifact": {
+    "source": "https://github.com/opengrep/opengrep/releases/download/v2.1.0/opengrep_linux_x86",
+    "sha256": "sha256:d6a68a84c01a3d8ee933f60847decf1b4d0fd7791a26833b32b95922baf28974",
+    "install_seconds": 0.136
+   },
+   "coverage": {
+    "languages": null,
+    "cases": 1230,
+    "of": 1230
+   },
+   "ruleset": {
+    "id": "opengrep-rules",
+    "source": "https://github.com/opengrep/opengrep-rules",
+    "commit": "f1d2b562b414783763fd02a6ed2736eaed622efa",
+    "pinned": true,
+    "license": "LGPL-2.1 with Commons Clause",
+    "digest": "sha256:0375f7e9061dce1d6708f94c534a60bee40afe7ab6667a0896b506eb81dcb5a6"
+   },
+   "config": {
+    "args": [
+     "scan",
+     "--json",
+     "--output",
+     "--jobs",
+     "4",
+     "--timeout",
+     "30",
+     "--no-git-ignore",
+     "--taint-intrafile",
+     "--enable-interfile",
+     "--interfile-depth=-1",
+     "--config"
+    ],
+    "threads": 4,
+    "ruleset": "opengrep-rules",
+    "ruleset_commit": "f1d2b562b414783763fd02a6ed2736eaed622efa",
+    "rule_dirs": [
+     "python"
+    ],
+    "digest": "sha256:2c15504c76a7da447ffb32c5fe9f03b1b480e34367cc52268855fa9bf9404720"
+   },
+   "status": "ok",
+   "failures": [],
+   "timing": {
+    "scan_seconds_median": 33.322,
+    "scan_seconds_min": 33.322,
+    "scan_seconds_max": 33.322,
+    "scan_seconds_stdev": null,
+    "samples": [
+     33.322
+    ],
+    "user_cpu_seconds": 56.875,
+    "system_cpu_seconds": 33.551
+   },
+   "memory": {
+    "peak_rss_bytes": 416907264,
+    "peak_tree_rss_bytes": 416616448
+   },
+   "findings": {
+    "findings_total": 4557,
+    "security_findings": 1642,
+    "unscored_findings": 837,
+    "unclassified_on_cases": 6
+   },
+   "deterministic": null,
+   "metrics": {
+    "overall": {
+     "tp": 91,
+     "fp": 106,
+     "tn": 672,
+     "fn": 361,
+     "errors": 0,
+     "skipped": 0,
+     "cases": 1230,
+     "precision": 0.4619,
+     "recall": 0.2013,
+     "f1": 0.2804,
+     "fpr": 0.1362,
+     "youden_j": 0.0651
+    },
+    "by_category": {
+     "cmdi": {
+      "tp": 13,
+      "fp": 7,
+      "tn": 0,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 20,
+      "precision": 0.65,
+      "recall": 1.0,
+      "f1": 0.7879,
+      "fpr": 1.0,
+      "youden_j": 0.0
+     },
+     "codeinj": {
+      "tp": 20,
+      "fp": 33,
+      "tn": 0,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 53,
+      "precision": 0.3774,
+      "recall": 1.0,
+      "f1": 0.5479,
+      "fpr": 1.0,
+      "youden_j": 0.0
+     },
+     "deserial": {
+      "tp": 18,
+      "fp": 12,
+      "tn": 24,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 54,
+      "precision": 0.6,
+      "recall": 1.0,
+      "f1": 0.75,
+      "fpr": 0.3333,
+      "youden_j": 0.6667
+     },
+     "ldapi": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 13,
+      "fn": 16,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 29,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "path_traversal": {
+      "tp": 2,
+      "fp": 2,
+      "tn": 101,
+      "fn": 63,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 168,
+      "precision": 0.5,
+      "recall": 0.0308,
+      "f1": 0.058,
+      "fpr": 0.0194,
+      "youden_j": 0.0114
+     },
+     "redirect": {
+      "tp": 1,
+      "fp": 1,
+      "tn": 20,
+      "fn": 12,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 34,
+      "precision": 0.5,
+      "recall": 0.0769,
+      "f1": 0.1333,
+      "fpr": 0.0476,
+      "youden_j": 0.0293
+     },
+     "securecookie": {
+      "tp": 24,
+      "fp": 15,
+      "tn": 0,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 39,
+      "precision": 0.6154,
+      "recall": 1.0,
+      "f1": 0.7619,
+      "fpr": 1.0,
+      "youden_j": 0.0
+     },
+     "sqli": {
+      "tp": 5,
+      "fp": 0,
+      "tn": 11,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 16,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "youden_j": 1.0
+     },
+     "trustbound": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 19,
+      "fn": 18,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 37,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "weakhash": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 80,
+      "fn": 71,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 151,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "weakrand": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 227,
+      "fn": 99,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 326,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "xpathi": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 135,
+      "fn": 51,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 186,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "xss": {
+      "tp": 0,
+      "fp": 16,
+      "tn": 42,
+      "fn": 31,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 89,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.2759,
+      "youden_j": -0.2759
+     },
+     "xxe": {
+      "tp": 8,
+      "fp": 20,
+      "tn": 0,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 28,
+      "precision": 0.2857,
+      "recall": 1.0,
+      "f1": 0.4444,
+      "fpr": 1.0,
+      "youden_j": 0.0
+     }
+    },
+    "by_language": {
+     "python": {
+      "tp": 91,
+      "fp": 106,
+      "tn": 672,
+      "fn": 361,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1230,
+      "precision": 0.4619,
+      "recall": 0.2013,
+      "f1": 0.2804,
+      "fpr": 0.1362,
+      "youden_j": 0.0651
+     }
+    },
+    "by_suite": {
+     "owasp-python": {
+      "tp": 91,
+      "fp": 106,
+      "tn": 672,
+      "fn": 361,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1230,
+      "precision": 0.4619,
+      "recall": 0.2013,
+      "f1": 0.2804,
+      "fpr": 0.1362,
+      "youden_j": 0.0651
+     }
+    }
+   },
+   "file_level_metrics": {
+    "tp": 194,
+    "fp": 235,
+    "tn": 543,
+    "fn": 258,
+    "errors": 0,
+    "skipped": 0,
+    "cases": 1230,
+    "precision": 0.4522,
+    "recall": 0.4292,
+    "f1": 0.4404,
+    "fpr": 0.3021,
+    "youden_j": 0.1271
+   }
+  },
+  {
+   "id": "semgrep",
+   "name": "Semgrep CE",
+   "homepage": "https://github.com/semgrep/semgrep",
+   "license": "LGPL-2.1",
+   "version": "1.188.0",
+   "commit": "009c04115dde67c5ebc25d35e19a00507067b7f2",
+   "channel": "stable",
+   "artifact": {
+    "source": "pypi:semgrep==1.188.0",
+    "sha256": "sha256:3f735055464fd2d3737b479d4e965d47e93803c59c872678efce552e84c69d9f",
+    "install_seconds": 0.0
+   },
+   "coverage": {
+    "languages": null,
+    "cases": 1230,
+    "of": 1230
+   },
+   "ruleset": {
+    "id": "semgrep-rules",
+    "source": "https://github.com/semgrep/semgrep-rules",
+    "commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+    "pinned": true,
+    "license": "Semgrep Rules License v1.0",
+    "digest": "sha256:a5c7b5a3ce75f16efc0d503e9190d3ab3277b45cc673fbc8977d39a66271c162"
+   },
+   "config": {
+    "args": [
+     "scan",
+     "--json",
+     "--output",
+     "--jobs",
+     "4",
+     "--timeout",
+     "30",
+     "--no-git-ignore",
+     "--metrics=off",
+     "--disable-version-check",
+     "--config"
+    ],
+    "threads": 4,
+    "ruleset": "semgrep-rules",
+    "ruleset_commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+    "rule_dirs": [
+     "python"
+    ],
+    "digest": "sha256:5f8934909d26e0b07b379292cf61437205b5e9e5c0ef9cb89e95854ddd32f821"
+   },
+   "status": "ok",
+   "failures": [],
+   "timing": {
+    "scan_seconds_median": 27.003,
+    "scan_seconds_min": 27.003,
+    "scan_seconds_max": 27.003,
+    "scan_seconds_stdev": null,
+    "samples": [
+     27.003
+    ],
+    "user_cpu_seconds": 66.371,
+    "system_cpu_seconds": 8.185
+   },
+   "memory": {
+    "peak_rss_bytes": 362799104,
+    "peak_tree_rss_bytes": 882081792
+   },
+   "findings": {
+    "findings_total": 4364,
+    "security_findings": 1449,
+    "unscored_findings": 837,
+    "unclassified_on_cases": 4
+   },
+   "deterministic": null,
+   "metrics": {
+    "overall": {
+     "tp": 91,
+     "fp": 106,
+     "tn": 672,
+     "fn": 361,
+     "errors": 0,
+     "skipped": 0,
+     "cases": 1230,
+     "precision": 0.4619,
+     "recall": 0.2013,
+     "f1": 0.2804,
+     "fpr": 0.1362,
+     "youden_j": 0.0651
+    },
+    "by_category": {
+     "cmdi": {
+      "tp": 13,
+      "fp": 7,
+      "tn": 0,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 20,
+      "precision": 0.65,
+      "recall": 1.0,
+      "f1": 0.7879,
+      "fpr": 1.0,
+      "youden_j": 0.0
+     },
+     "codeinj": {
+      "tp": 20,
+      "fp": 33,
+      "tn": 0,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 53,
+      "precision": 0.3774,
+      "recall": 1.0,
+      "f1": 0.5479,
+      "fpr": 1.0,
+      "youden_j": 0.0
+     },
+     "deserial": {
+      "tp": 18,
+      "fp": 12,
+      "tn": 24,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 54,
+      "precision": 0.6,
+      "recall": 1.0,
+      "f1": 0.75,
+      "fpr": 0.3333,
+      "youden_j": 0.6667
+     },
+     "ldapi": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 13,
+      "fn": 16,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 29,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "path_traversal": {
+      "tp": 2,
+      "fp": 2,
+      "tn": 101,
+      "fn": 63,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 168,
+      "precision": 0.5,
+      "recall": 0.0308,
+      "f1": 0.058,
+      "fpr": 0.0194,
+      "youden_j": 0.0114
+     },
+     "redirect": {
+      "tp": 1,
+      "fp": 1,
+      "tn": 20,
+      "fn": 12,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 34,
+      "precision": 0.5,
+      "recall": 0.0769,
+      "f1": 0.1333,
+      "fpr": 0.0476,
+      "youden_j": 0.0293
+     },
+     "securecookie": {
+      "tp": 24,
+      "fp": 15,
+      "tn": 0,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 39,
+      "precision": 0.6154,
+      "recall": 1.0,
+      "f1": 0.7619,
+      "fpr": 1.0,
+      "youden_j": 0.0
+     },
+     "sqli": {
+      "tp": 5,
+      "fp": 0,
+      "tn": 11,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 16,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "youden_j": 1.0
+     },
+     "trustbound": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 19,
+      "fn": 18,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 37,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "weakhash": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 80,
+      "fn": 71,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 151,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "weakrand": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 227,
+      "fn": 99,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 326,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "xpathi": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 135,
+      "fn": 51,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 186,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "xss": {
+      "tp": 0,
+      "fp": 16,
+      "tn": 42,
+      "fn": 31,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 89,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.2759,
+      "youden_j": -0.2759
+     },
+     "xxe": {
+      "tp": 8,
+      "fp": 20,
+      "tn": 0,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 28,
+      "precision": 0.2857,
+      "recall": 1.0,
+      "f1": 0.4444,
+      "fpr": 1.0,
+      "youden_j": 0.0
+     }
+    },
+    "by_language": {
+     "python": {
+      "tp": 91,
+      "fp": 106,
+      "tn": 672,
+      "fn": 361,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1230,
+      "precision": 0.4619,
+      "recall": 0.2013,
+      "f1": 0.2804,
+      "fpr": 0.1362,
+      "youden_j": 0.0651
+     }
+    },
+    "by_suite": {
+     "owasp-python": {
+      "tp": 91,
+      "fp": 106,
+      "tn": 672,
+      "fn": 361,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1230,
+      "precision": 0.4619,
+      "recall": 0.2013,
+      "f1": 0.2804,
+      "fpr": 0.1362,
+      "youden_j": 0.0651
+     }
+    }
+   },
+   "file_level_metrics": {
+    "tp": 176,
+    "fp": 201,
+    "tn": 577,
+    "fn": 276,
+    "errors": 0,
+    "skipped": 0,
+    "cases": 1230,
+    "precision": 0.4668,
+    "recall": 0.3894,
+    "f1": 0.4246,
+    "fpr": 0.2584,
+    "youden_j": 0.131
+   }
+  },
+  {
+   "id": "sighthound",
+   "name": "Sighthound",
+   "homepage": "https://github.com/Corgea/Sighthound",
+   "license": "MIT",
+   "version": "0.1.1",
+   "commit": "c4608eb2b6ca256daf4dbd1e74aadc3570343685",
+   "channel": "stable",
+   "artifact": {
+    "source": "cargo-git:https://github.com/Corgea/Sighthound/tree/c4608eb2b6ca256daf4dbd1e74aadc3570343685",
+    "sha256": "sha256:fc0ea07d952fa8406f46a637e1a1162bddd004dbd9875a86fd66d14dddf87c2e",
+    "install_seconds": 0.016
+   },
+   "coverage": {
+    "languages": [
+     "python",
+     "javascript",
+     "typescript",
+     "java",
+     "go",
+     "csharp",
+     "ruby",
+     "php"
+    ],
+    "cases": 1230,
+    "of": 1230
+   },
+   "ruleset": {
+    "id": "sighthound-builtin",
+    "version": "0.1.1",
+    "digest": "sha256:fc0ea07d952fa8406f46a637e1a1162bddd004dbd9875a86fd66d14dddf87c2e",
+    "source": "built-in"
+   },
+   "config": {
+    "args": [
+     "-o",
+     "json",
+     "--include-test-fixtures",
+     "--skip-minified",
+     "false"
+    ],
+    "threads": 4,
+    "ruleset": "sighthound-builtin",
+    "digest": "sha256:b4095b481fb81c3ba4ca1c748cda2e6ab5088b6053d7fb02ea7eec8d0e049b06"
+   },
+   "status": "ok",
+   "failures": [],
+   "timing": {
+    "scan_seconds_median": 67.37,
+    "scan_seconds_min": 67.37,
+    "scan_seconds_max": 67.37,
+    "scan_seconds_stdev": null,
+    "samples": [
+     67.37
+    ],
+    "user_cpu_seconds": 236.109,
+    "system_cpu_seconds": 1.937
+   },
+   "memory": {
+    "peak_rss_bytes": 541126656,
+    "peak_tree_rss_bytes": 541483008
+   },
+   "findings": {
+    "findings_total": 914,
+    "security_findings": 914,
+    "unscored_findings": 27,
+    "unclassified_on_cases": 0
+   },
+   "deterministic": null,
+   "metrics": {
+    "overall": {
+     "tp": 71,
+     "fp": 103,
+     "tn": 675,
+     "fn": 381,
+     "errors": 0,
+     "skipped": 0,
+     "cases": 1230,
+     "precision": 0.408,
+     "recall": 0.1571,
+     "f1": 0.2268,
+     "fpr": 0.1324,
+     "youden_j": 0.0247
+    },
+    "by_category": {
+     "cmdi": {
+      "tp": 7,
+      "fp": 7,
+      "tn": 0,
+      "fn": 6,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 20,
+      "precision": 0.5,
+      "recall": 0.5385,
+      "f1": 0.5185,
+      "fpr": 1.0,
+      "youden_j": -0.4615
+     },
+     "codeinj": {
+      "tp": 20,
+      "fp": 33,
+      "tn": 0,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 53,
+      "precision": 0.3774,
+      "recall": 1.0,
+      "f1": 0.5479,
+      "fpr": 1.0,
+      "youden_j": 0.0
+     },
+     "deserial": {
+      "tp": 18,
+      "fp": 12,
+      "tn": 24,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 54,
+      "precision": 0.6,
+      "recall": 1.0,
+      "f1": 0.75,
+      "fpr": 0.3333,
+      "youden_j": 0.6667
+     },
+     "ldapi": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 13,
+      "fn": 16,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 29,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "path_traversal": {
+      "tp": 18,
+      "fp": 15,
+      "tn": 88,
+      "fn": 47,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 168,
+      "precision": 0.5455,
+      "recall": 0.2769,
+      "f1": 0.3673,
+      "fpr": 0.1456,
+      "youden_j": 0.1313
+     },
+     "redirect": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 21,
+      "fn": 13,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 34,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "securecookie": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 15,
+      "fn": 24,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 39,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "sqli": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 11,
+      "fn": 5,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 16,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "trustbound": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 19,
+      "fn": 18,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 37,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "weakhash": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 80,
+      "fn": 71,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 151,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "weakrand": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 227,
+      "fn": 99,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 326,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "xpathi": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 135,
+      "fn": 51,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 186,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "xss": {
+      "tp": 0,
+      "fp": 16,
+      "tn": 42,
+      "fn": 31,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 89,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.2759,
+      "youden_j": -0.2759
+     },
+     "xxe": {
+      "tp": 8,
+      "fp": 20,
+      "tn": 0,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 28,
+      "precision": 0.2857,
+      "recall": 1.0,
+      "f1": 0.4444,
+      "fpr": 1.0,
+      "youden_j": 0.0
+     }
+    },
+    "by_language": {
+     "python": {
+      "tp": 71,
+      "fp": 103,
+      "tn": 675,
+      "fn": 381,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1230,
+      "precision": 0.408,
+      "recall": 0.1571,
+      "f1": 0.2268,
+      "fpr": 0.1324,
+      "youden_j": 0.0247
+     }
+    },
+    "by_suite": {
+     "owasp-python": {
+      "tp": 71,
+      "fp": 103,
+      "tn": 675,
+      "fn": 381,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1230,
+      "precision": 0.408,
+      "recall": 0.1571,
+      "f1": 0.2268,
+      "fpr": 0.1324,
+      "youden_j": 0.0247
+     }
+    }
+   },
+   "file_level_metrics": {
+    "tp": 252,
+    "fp": 399,
+    "tn": 379,
+    "fn": 200,
+    "errors": 0,
+    "skipped": 0,
+    "cases": 1230,
+    "precision": 0.3871,
+    "recall": 0.5575,
+    "f1": 0.4569,
+    "fpr": 0.5129,
+    "youden_j": 0.0447
+   }
+  },
+  {
+   "id": "bandit",
+   "name": "Bandit",
+   "homepage": "https://github.com/PyCQA/bandit",
+   "license": "Apache-2.0",
+   "version": "1.9.4",
+   "commit": "92ae8b82fb422a639f0ed8d99e96cea769594e08",
+   "channel": "stable",
+   "artifact": {
+    "source": "pypi:bandit==1.9.4",
+    "sha256": "sha256:f89ffa663767f5a0585ea075f01020207e966a9c0f2b9ef56a57c7963a3f6f8e",
+    "install_seconds": 0.0
+   },
+   "coverage": {
+    "languages": [
+     "python"
+    ],
+    "cases": 1230,
+    "of": 1230
+   },
+   "ruleset": {
+    "id": "bandit-builtin",
+    "version": "1.9.4",
+    "digest": "sha256:f89ffa663767f5a0585ea075f01020207e966a9c0f2b9ef56a57c7963a3f6f8e",
+    "source": "built-in"
+   },
+   "config": {
+    "args": [
+     "-r",
+     "-f",
+     "json",
+     "-q"
+    ],
+    "threads": 1,
+    "ruleset": "bandit-builtin",
+    "digest": "sha256:f00752b298a729b2e5e75b017d61edbf983c0fb9d4ee3cff8ea03c41e5b78883"
+   },
+   "status": "ok",
+   "failures": [],
+   "timing": {
+    "scan_seconds_median": 2.98,
+    "scan_seconds_min": 2.98,
+    "scan_seconds_max": 2.98,
+    "scan_seconds_stdev": null,
+    "samples": [
+     2.98
+    ],
+    "user_cpu_seconds": 2.893,
+    "system_cpu_seconds": 0.045
+   },
+   "memory": {
+    "peak_rss_bytes": 67313664,
+    "peak_tree_rss_bytes": 40857600
+   },
+   "findings": {
+    "findings_total": 536,
+    "security_findings": 536,
+    "unscored_findings": 3,
+    "unclassified_on_cases": 236
+   },
+   "deterministic": null,
+   "metrics": {
+    "overall": {
+     "tp": 108,
+     "fp": 25,
+     "tn": 753,
+     "fn": 344,
+     "errors": 0,
+     "skipped": 0,
+     "cases": 1230,
+     "precision": 0.812,
+     "recall": 0.2389,
+     "f1": 0.3692,
+     "fpr": 0.0321,
+     "youden_j": 0.2068
+    },
+    "by_category": {
+     "cmdi": {
+      "tp": 13,
+      "fp": 7,
+      "tn": 0,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 20,
+      "precision": 0.65,
+      "recall": 1.0,
+      "f1": 0.7879,
+      "fpr": 1.0,
+      "youden_j": 0.0
+     },
+     "codeinj": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 33,
+      "fn": 20,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 53,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "deserial": {
+      "tp": 13,
+      "fp": 7,
+      "tn": 29,
+      "fn": 5,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 54,
+      "precision": 0.65,
+      "recall": 0.7222,
+      "f1": 0.6842,
+      "fpr": 0.1944,
+      "youden_j": 0.5278
+     },
+     "ldapi": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 13,
+      "fn": 16,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 29,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "path_traversal": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 103,
+      "fn": 65,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 168,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "redirect": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 21,
+      "fn": 13,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 34,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "securecookie": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 15,
+      "fn": 24,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 39,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "sqli": {
+      "tp": 5,
+      "fp": 11,
+      "tn": 0,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 16,
+      "precision": 0.3125,
+      "recall": 1.0,
+      "f1": 0.4762,
+      "fpr": 1.0,
+      "youden_j": 0.0
+     },
+     "trustbound": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 19,
+      "fn": 18,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 37,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "weakhash": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 80,
+      "fn": 71,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 151,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "weakrand": {
+      "tp": 77,
+      "fp": 0,
+      "tn": 227,
+      "fn": 22,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 326,
+      "precision": 1.0,
+      "recall": 0.7778,
+      "f1": 0.875,
+      "fpr": 0.0,
+      "youden_j": 0.7778
+     },
+     "xpathi": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 135,
+      "fn": 51,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 186,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "xss": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 58,
+      "fn": 31,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 89,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "xxe": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 20,
+      "fn": 8,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 28,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     }
+    },
+    "by_language": {
+     "python": {
+      "tp": 108,
+      "fp": 25,
+      "tn": 753,
+      "fn": 344,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1230,
+      "precision": 0.812,
+      "recall": 0.2389,
+      "f1": 0.3692,
+      "fpr": 0.0321,
+      "youden_j": 0.2068
+     }
+    },
+    "by_suite": {
+     "owasp-python": {
+      "tp": 108,
+      "fp": 25,
+      "tn": 753,
+      "fn": 344,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1230,
+      "precision": 0.812,
+      "recall": 0.2389,
+      "f1": 0.3692,
+      "fpr": 0.0321,
+      "youden_j": 0.2068
+     }
+    }
+   },
+   "file_level_metrics": {
+    "tp": 224,
+    "fp": 128,
+    "tn": 650,
+    "fn": 228,
+    "errors": 0,
+    "skipped": 0,
+    "cases": 1230,
+    "precision": 0.6364,
+    "recall": 0.4956,
+    "f1": 0.5572,
+    "fpr": 0.1645,
+    "youden_j": 0.3311
+   }
+  },
+  {
+   "id": "codeql",
+   "name": "CodeQL",
+   "homepage": "https://codeql.github.com/",
+   "license": "GitHub CodeQL Terms and Conditions (free for OSI-licensed open source)",
+   "version": "2.27.6",
+   "commit": "ddc0325ff08acb437bfaf503904ab96360fb169a",
+   "channel": "stable",
+   "artifact": {
+    "source": "https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.6/codeql-bundle-linux64.tar.gz",
+    "sha256": "sha256:89824352b54c92eaff54dfcd27cfada6cb579a4c09d6668eba01a32d5a63745d",
+    "install_seconds": 0.473
+   },
+   "coverage": {
+    "languages": [
+     "c",
+     "cpp",
+     "csharp",
+     "go",
+     "java",
+     "javascript",
+     "typescript",
+     "python",
+     "ruby",
+     "rust"
+    ],
+    "cases": 1230,
+    "of": 1230
+   },
+   "ruleset": {
+    "id": "codeql-bundle",
+    "version": "2.27.6",
+    "digest": "sha256:89824352b54c92eaff54dfcd27cfada6cb579a4c09d6668eba01a32d5a63745d",
+    "source": "built-in"
+   },
+   "config": {
+    "query_suite": "codeql/<language>-queries:codeql-suites/<language>-security-extended.qls",
+    "build_mode": {
+     "java": "build-mode none",
+     "go": "autobuild (offline, GOFLAGS=-mod=mod)",
+     "other": "none"
+    },
+    "threads": 4,
+    "ruleset": "codeql-bundle",
+    "digest": "sha256:f89b4e6be00b7911b54f53763643588441f49b94066c16fcaeb642b1b5e553e8"
+   },
+   "status": "ok",
+   "failures": [],
+   "timing": {
+    "scan_seconds_median": 61.489,
+    "scan_seconds_min": 61.489,
+    "scan_seconds_max": 61.489,
+    "scan_seconds_stdev": null,
+    "samples": [
+     61.489
+    ],
+    "user_cpu_seconds": 196.221,
+    "system_cpu_seconds": 11.321
+   },
+   "memory": {
+    "peak_rss_bytes": 2846490624,
+    "peak_tree_rss_bytes": 2874466304
+   },
+   "findings": {
+    "findings_total": 319,
+    "security_findings": 319,
+    "unscored_findings": 0,
+    "unclassified_on_cases": 40
+   },
+   "deterministic": null,
+   "metrics": {
+    "overall": {
+     "tp": 114,
+     "fp": 150,
+     "tn": 628,
+     "fn": 338,
+     "errors": 0,
+     "skipped": 0,
+     "cases": 1230,
+     "precision": 0.4318,
+     "recall": 0.2522,
+     "f1": 0.3184,
+     "fpr": 0.1928,
+     "youden_j": 0.0594
+    },
+    "by_category": {
+     "cmdi": {
+      "tp": 11,
+      "fp": 2,
+      "tn": 5,
+      "fn": 2,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 20,
+      "precision": 0.8462,
+      "recall": 0.8462,
+      "f1": 0.8462,
+      "fpr": 0.2857,
+      "youden_j": 0.5604
+     },
+     "codeinj": {
+      "tp": 12,
+      "fp": 16,
+      "tn": 17,
+      "fn": 8,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 53,
+      "precision": 0.4286,
+      "recall": 0.6,
+      "f1": 0.5,
+      "fpr": 0.4848,
+      "youden_j": 0.1152
+     },
+     "deserial": {
+      "tp": 13,
+      "fp": 6,
+      "tn": 30,
+      "fn": 5,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 54,
+      "precision": 0.6842,
+      "recall": 0.7222,
+      "f1": 0.7027,
+      "fpr": 0.1667,
+      "youden_j": 0.5556
+     },
+     "ldapi": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 13,
+      "fn": 16,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 29,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "path_traversal": {
+      "tp": 45,
+      "fp": 65,
+      "tn": 38,
+      "fn": 20,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 168,
+      "precision": 0.4091,
+      "recall": 0.6923,
+      "f1": 0.5143,
+      "fpr": 0.6311,
+      "youden_j": 0.0612
+     },
+     "redirect": {
+      "tp": 10,
+      "fp": 11,
+      "tn": 10,
+      "fn": 3,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 34,
+      "precision": 0.4762,
+      "recall": 0.7692,
+      "f1": 0.5882,
+      "fpr": 0.5238,
+      "youden_j": 0.2454
+     },
+     "securecookie": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 15,
+      "fn": 24,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 39,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "sqli": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 11,
+      "fn": 5,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 16,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "trustbound": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 19,
+      "fn": 18,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 37,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "weakhash": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 80,
+      "fn": 71,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 151,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "weakrand": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 227,
+      "fn": 99,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 326,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "xpathi": {
+      "tp": 19,
+      "fp": 40,
+      "tn": 95,
+      "fn": 32,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 186,
+      "precision": 0.322,
+      "recall": 0.3725,
+      "f1": 0.3455,
+      "fpr": 0.2963,
+      "youden_j": 0.0763
+     },
+     "xss": {
+      "tp": 0,
+      "fp": 7,
+      "tn": 51,
+      "fn": 31,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 89,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.1207,
+      "youden_j": -0.1207
+     },
+     "xxe": {
+      "tp": 4,
+      "fp": 3,
+      "tn": 17,
+      "fn": 4,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 28,
+      "precision": 0.5714,
+      "recall": 0.5,
+      "f1": 0.5333,
+      "fpr": 0.15,
+      "youden_j": 0.35
+     }
+    },
+    "by_language": {
+     "python": {
+      "tp": 114,
+      "fp": 150,
+      "tn": 628,
+      "fn": 338,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1230,
+      "precision": 0.4318,
+      "recall": 0.2522,
+      "f1": 0.3184,
+      "fpr": 0.1928,
+      "youden_j": 0.0594
+     }
+    },
+    "by_suite": {
+     "owasp-python": {
+      "tp": 114,
+      "fp": 150,
+      "tn": 628,
+      "fn": 338,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1230,
+      "precision": 0.4318,
+      "recall": 0.2522,
+      "f1": 0.3184,
+      "fpr": 0.1928,
+      "youden_j": 0.0594
+     }
+    }
+   },
+   "file_level_metrics": {
+    "tp": 129,
+    "fp": 168,
+    "tn": 610,
+    "fn": 323,
+    "errors": 0,
+    "skipped": 0,
+    "cases": 1230,
+    "precision": 0.4343,
+    "recall": 0.2854,
+    "f1": 0.3445,
+    "fpr": 0.2159,
+    "youden_j": 0.0695
+   }
+  }
+ ],
+ "excluded_scanners": [],
+ "files": {
+  "cases": "cases.json",
+  "findings": {
+   "nyx": "findings/nyx.json.gz",
+   "opengrep": "findings/opengrep.json.gz",
+   "semgrep": "findings/semgrep.json.gz",
+   "sighthound": "findings/sighthound.json.gz",
+   "bandit": "findings/bandit.json.gz",
+   "codeql": "findings/codeql.json.gz"
+  }
+ }
+}

@@ -1,0 +1,47 @@
+$ /home/user/work/cache/codeql/2.27.6/tree/codeql/codeql database create /tmp/nyxbench-mf531gmk/exec/codeql/vulnbench__app-project-conduit/codeql-work/db-python --language=python --source-root=/tmp/nyxbench-mf531gmk/stage/vulnbench__app-project-conduit/src --overwrite --threads=4 --build-mode=none
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -XX:+IgnoreUnrecognizedVMOptions -XX:-UseBASE64Intrinsics -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=34077 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Initializing database at /tmp/nyxbench-mf531gmk/exec/codeql/vulnbench__app-project-conduit/codeql-work/db-python.
+Running build command: []
+Running command in /tmp/nyxbench-mf531gmk/stage/vulnbench__app-project-conduit/src: [/home/user/work/cache/codeql/2.27.6/tree/codeql/python/tools/autobuild.sh]
+Finalizing database at /tmp/nyxbench-mf531gmk/exec/codeql/vulnbench__app-project-conduit/codeql-work/db-python.
+Running pre-finalize script /home/user/work/cache/codeql/2.27.6/tree/codeql/python/tools/pre-finalize.sh in /tmp/nyxbench-mf531gmk/stage/vulnbench__app-project-conduit/src.
+Running command in /tmp/nyxbench-mf531gmk/stage/vulnbench__app-project-conduit/src: [/home/user/work/cache/codeql/2.27.6/tree/codeql/python/tools/pre-finalize.sh]
+Pre-finalize script /home/user/work/cache/codeql/2.27.6/tree/codeql/python/tools/pre-finalize.sh completed in 2441 ms.
+Running TRAP import for CodeQL database at /tmp/nyxbench-mf531gmk/exec/codeql/vulnbench__app-project-conduit/codeql-work/db-python...
+Importing TRAP files
+Merging relations
+Finished writing database (relations: 233.97 KiB; string pool: 2.13 MiB).
+TRAP import complete (1.2s).
+Finished zipping source archive (26.88 KiB).
+Successfully created database at /tmp/nyxbench-mf531gmk/exec/codeql/vulnbench__app-project-conduit/codeql-work/db-python.
+
+$ /home/user/work/cache/codeql/2.27.6/tree/codeql/codeql database analyze /tmp/nyxbench-mf531gmk/exec/codeql/vulnbench__app-project-conduit/codeql-work/db-python codeql/python-queries:codeql-suites/python-security-extended.qls --format=sarif-latest --output=/tmp/nyxbench-mf531gmk/exec/codeql/vulnbench__app-project-conduit/codeql-work/python.sarif --no-sarif-add-snippets --threads=4
+bqrs.
+[28/52 eval 1.8s] Evaluation done; writing results to codeql/python-queries/Security/CWE-078/UnsafeShellCommandConstruction.bqrs.
+[29/52 eval 1.9s] Evaluation done; writing results to codeql/python-queries/Security/CWE-078/CommandInjection.bqrs.
+[30/52 eval 1.8s] Evaluation done; writing results to codeql/python-queries/Security/CWE-089/SqlInjection.bqrs.
+[31/52 eval 1.9s] Evaluation done; writing results to codeql/python-queries/Security/CWE-079/ReflectedXss.bqrs.
+[32/52 eval 1.8s] Evaluation done; writing results to codeql/python-queries/Security/CWE-090/LdapInjection.bqrs.
+[33/52 eval 1.8s] Evaluation done; writing results to codeql/python-queries/Security/CWE-1004/NonHttpOnlyCookie.bqrs.
+[34/52 eval 1.4s] Evaluation done; writing results to codeql/python-queries/Security/CWE-614/InsecureCookie.bqrs.
+[35/52 eval 1.7s] Evaluation done; writing results to codeql/python-queries/Security/CWE-117/LogInjection.bqrs.
+[36/52 eval 1.9s] Evaluation done; writing results to codeql/python-queries/Security/CWE-094/CodeInjection.bqrs.
+[37/52 eval 1.8s] Evaluation done; writing results to codeql/python-queries/Security/CWE-1275/SameSiteNoneCookie.bqrs.
+[38/52 eval 1.5s] Evaluation done; writing results to codeql/python-queries/Security/CWE-732/WeakFilePermissions.bqrs.
+[39/52 eval 1.8s] Evaluation done; writing results to codeql/python-queries/Security/CWE-295/RequestWithoutValidation.bqrs.
+[40/52 eval 1.8s] Evaluation done; writing results to codeql/python-queries/Security/CWE-215/FlaskDebug.bqrs.
+[41/52 eval 1.9s] Evaluation done; writing results to codeql/python-queries/Security/CWE-209/StackTraceExposure.bqrs.
+[42/52 eval 1.8s] Evaluation done; writing results to codeql/python-queries/Security/CWE-312/CleartextLogging.bqrs.
+[43/52 eval 1.7s] Evaluation done; writing results to codeql/python-queries/Security/CWE-327/BrokenCryptoAlgorithm.bqrs.
+[44/52 eval 1.9s] Evaluation done; writing results to codeql/python-queries/Security/CWE-312/CleartextStorage.bqrs.
+[45/52 eval 1.7s] Evaluation done; writing results to codeql/python-queries/Security/CWE-377/InsecureTemporaryFile.bqrs.
+[46/52 eval 1.6s] Evaluation done; writing results to codeql/python-queries/Security/CWE-730/RegexInjection.bqrs.
+[47/52 eval 1.8s] Evaluation done; writing results to codeql/python-queries/Security/CWE-327/InsecureProtocol.bqrs.
+[48/52 eval 4.7s] Evaluation done; writing results to codeql/python-queries/Security/CWE-022/PathInjection.bqrs.
+[49/52 eval 1.7s] Evaluation done; writing results to codeql/python-queries/Security/CWE-943/NoSqlInjection.bqrs.
+[50/52 eval 2.3s] Evaluation done; writing results to codeql/python-queries/Security/CWE-502/UnsafeDeserialization.bqrs.
+[51/52 eval 2.1s] Evaluation done; writing results to codeql/python-queries/Security/CWE-918/FullServerSideRequestForgery.bqrs.
+[52/52 eval 2.5s] Evaluation done; writing results to codeql/python-queries/Security/CWE-918/PartialServerSideRequestForgery.bqrs.
+Shutting down query evaluator.
+Interpreting results.
+

@@ -1,0 +1,762 @@
+{
+ "schema_version": "1",
+ "run_id": "20261210-045650-nightly-juliet-c-cpp-f91bc925",
+ "created_at": "2026-12-10T04:56:50Z",
+ "channel": "nightly",
+ "status": "complete",
+ "label": "Local reference run in the development container; Nyx built from master at 9e193a4; timings are indicative only",
+ "harness": {
+  "version": "0.2.0",
+  "commit": "42947d611d628c9ba08b760219667a217fd79d4f"
+ },
+ "cache_key": "sha256:f91bc925b131ac53f886e649e576a501000c382022019537514dd0111a79a44e",
+ "environment": {
+  "runner": "local-dev-container",
+  "os": "Linux",
+  "os_release": "6.18.44-fc-v1478",
+  "distro": "Ubuntu 24.04.5 LTS",
+  "arch": "x86_64",
+  "cpu_model": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+  "logical_cpus": 4,
+  "cpus_available": 4,
+  "memory_bytes": 16868720640,
+  "python": "3.13.18",
+  "github_run_url": null,
+  "runner_image": null
+ },
+ "dataset": {
+  "id": "juliet-c-cpp",
+  "title": "Juliet Test Suite for C/C++ v1.3",
+  "upstream": "https://samate.nist.gov/SARD/test-suites/112",
+  "license": "Public domain (NIST), CC0-1.0 outside the US",
+  "first_party": false,
+  "languages": [
+   "c",
+   "cpp"
+  ],
+  "scoring_mode": "file",
+  "scoring": "Per test case and function. Each Juliet test case has a flawed part (#ifndef OMITBAD) and fixed variants (#ifndef OMITGOOD), often in the same file. The flawed part is one vulnerable case and the fixed variants together are one safe case. A case is decided by security findings inside its own line ranges, so a finding in a fixed function is a false positive even when the file also holds the flaw. Any security finding counts (as in file mode), because scanners name memory-safety bugs with different CWEs. The test driver (INCLUDEMAIN) is not scored.",
+  "description": "NIST's synthetic C and C++ test cases for the weakness classes Nyx and the other scanners target: command injection, path traversal, format strings, stack and heap buffer overflows, over-reads, integer overflow, memory leaks, double free, use after free, uninitialized variables, NULL dereference and weak crypto. Taken from the arichardson/juliet-test-suite-c mirror of v1.3, because the NIST download is a zip with no stable commit to pin.",
+  "commit": "f88433e3443648a17671398797a04ea1f8e1a274",
+  "version": "1.3",
+  "pinned": true,
+  "case_count": 66518,
+  "vulnerable": 33259,
+  "safe": 33259,
+  "staging_seconds": 4.341,
+  "suites": [
+   {
+    "id": "juliet/CWE23_Relative_Path_Traversal",
+    "language": null,
+    "cases": 4800,
+    "classes": [
+     "path_traversal"
+    ]
+   },
+   {
+    "id": "juliet/CWE36_Absolute_Path_Traversal",
+    "language": null,
+    "cases": 4800,
+    "classes": [
+     "path_traversal"
+    ]
+   },
+   {
+    "id": "juliet/CWE78_OS_Command_Injection",
+    "language": null,
+    "cases": 9600,
+    "classes": [
+     "cmdi"
+    ]
+   },
+   {
+    "id": "juliet/CWE121_Stack_Based_Buffer_Overflow",
+    "language": null,
+    "cases": 9888,
+    "classes": [
+     "buffer_overflow"
+    ]
+   },
+   {
+    "id": "juliet/CWE122_Heap_Based_Buffer_Overflow",
+    "language": null,
+    "cases": 11844,
+    "classes": [
+     "heap_buffer_overflow"
+    ]
+   },
+   {
+    "id": "juliet/CWE126_Buffer_Overread",
+    "language": null,
+    "cases": 2904,
+    "classes": [
+     "buffer_overread"
+    ]
+   },
+   {
+    "id": "juliet/CWE134_Uncontrolled_Format_String",
+    "language": null,
+    "cases": 5760,
+    "classes": [
+     "format_string"
+    ]
+   },
+   {
+    "id": "juliet/CWE190_Integer_Overflow",
+    "language": null,
+    "cases": 7920,
+    "classes": [
+     "intoverflow"
+    ]
+   },
+   {
+    "id": "juliet/CWE327_Use_Broken_Crypto",
+    "language": null,
+    "cases": 108,
+    "classes": [
+     "weakcipher"
+    ]
+   },
+   {
+    "id": "juliet/CWE328_Reversible_One_Way_Hash",
+    "language": null,
+    "cases": 108,
+    "classes": [
+     "weakhash"
+    ]
+   },
+   {
+    "id": "juliet/CWE338_Weak_PRNG",
+    "language": null,
+    "cases": 36,
+    "classes": [
+     "weakrand"
+    ]
+   },
+   {
+    "id": "juliet/CWE401_Memory_Leak",
+    "language": null,
+    "cases": 3316,
+    "classes": [
+     "memory_leak"
+    ]
+   },
+   {
+    "id": "juliet/CWE415_Double_Free",
+    "language": null,
+    "cases": 1924,
+    "classes": [
+     "double_free"
+    ]
+   },
+   {
+    "id": "juliet/CWE416_Use_After_Free",
+    "language": null,
+    "cases": 918,
+    "classes": [
+     "use_after_free"
+    ]
+   },
+   {
+    "id": "juliet/CWE457_Use_of_Uninitialized_Variable",
+    "language": null,
+    "cases": 1896,
+    "classes": [
+     "uninit_variable"
+    ]
+   },
+   {
+    "id": "juliet/CWE476_NULL_Pointer_Dereference",
+    "language": null,
+    "cases": 696,
+    "classes": [
+     "null_deref"
+    ]
+   }
+  ]
+ },
+ "measurement": {
+  "repeats": 3,
+  "threads": 4,
+  "timeout_seconds": 5400.0,
+  "sequential": true,
+  "scan_kind": "cold",
+  "notes": "Scanners run one at a time on the same machine with no other benchmark work. Scan time excludes install and dataset staging. Accuracy comes from the first repeat; later repeats only add timing samples and a determinism check."
+ },
+ "scanners": [
+  {
+   "id": "nyx",
+   "name": "Nyx",
+   "homepage": "https://github.com/getnyx/nyx",
+   "license": "GPL-3.0-or-later",
+   "version": "0.9.0",
+   "commit": "9e193a49ee1daa385e508a99bdaa1cef60d6ebf6",
+   "channel": "nightly",
+   "artifact": {
+    "source": "local-override",
+    "sha256": "sha256:bec424cafdd1ad619c32873fb8442cc294c962c31bbcc36865492e20035123d0",
+    "install_seconds": 0.861
+   },
+   "coverage": {
+    "languages": null,
+    "cases": 66518,
+    "of": 66518
+   },
+   "ruleset": {
+    "id": "nyx-builtin",
+    "version": "0.9.0",
+    "digest": "sha256:bec424cafdd1ad619c32873fb8442cc294c962c31bbcc36865492e20035123d0",
+    "source": "built-in"
+   },
+   "config": {
+    "args": [
+     "--format",
+     "json",
+     "--quiet",
+     "--no-verify",
+     "--all",
+     "--index",
+     "off",
+     "--engine-profile",
+     "deep"
+    ],
+    "threads": 4,
+    "engine_profile": "deep",
+    "notes": "--all turns off Nyx's display budgets, which by default hide LOW findings past 20 and roll up repeats; Semgrep and OpenGrep have no such caps.",
+    "ruleset": "built-in",
+    "digest": "sha256:a269858d99d3aa4bb7c01f2427ddaa0b534fab463c9356f11342aaaf0fb1f4af"
+   },
+   "status": "ok",
+   "failures": [],
+   "timing": {
+    "scan_seconds_median": 236.32,
+    "scan_seconds_min": 235.568,
+    "scan_seconds_max": 243.761,
+    "scan_seconds_stdev": 4.529,
+    "samples": [
+     236.32,
+     243.761,
+     235.568
+    ],
+    "user_cpu_seconds": 790.019,
+    "system_cpu_seconds": 25.075
+   },
+   "memory": {
+    "peak_rss_bytes": 4802203648,
+    "peak_tree_rss_bytes": 4802654208
+   },
+   "findings": {
+    "findings_total": 15456,
+    "security_findings": 15456,
+    "unscored_findings": 0,
+    "unclassified_on_cases": 718
+   },
+   "deterministic": true,
+   "metrics": {
+    "overall": {
+     "tp": 12536,
+     "fp": 1959,
+     "tn": 31300,
+     "fn": 20723,
+     "errors": 0,
+     "skipped": 0,
+     "cases": 66518,
+     "precision": 0.8648,
+     "recall": 0.3769,
+     "f1": 0.525,
+     "fpr": 0.0589,
+     "youden_j": 0.318
+    },
+    "by_category": {
+     "buffer_overflow": {
+      "tp": 2117,
+      "fp": 368,
+      "tn": 4576,
+      "fn": 2827,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 9888,
+      "precision": 0.8519,
+      "recall": 0.4282,
+      "f1": 0.5699,
+      "fpr": 0.0744,
+      "youden_j": 0.3538
+     },
+     "buffer_overread": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 1452,
+      "fn": 1452,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2904,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "cmdi": {
+      "tp": 1864,
+      "fp": 680,
+      "tn": 4120,
+      "fn": 2936,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 9600,
+      "precision": 0.7327,
+      "recall": 0.3883,
+      "f1": 0.5076,
+      "fpr": 0.1417,
+      "youden_j": 0.2467
+     },
+     "double_free": {
+      "tp": 822,
+      "fp": 162,
+      "tn": 800,
+      "fn": 140,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1924,
+      "precision": 0.8354,
+      "recall": 0.8545,
+      "f1": 0.8448,
+      "fpr": 0.1684,
+      "youden_j": 0.6861
+     },
+     "format_string": {
+      "tp": 2220,
+      "fp": 240,
+      "tn": 2640,
+      "fn": 660,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 5760,
+      "precision": 0.9024,
+      "recall": 0.7708,
+      "f1": 0.8315,
+      "fpr": 0.0833,
+      "youden_j": 0.6875
+     },
+     "heap_buffer_overflow": {
+      "tp": 2162,
+      "fp": 418,
+      "tn": 5504,
+      "fn": 3760,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 11844,
+      "precision": 0.838,
+      "recall": 0.3651,
+      "f1": 0.5086,
+      "fpr": 0.0706,
+      "youden_j": 0.2945
+     },
+     "intoverflow": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 3960,
+      "fn": 3960,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 7920,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "memory_leak": {
+      "tp": 2,
+      "fp": 2,
+      "tn": 1656,
+      "fn": 1656,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 3316,
+      "precision": 0.5,
+      "recall": 0.0012,
+      "f1": 0.0024,
+      "fpr": 0.0012,
+      "youden_j": 0.0
+     },
+     "null_deref": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 348,
+      "fn": 348,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 696,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "path_traversal": {
+      "tp": 2880,
+      "fp": 0,
+      "tn": 4800,
+      "fn": 1920,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 9600,
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1": 0.75,
+      "fpr": 0.0,
+      "youden_j": 0.6
+     },
+     "uninit_variable": {
+      "tp": 88,
+      "fp": 88,
+      "tn": 860,
+      "fn": 860,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1896,
+      "precision": 0.5,
+      "recall": 0.0928,
+      "f1": 0.1566,
+      "fpr": 0.0928,
+      "youden_j": 0.0
+     },
+     "use_after_free": {
+      "tp": 381,
+      "fp": 1,
+      "tn": 458,
+      "fn": 78,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 918,
+      "precision": 0.9974,
+      "recall": 0.8301,
+      "f1": 0.9061,
+      "fpr": 0.0022,
+      "youden_j": 0.8279
+     },
+     "weakcipher": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 54,
+      "fn": 54,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 108,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "weakhash": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 54,
+      "fn": 54,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 108,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "weakrand": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 18,
+      "fn": 18,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 36,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     }
+    },
+    "by_language": {
+     "c": {
+      "tp": 7083,
+      "fp": 1129,
+      "tn": 18073,
+      "fn": 12119,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 38404,
+      "precision": 0.8625,
+      "recall": 0.3689,
+      "f1": 0.5167,
+      "fpr": 0.0588,
+      "youden_j": 0.3101
+     },
+     "cpp": {
+      "tp": 5453,
+      "fp": 830,
+      "tn": 13227,
+      "fn": 8604,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 28114,
+      "precision": 0.8679,
+      "recall": 0.3879,
+      "f1": 0.5362,
+      "fpr": 0.059,
+      "youden_j": 0.3289
+     }
+    },
+    "by_suite": {
+     "juliet/CWE121_Stack_Based_Buffer_Overflow": {
+      "tp": 2117,
+      "fp": 368,
+      "tn": 4576,
+      "fn": 2827,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 9888,
+      "precision": 0.8519,
+      "recall": 0.4282,
+      "f1": 0.5699,
+      "fpr": 0.0744,
+      "youden_j": 0.3538
+     },
+     "juliet/CWE122_Heap_Based_Buffer_Overflow": {
+      "tp": 2162,
+      "fp": 418,
+      "tn": 5504,
+      "fn": 3760,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 11844,
+      "precision": 0.838,
+      "recall": 0.3651,
+      "f1": 0.5086,
+      "fpr": 0.0706,
+      "youden_j": 0.2945
+     },
+     "juliet/CWE126_Buffer_Overread": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 1452,
+      "fn": 1452,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2904,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "juliet/CWE134_Uncontrolled_Format_String": {
+      "tp": 2220,
+      "fp": 240,
+      "tn": 2640,
+      "fn": 660,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 5760,
+      "precision": 0.9024,
+      "recall": 0.7708,
+      "f1": 0.8315,
+      "fpr": 0.0833,
+      "youden_j": 0.6875
+     },
+     "juliet/CWE190_Integer_Overflow": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 3960,
+      "fn": 3960,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 7920,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "juliet/CWE23_Relative_Path_Traversal": {
+      "tp": 1440,
+      "fp": 0,
+      "tn": 2400,
+      "fn": 960,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 4800,
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1": 0.75,
+      "fpr": 0.0,
+      "youden_j": 0.6
+     },
+     "juliet/CWE327_Use_Broken_Crypto": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 54,
+      "fn": 54,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 108,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "juliet/CWE328_Reversible_One_Way_Hash": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 54,
+      "fn": 54,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 108,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "juliet/CWE338_Weak_PRNG": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 18,
+      "fn": 18,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 36,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "juliet/CWE36_Absolute_Path_Traversal": {
+      "tp": 1440,
+      "fp": 0,
+      "tn": 2400,
+      "fn": 960,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 4800,
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1": 0.75,
+      "fpr": 0.0,
+      "youden_j": 0.6
+     },
+     "juliet/CWE401_Memory_Leak": {
+      "tp": 2,
+      "fp": 2,
+      "tn": 1656,
+      "fn": 1656,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 3316,
+      "precision": 0.5,
+      "recall": 0.0012,
+      "f1": 0.0024,
+      "fpr": 0.0012,
+      "youden_j": 0.0
+     },
+     "juliet/CWE415_Double_Free": {
+      "tp": 822,
+      "fp": 162,
+      "tn": 800,
+      "fn": 140,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1924,
+      "precision": 0.8354,
+      "recall": 0.8545,
+      "f1": 0.8448,
+      "fpr": 0.1684,
+      "youden_j": 0.6861
+     },
+     "juliet/CWE416_Use_After_Free": {
+      "tp": 381,
+      "fp": 1,
+      "tn": 458,
+      "fn": 78,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 918,
+      "precision": 0.9974,
+      "recall": 0.8301,
+      "f1": 0.9061,
+      "fpr": 0.0022,
+      "youden_j": 0.8279
+     },
+     "juliet/CWE457_Use_of_Uninitialized_Variable": {
+      "tp": 88,
+      "fp": 88,
+      "tn": 860,
+      "fn": 860,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1896,
+      "precision": 0.5,
+      "recall": 0.0928,
+      "f1": 0.1566,
+      "fpr": 0.0928,
+      "youden_j": 0.0
+     },
+     "juliet/CWE476_NULL_Pointer_Dereference": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 348,
+      "fn": 348,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 696,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": 0.0,
+      "youden_j": 0.0
+     },
+     "juliet/CWE78_OS_Command_Injection": {
+      "tp": 1864,
+      "fp": 680,
+      "tn": 4120,
+      "fn": 2936,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 9600,
+      "precision": 0.7327,
+      "recall": 0.3883,
+      "f1": 0.5076,
+      "fpr": 0.1417,
+      "youden_j": 0.2467
+     }
+    }
+   },
+   "file_level_metrics": {
+    "tp": 12536,
+    "fp": 1959,
+    "tn": 31300,
+    "fn": 20723,
+    "errors": 0,
+    "skipped": 0,
+    "cases": 66518,
+    "precision": 0.8648,
+    "recall": 0.3769,
+    "f1": 0.525,
+    "fpr": 0.0589,
+    "youden_j": 0.318
+   }
+  }
+ ],
+ "excluded_scanners": [],
+ "files": {
+  "cases": "cases.json",
+  "findings": {
+   "nyx": "findings/nyx.json.gz"
+  }
+ }
+}
