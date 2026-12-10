@@ -101,6 +101,14 @@ def cmd_run(args: argparse.Namespace) -> int:
             wanted = [sid for sid in wanted if not ADAPTERS[sid].needs_bytecode]
     else:
         wanted = args.scanners.split(",")
+    # A scanner whose licence does not allow it to analyse this dataset is not
+    # run, and the bundle records why (METHODOLOGY.md, "Coverage").
+    excluded = []
+    for sid in [w for w in wanted if args.dataset in getattr(ADAPTERS.get(w), "excluded_datasets", {})]:
+        reason = ADAPTERS[sid].excluded_datasets[args.dataset]
+        print(f"leaving out {sid}: {reason}", file=sys.stderr)
+        excluded.append({"id": sid, "name": ADAPTERS[sid].name, "reason": reason})
+    wanted = [w for w in wanted if w not in {e["id"] for e in excluded}]
     for sid in wanted:
         if sid not in ADAPTERS:
             print(f"unknown scanner {sid!r}", file=sys.stderr)
@@ -131,7 +139,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         if not covered:
             print(f"{sid} reads {', '.join(adapter.languages or ())} only and this dataset has no such cases", file=sys.stderr)
             return 2
-        if adapter.needs_bytecode:
+        if adapter.needs_bytecode or (adapter.uses_bytecode and args.bytecode):
             if not args.bytecode:
                 print(f"{sid} analyses compiled classes: pass --bytecode DIR (scripts/build-java-bytecode.sh)", file=sys.stderr)
                 return 2
@@ -186,7 +194,7 @@ def cmd_run(args: argparse.Namespace) -> int:
                     per_case[o["case_id"]][sid] = [o["outcome"], o["file_outcome"], o["rules"]]
                 continue
             stage_dir, _ = staged[suite.suite_id]
-            staged_suite = Suite(suite.suite_id, str(stage_dir), suite.language, suite.cases, suite.classes)
+            staged_suite = Suite(suite.suite_id, str(stage_dir), suite.language, suite.cases, suite.classes, suite.support_dirs)
             slug = suite.suite_id.replace("/", "__")
             exec_dir = work / "exec" / sid / slug
             findings = None
@@ -322,6 +330,7 @@ def cmd_run(args: argparse.Namespace) -> int:
             "notes": "Scanners run one at a time on the same machine with no other benchmark work. Scan time excludes install and dataset staging. Accuracy comes from the first repeat; later repeats only add timing samples and a determinism check.",
         },
         "scanners": scanner_docs,
+        "excluded_scanners": excluded,
         "files": {"cases": "cases.json", "findings": {s: f"findings/{s}.json.gz" for s in artifacts}},
     }
     cases_doc = {

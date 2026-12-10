@@ -1,4 +1,5 @@
 from .base import MalformedOutput, ScannerAdapter, ScannerArtifact
+from .deep import ClangSAAdapter, CodeQLAdapter, JoernAdapter
 from .extra import BanditAdapter, CppcheckAdapter, FindSecBugsAdapter, FlawfinderAdapter, GosecAdapter, NjsscanAdapter, SighthoundAdapter
 from .nyx import NyxAdapter
 from .semgrep_family import OpenGrepAdapter, SemgrepAdapter
@@ -16,6 +17,9 @@ ADAPTERS: dict[str, ScannerAdapter] = {
         NjsscanAdapter(),
         CppcheckAdapter(),
         FlawfinderAdapter(),
+        CodeQLAdapter(),
+        JoernAdapter(),
+        ClangSAAdapter(),
     )
 }
 

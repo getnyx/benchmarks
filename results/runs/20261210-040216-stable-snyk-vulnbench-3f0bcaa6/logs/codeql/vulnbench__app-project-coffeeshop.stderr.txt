@@ -1,0 +1,49 @@
+$ /home/user/work/cache/codeql/2.27.6/tree/codeql/codeql database create /tmp/nyxbench-mf531gmk/exec/codeql/vulnbench__app-project-coffeeshop/codeql-work/db-java --language=java --source-root=/tmp/nyxbench-mf531gmk/stage/vulnbench__app-project-coffeeshop/src --overwrite --threads=4 --build-mode=none
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -XX:+IgnoreUnrecognizedVMOptions -XX:-UseBASE64Intrinsics -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=34077 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Initializing database at /tmp/nyxbench-mf531gmk/exec/codeql/vulnbench__app-project-coffeeshop/codeql-work/db-java.
+Running build command: []
+Running command in /tmp/nyxbench-mf531gmk/stage/vulnbench__app-project-coffeeshop/src: [/home/user/work/cache/codeql/2.27.6/tree/codeql/java/tools/autobuild.sh]
+Finalizing database at /tmp/nyxbench-mf531gmk/exec/codeql/vulnbench__app-project-coffeeshop/codeql-work/db-java.
+Running pre-finalize script /home/user/work/cache/codeql/2.27.6/tree/codeql/java/tools/pre-finalize.sh in /tmp/nyxbench-mf531gmk/stage/vulnbench__app-project-coffeeshop/src.
+Running command in /tmp/nyxbench-mf531gmk/stage/vulnbench__app-project-coffeeshop/src: [/home/user/work/cache/codeql/2.27.6/tree/codeql/java/tools/pre-finalize.sh]
+Pre-finalize script /home/user/work/cache/codeql/2.27.6/tree/codeql/java/tools/pre-finalize.sh completed in 4867 ms.
+Running TRAP import for CodeQL database at /tmp/nyxbench-mf531gmk/exec/codeql/vulnbench__app-project-coffeeshop/codeql-work/db-java...
+Importing TRAP files
+Merging relations
+Finished writing database (relations: 1.38 MiB; string pool: 5.53 MiB).
+TRAP import complete (2.9s).
+Finished zipping source archive (38.39 KiB).
+Successfully created database at /tmp/nyxbench-mf531gmk/exec/codeql/vulnbench__app-project-coffeeshop/codeql-work/db-java.
+
+$ /home/user/work/cache/codeql/2.27.6/tree/codeql/codeql database analyze /tmp/nyxbench-mf531gmk/exec/codeql/vulnbench__app-project-coffeeshop/codeql-work/db-java codeql/java-queries:codeql-suites/java-security-extended.qls --format=sarif-latest --output=/tmp/nyxbench-mf531gmk/exec/codeql/vulnbench__app-project-coffeeshop/codeql-work/java.sarif --no-sarif-add-snippets --threads=4
+ries/Security/CWE/CWE-927/SensitiveCommunication.ql.
+[111/124 eval 70ms] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-918/RequestForgery.bqrs.
+[112/124 eval 22ms] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-927/SensitiveCommunication.bqrs.
+Starting evaluation of codeql/java-queries/Security/CWE/CWE-927/SensitiveResultReceiver.ql.
+Starting evaluation of codeql/java-queries/Security/CWE/CWE-940/AndroidIntentRedirection.ql.
+[113/124 eval 86ms] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-927/ImplicitPendingIntents.bqrs.
+Starting evaluation of codeql/java-queries/Telemetry/DatabaseQualityDiagnostics.ql.
+[114/124 eval 688ms] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-611/XXE.bqrs.
+Starting evaluation of codeql/java-queries/Telemetry/ExtractorInformation.ql.
+Starting evaluation of codeql/java-queries/Telemetry/ExternalLibraryUsage.ql.
+[115/124 eval 18ms] Evaluation done; writing results to codeql/java-queries/Telemetry/DatabaseQualityDiagnostics.bqrs.
+[116/124 eval 83ms] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-927/SensitiveResultReceiver.bqrs.
+[117/124 eval 117ms] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-940/AndroidIntentRedirection.bqrs.
+[118/124 eval 85ms] Evaluation done; writing results to codeql/java-queries/Telemetry/ExtractorInformation.bqrs.
+Starting evaluation of codeql/java-queries/Telemetry/SupportedExternalApis.ql.
+Starting evaluation of codeql/java-queries/Telemetry/SupportedExternalSinks.ql.
+Starting evaluation of codeql/java-queries/Telemetry/SupportedExternalSources.ql.
+Starting evaluation of codeql/java-queries/Telemetry/SupportedExternalTaint.ql.
+Starting evaluation of codeql/java-queries/Telemetry/UnsupportedExternalAPIs.ql.
+[119/124 eval 136ms] Evaluation done; writing results to codeql/java-queries/Telemetry/ExternalLibraryUsage.bqrs.
+[120/124 eval 65ms] Evaluation done; writing results to codeql/java-queries/Telemetry/SupportedExternalTaint.bqrs.
+[121/124 eval 83ms] Evaluation done; writing results to codeql/java-queries/Telemetry/SupportedExternalSources.bqrs.
+[122/124 eval 427ms] Evaluation done; writing results to codeql/java-queries/Telemetry/SupportedExternalApis.bqrs.
+[123/124 eval 432ms] Evaluation done; writing results to codeql/java-queries/Telemetry/UnsupportedExternalAPIs.bqrs.
+[124/124 eval 1.6s] Evaluation done; writing results to codeql/java-queries/Telemetry/SupportedExternalSinks.bqrs.
+Shutting down query evaluator.
+Interpreting results.
+ERROR: While processing path-problem rule java/csrf-unprotected-request-type, got start node that does not appear in graph: deletePerson.
+ERROR: While processing path-problem rule java/csrf-unprotected-request-type, got start node that does not appear in graph: login.
+ERROR: While processing path-problem rule java/csrf-unprotected-request-type, got start node that does not appear in graph: deleteProduct.
+

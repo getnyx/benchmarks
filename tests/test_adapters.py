@@ -60,9 +60,13 @@ class SemgrepParseTest(unittest.TestCase):
         with self.assertRaises(MalformedOutput):
             SemgrepAdapter().parse(b"[]", SUITE)
 
-    def test_opengrep_has_no_metrics_flag(self):
-        self.assertEqual(OpenGrepAdapter().extra_flags(), [])
+    def test_opengrep_runs_interfile_taint_without_metrics_flag(self):
+        flags = OpenGrepAdapter().extra_flags()
+        self.assertEqual(flags, ["--taint-intrafile", "--enable-interfile", "--interfile-depth=-1"])
+        self.assertNotIn("--metrics=off", flags)
         self.assertIn("--metrics=off", SemgrepAdapter().extra_flags())
+        # Semgrep CE has no cross-function or cross-file taint mode to turn on.
+        self.assertNotIn("--enable-interfile", SemgrepAdapter().extra_flags())
 
     def test_short_rule_id_keeps_plain_ids(self):
         self.assertEqual(short_rule_id("python.lang.security.x"), "python.lang.security.x")

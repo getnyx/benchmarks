@@ -174,5 +174,9 @@ class OpenGrepAdapter(_SemgrepFamily):
     binary_args = ["scan"]
 
     def extra_flags(self) -> list[str]:
-        # OpenGrep has no telemetry and no version check to switch off.
-        return []
+        # OpenGrep has no telemetry and no version check to switch off. Its
+        # strongest supported analysis is on: intra-file inter-procedural taint
+        # for every taint rule, and cross-file taint for the rules marked
+        # ``interfile: true``, with no limit on the cross-file call depth
+        # (METHODOLOGY.md, "Configuration").
+        return ["--taint-intrafile", "--enable-interfile", "--interfile-depth=-1"]

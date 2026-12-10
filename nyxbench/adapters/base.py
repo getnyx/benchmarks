@@ -61,6 +61,12 @@ class ScannerAdapter(ABC):
     languages: tuple[str, ...] | None = None
     # True when the scanner reads compiled bytecode (``run --bytecode``).
     needs_bytecode: bool = False
+    # True when the scanner can use the compiled dataset when one is given
+    # (``run --bytecode``) but also runs without it.
+    uses_bytecode: bool = False
+    # Dataset id -> reason, for datasets the scanner's licence does not allow it
+    # to analyse. Such a scanner is not run on the dataset (METHODOLOGY.md).
+    excluded_datasets: dict[str, str] = {}
 
     @abstractmethod
     def invocation(self, artifact: ScannerArtifact, suite: Suite, out_dir: Path, threads: int) -> Invocation:

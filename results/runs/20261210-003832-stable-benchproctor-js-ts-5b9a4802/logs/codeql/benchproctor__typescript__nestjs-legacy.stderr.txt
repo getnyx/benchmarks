@@ -1,0 +1,45 @@
+$ /home/user/work/cache/codeql/2.27.6/tree/codeql/codeql database create /tmp/nyxbench-52ssrlvl/exec/codeql/benchproctor__typescript__nestjs-legacy/codeql-work/db-javascript --language=javascript --source-root=/tmp/nyxbench-52ssrlvl/stage/benchproctor__typescript__nestjs-legacy/src --overwrite --threads=4 --build-mode=none
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -XX:+IgnoreUnrecognizedVMOptions -XX:-UseBASE64Intrinsics -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=34077 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Initializing database at /tmp/nyxbench-52ssrlvl/exec/codeql/benchproctor__typescript__nestjs-legacy/codeql-work/db-javascript.
+Running build command: []
+Running command in /tmp/nyxbench-52ssrlvl/stage/benchproctor__typescript__nestjs-legacy/src: [/home/user/work/cache/codeql/2.27.6/tree/codeql/javascript/tools/autobuild.sh]
+Finalizing database at /tmp/nyxbench-52ssrlvl/exec/codeql/benchproctor__typescript__nestjs-legacy/codeql-work/db-javascript.
+Running TRAP import for CodeQL database at /tmp/nyxbench-52ssrlvl/exec/codeql/benchproctor__typescript__nestjs-legacy/codeql-work/db-javascript...
+Importing TRAP files
+Merging relations
+Finished writing database (relations: 7.21 MiB; string pool: 4.78 MiB).
+TRAP import complete (3.8s).
+Finished zipping source archive (564.81 KiB).
+Successfully created database at /tmp/nyxbench-52ssrlvl/exec/codeql/benchproctor__typescript__nestjs-legacy/codeql-work/db-javascript.
+
+$ /home/user/work/cache/codeql/2.27.6/tree/codeql/codeql database analyze /tmp/nyxbench-52ssrlvl/exec/codeql/benchproctor__typescript__nestjs-legacy/codeql-work/db-javascript codeql/javascript-queries:codeql-suites/javascript-security-extended.qls --format=sarif-latest --output=/tmp/nyxbench-52ssrlvl/exec/codeql/benchproctor__typescript__nestjs-legacy/codeql-work/javascript.sarif --no-sarif-add-snippets --threads=4
+fusionThroughParameterTampering.ql.
+[91/105 eval 204ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-829/InsecureDownload.bqrs.
+Starting evaluation of codeql/javascript-queries/Security/CWE-862/EmptyPasswordInConfigurationFile.ql.
+Starting evaluation of codeql/javascript-queries/Security/CWE-912/HttpToFileAccess.ql.
+[92/105 eval 173ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-843/TypeConfusionThroughParameterTampering.bqrs.
+[93/105 eval 145ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-862/EmptyPasswordInConfigurationFile.bqrs.
+Starting evaluation of codeql/javascript-queries/Security/CWE-915/PrototypePollutingAssignment.ql.
+[94/105 eval 1.3s] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-643/XpathInjection.bqrs.
+Starting evaluation of codeql/javascript-queries/Security/CWE-915/PrototypePollutingFunction.ql.
+[95/105 eval 163ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-912/HttpToFileAccess.bqrs.
+[96/105 eval 89ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-915/PrototypePollutingFunction.bqrs.
+Starting evaluation of codeql/javascript-queries/Security/CWE-915/PrototypePollutingMergeCall.ql.
+Starting evaluation of codeql/javascript-queries/Security/CWE-916/InsufficientPasswordHash.ql.
+Starting evaluation of codeql/javascript-queries/Security/CWE-918/ClientSideRequestForgery.ql.
+[97/105 eval 1.7s] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-601/ServerSideUrlRedirect.bqrs.
+[98/105 eval 115ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-916/InsufficientPasswordHash.bqrs.
+[99/105 eval 252ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-915/PrototypePollutingAssignment.bqrs.
+[100/105 eval 150ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-918/ClientSideRequestForgery.bqrs.
+Starting evaluation of codeql/javascript-queries/Security/CWE-918/RequestForgery.ql.
+Starting evaluation of codeql/javascript-queries/Security/CWE-942/CorsPermissiveConfiguration.ql.
+Starting evaluation of codeql/javascript-queries/Summary/LinesOfCode.ql.
+[101/105 eval 186ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-915/PrototypePollutingMergeCall.bqrs.
+[102/105 eval 9ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-942/CorsPermissiveConfiguration.bqrs.
+Starting evaluation of codeql/javascript-queries/Summary/LinesOfUserCode.ql.
+[103/105 eval 19ms] Evaluation done; writing results to codeql/javascript-queries/Summary/LinesOfCode.bqrs.
+[104/105 eval 275ms] Evaluation done; writing results to codeql/javascript-queries/Summary/LinesOfUserCode.bqrs.
+[105/105 eval 2.4s] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-918/RequestForgery.bqrs.
+Shutting down query evaluator.
+Interpreting results.
+

@@ -1,0 +1,888 @@
+{
+ "schema_version": "1",
+ "run_id": "20261210-044621-nightly-snyk-vulnbench-d42c25cb",
+ "created_at": "2026-12-10T04:46:21Z",
+ "channel": "nightly",
+ "status": "complete",
+ "label": "Local reference run in the development container; Nyx built from master at 9e193a4; timings are indicative only",
+ "harness": {
+  "version": "0.2.0",
+  "commit": "42947d611d628c9ba08b760219667a217fd79d4f"
+ },
+ "cache_key": "sha256:d42c25cb9d4bd43b2990201aa6f5b316010d756222bf9f63bf7234cc0b20830c",
+ "environment": {
+  "runner": "local-dev-container",
+  "os": "Linux",
+  "os_release": "6.18.44-fc-v1478",
+  "distro": "Ubuntu 24.04.5 LTS",
+  "arch": "x86_64",
+  "cpu_model": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+  "logical_cpus": 4,
+  "cpus_available": 4,
+  "memory_bytes": 16868720640,
+  "python": "3.13.18",
+  "github_run_url": null,
+  "runner_image": null
+ },
+ "dataset": {
+  "id": "snyk-vulnbench",
+  "title": "Snyk VulnBench 2.0 (attacker-reachable)",
+  "upstream": "https://github.com/snyk-labs/snyk-vulnbench",
+  "license": "Apache-2.0; fixture projects keep their upstream licenses",
+  "first_party": false,
+  "languages": [
+   "go",
+   "java",
+   "javascript",
+   "python",
+   "typescript"
+  ],
+  "scoring_mode": "class",
+  "scoring": "Recall only. Every case is a real, attacker-reachable source-to-sink flow seeded into a real application, and the dataset has no safe cases, so precision, F1 and FPR are not reported. A flow is detected when a security finding that names its class lands within 2 lines of its sink, the tolerance VulnBench's own scorer uses. VulnBench can also credit a finding at the source; scanners here report one location per finding, and that location is the sink. Template injection is scored as code injection (CWE-1336 sits in that family) and IDOR as missing authorization. Mass-assignment and improper-type-validation flows are left out, because no CWE family here names them.",
+  "description": "Real open-source web applications in Go, Python, TypeScript, JavaScript and Java with seeded, exploitable flows, from the 20 fixtures that carry VulnBench 2.0 attacker-reachable ground truth. Each fixture is one scan.",
+  "commit": "385a3751046b62f30b61f9dfadb26d6d7dfc52aa",
+  "version": "main@2026-10-28",
+  "pinned": true,
+  "case_count": 104,
+  "vulnerable": 104,
+  "safe": 0,
+  "staging_seconds": 1.75,
+  "suites": [
+   {
+    "id": "vulnbench/app-project-ardanservice",
+    "language": null,
+    "cases": 5,
+    "classes": [
+     "cmdi",
+     "path_traversal",
+     "redirect",
+     "sqli",
+     "ssrf"
+    ]
+   },
+   {
+    "id": "vulnbench/app-project-blanq",
+    "language": null,
+    "cases": 7,
+    "classes": [
+     "prototype_pollution",
+     "redos",
+     "ssrf",
+     "xss"
+    ]
+   },
+   {
+    "id": "vulnbench/app-project-boilwater",
+    "language": null,
+    "cases": 4,
+    "classes": [
+     "cmdi",
+     "path_traversal",
+     "redirect"
+    ]
+   },
+   {
+    "id": "vulnbench/app-project-coffeeshop",
+    "language": null,
+    "cases": 5,
+    "classes": [
+     "codeinj",
+     "path_traversal",
+     "sqli",
+     "xss"
+    ]
+   },
+   {
+    "id": "vulnbench/app-project-conduit",
+    "language": null,
+    "cases": 6,
+    "classes": [
+     "cmdi",
+     "codeinj",
+     "deserial",
+     "path_traversal",
+     "sqli",
+     "ssrf"
+    ]
+   },
+   {
+    "id": "vulnbench/app-project-flask-bones",
+    "language": null,
+    "cases": 9,
+    "classes": [
+     "auth",
+     "cmdi",
+     "deserial",
+     "path_traversal",
+     "redirect"
+    ]
+   },
+   {
+    "id": "vulnbench/app-project-go-sample",
+    "language": null,
+    "cases": 5,
+    "classes": [
+     "sqli",
+     "xss"
+    ]
+   },
+   {
+    "id": "vulnbench/app-project-gobase",
+    "language": null,
+    "cases": 5,
+    "classes": [
+     "cmdi",
+     "codeinj",
+     "path_traversal",
+     "redirect",
+     "ssrf"
+    ]
+   },
+   {
+    "id": "vulnbench/app-project-goxygen",
+    "language": null,
+    "cases": 6,
+    "classes": [
+     "cmdi",
+     "path_traversal",
+     "prototype_pollution",
+     "redirect",
+     "ssrf",
+     "xss"
+    ]
+   },
+   {
+    "id": "vulnbench/app-project-halloween",
+    "language": null,
+    "cases": 0,
+    "classes": []
+   },
+   {
+    "id": "vulnbench/app-project-iguana",
+    "language": null,
+    "cases": 6,
+    "classes": [
+     "cmdi",
+     "codeinj",
+     "path_traversal",
+     "redos",
+     "sqli"
+    ]
+   },
+   {
+    "id": "vulnbench/app-project-keystonebank",
+    "language": null,
+    "cases": 4,
+    "classes": [
+     "path_traversal",
+     "prototype_pollution",
+     "sqli",
+     "xss"
+    ]
+   },
+   {
+    "id": "vulnbench/app-project-lastsaas",
+    "language": null,
+    "cases": 5,
+    "classes": [
+     "cmdi",
+     "path_traversal",
+     "redirect",
+     "ssrf",
+     "xss"
+    ]
+   },
+   {
+    "id": "vulnbench/app-project-pygmy",
+    "language": null,
+    "cases": 5,
+    "classes": [
+     "cmdi",
+     "codeinj",
+     "path_traversal",
+     "sqli",
+     "ssrf"
+    ]
+   },
+   {
+    "id": "vulnbench/app-project-robs-awesome",
+    "language": null,
+    "cases": 7,
+    "classes": [
+     "cmdi",
+     "codeinj",
+     "deserial",
+     "path_traversal",
+     "redirect",
+     "sqli",
+     "ssrf"
+    ]
+   },
+   {
+    "id": "vulnbench/app-project-saas-starter-kit",
+    "language": null,
+    "cases": 6,
+    "classes": [
+     "cmdi",
+     "codeinj",
+     "path_traversal",
+     "redirect",
+     "sqli",
+     "ssrf"
+    ]
+   },
+   {
+    "id": "vulnbench/app-project-saas-starter-lite",
+    "language": null,
+    "cases": 6,
+    "classes": [
+     "cmdi",
+     "codeinj",
+     "redirect",
+     "sqli",
+     "xss"
+    ]
+   },
+   {
+    "id": "vulnbench/app-project-sassyreg",
+    "language": null,
+    "cases": 2,
+    "classes": [
+     "xss"
+    ]
+   },
+   {
+    "id": "vulnbench/app-project-slingshot",
+    "language": null,
+    "cases": 4,
+    "classes": [
+     "prototype_pollution",
+     "xss"
+    ]
+   },
+   {
+    "id": "vulnbench/app-project-vinyl-marketplace",
+    "language": null,
+    "cases": 7,
+    "classes": [
+     "deserial",
+     "path_traversal",
+     "sqli",
+     "xss"
+    ]
+   }
+  ]
+ },
+ "measurement": {
+  "repeats": 3,
+  "threads": 4,
+  "timeout_seconds": 5400.0,
+  "sequential": true,
+  "scan_kind": "cold",
+  "notes": "Scanners run one at a time on the same machine with no other benchmark work. Scan time excludes install and dataset staging. Accuracy comes from the first repeat; later repeats only add timing samples and a determinism check."
+ },
+ "scanners": [
+  {
+   "id": "nyx",
+   "name": "Nyx",
+   "homepage": "https://github.com/getnyx/nyx",
+   "license": "GPL-3.0-or-later",
+   "version": "0.9.0",
+   "commit": "9e193a49ee1daa385e508a99bdaa1cef60d6ebf6",
+   "channel": "nightly",
+   "artifact": {
+    "source": "local-override",
+    "sha256": "sha256:bec424cafdd1ad619c32873fb8442cc294c962c31bbcc36865492e20035123d0",
+    "install_seconds": 0.848
+   },
+   "coverage": {
+    "languages": null,
+    "cases": 104,
+    "of": 104
+   },
+   "ruleset": {
+    "id": "nyx-builtin",
+    "version": "0.9.0",
+    "digest": "sha256:bec424cafdd1ad619c32873fb8442cc294c962c31bbcc36865492e20035123d0",
+    "source": "built-in"
+   },
+   "config": {
+    "args": [
+     "--format",
+     "json",
+     "--quiet",
+     "--no-verify",
+     "--all",
+     "--index",
+     "off",
+     "--engine-profile",
+     "deep"
+    ],
+    "threads": 4,
+    "engine_profile": "deep",
+    "notes": "--all turns off Nyx's display budgets, which by default hide LOW findings past 20 and roll up repeats; Semgrep and OpenGrep have no such caps.",
+    "ruleset": "built-in",
+    "digest": "sha256:a269858d99d3aa4bb7c01f2427ddaa0b534fab463c9356f11342aaaf0fb1f4af"
+   },
+   "status": "ok",
+   "failures": [],
+   "timing": {
+    "scan_seconds_median": 167.568,
+    "scan_seconds_min": 166.992,
+    "scan_seconds_max": 237.686,
+    "scan_seconds_stdev": 40.65,
+    "samples": [
+     237.686,
+     166.992,
+     167.568
+    ],
+    "user_cpu_seconds": 465.358,
+    "system_cpu_seconds": 7.638
+   },
+   "memory": {
+    "peak_rss_bytes": 4643246080,
+    "peak_tree_rss_bytes": 4643352576
+   },
+   "findings": {
+    "findings_total": 6740,
+    "security_findings": 6718,
+    "unscored_findings": 6576,
+    "unclassified_on_cases": 2
+   },
+   "deterministic": true,
+   "metrics": {
+    "overall": {
+     "tp": 76,
+     "fp": 0,
+     "tn": 0,
+     "fn": 28,
+     "errors": 0,
+     "skipped": 0,
+     "cases": 104,
+     "precision": null,
+     "recall": 0.7308,
+     "f1": null,
+     "fpr": null,
+     "youden_j": null
+    },
+    "by_category": {
+     "auth": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 0,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1,
+      "precision": null,
+      "recall": 1.0,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "cmdi": {
+      "tp": 13,
+      "fp": 0,
+      "tn": 0,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 13,
+      "precision": null,
+      "recall": 1.0,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "codeinj": {
+      "tp": 4,
+      "fp": 0,
+      "tn": 0,
+      "fn": 4,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 8,
+      "precision": null,
+      "recall": 0.5,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "deserial": {
+      "tp": 5,
+      "fp": 0,
+      "tn": 0,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 5,
+      "precision": null,
+      "recall": 1.0,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "path_traversal": {
+      "tp": 12,
+      "fp": 0,
+      "tn": 0,
+      "fn": 4,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 16,
+      "precision": null,
+      "recall": 0.75,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "prototype_pollution": {
+      "tp": 4,
+      "fp": 0,
+      "tn": 0,
+      "fn": 2,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 6,
+      "precision": null,
+      "recall": 0.6667,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "redirect": {
+      "tp": 9,
+      "fp": 0,
+      "tn": 0,
+      "fn": 2,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 11,
+      "precision": null,
+      "recall": 0.8182,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "redos": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 0,
+      "fn": 3,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 3,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "sqli": {
+      "tp": 12,
+      "fp": 0,
+      "tn": 0,
+      "fn": 1,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 13,
+      "precision": null,
+      "recall": 0.9231,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "ssrf": {
+      "tp": 7,
+      "fp": 0,
+      "tn": 0,
+      "fn": 2,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 9,
+      "precision": null,
+      "recall": 0.7778,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "xss": {
+      "tp": 9,
+      "fp": 0,
+      "tn": 0,
+      "fn": 10,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 19,
+      "precision": null,
+      "recall": 0.4737,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     }
+    },
+    "by_language": {
+     "go": {
+      "tp": 26,
+      "fp": 0,
+      "tn": 0,
+      "fn": 3,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 29,
+      "precision": null,
+      "recall": 0.8966,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "java": {
+      "tp": 8,
+      "fp": 0,
+      "tn": 0,
+      "fn": 4,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 12,
+      "precision": null,
+      "recall": 0.6667,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "javascript": {
+      "tp": 7,
+      "fp": 0,
+      "tn": 0,
+      "fn": 8,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 15,
+      "precision": null,
+      "recall": 0.4667,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "python": {
+      "tp": 27,
+      "fp": 0,
+      "tn": 0,
+      "fn": 6,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 33,
+      "precision": null,
+      "recall": 0.8182,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "typescript": {
+      "tp": 8,
+      "fp": 0,
+      "tn": 0,
+      "fn": 7,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 15,
+      "precision": null,
+      "recall": 0.5333,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     }
+    },
+    "by_suite": {
+     "vulnbench/app-project-ardanservice": {
+      "tp": 5,
+      "fp": 0,
+      "tn": 0,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 5,
+      "precision": null,
+      "recall": 1.0,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "vulnbench/app-project-blanq": {
+      "tp": 4,
+      "fp": 0,
+      "tn": 0,
+      "fn": 3,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 7,
+      "precision": null,
+      "recall": 0.5714,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "vulnbench/app-project-boilwater": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 0,
+      "fn": 2,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 4,
+      "precision": null,
+      "recall": 0.5,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "vulnbench/app-project-coffeeshop": {
+      "tp": 4,
+      "fp": 0,
+      "tn": 0,
+      "fn": 1,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 5,
+      "precision": null,
+      "recall": 0.8,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "vulnbench/app-project-conduit": {
+      "tp": 5,
+      "fp": 0,
+      "tn": 0,
+      "fn": 1,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 6,
+      "precision": null,
+      "recall": 0.8333,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "vulnbench/app-project-flask-bones": {
+      "tp": 7,
+      "fp": 0,
+      "tn": 0,
+      "fn": 2,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 9,
+      "precision": null,
+      "recall": 0.7778,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "vulnbench/app-project-go-sample": {
+      "tp": 5,
+      "fp": 0,
+      "tn": 0,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 5,
+      "precision": null,
+      "recall": 1.0,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "vulnbench/app-project-gobase": {
+      "tp": 4,
+      "fp": 0,
+      "tn": 0,
+      "fn": 1,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 5,
+      "precision": null,
+      "recall": 0.8,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "vulnbench/app-project-goxygen": {
+      "tp": 5,
+      "fp": 0,
+      "tn": 0,
+      "fn": 1,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 6,
+      "precision": null,
+      "recall": 0.8333,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "vulnbench/app-project-iguana": {
+      "tp": 4,
+      "fp": 0,
+      "tn": 0,
+      "fn": 2,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 6,
+      "precision": null,
+      "recall": 0.6667,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "vulnbench/app-project-keystonebank": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 0,
+      "fn": 2,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 4,
+      "precision": null,
+      "recall": 0.5,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "vulnbench/app-project-lastsaas": {
+      "tp": 3,
+      "fp": 0,
+      "tn": 0,
+      "fn": 2,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 5,
+      "precision": null,
+      "recall": 0.6,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "vulnbench/app-project-pygmy": {
+      "tp": 4,
+      "fp": 0,
+      "tn": 0,
+      "fn": 1,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 5,
+      "precision": null,
+      "recall": 0.8,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "vulnbench/app-project-robs-awesome": {
+      "tp": 7,
+      "fp": 0,
+      "tn": 0,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 7,
+      "precision": null,
+      "recall": 1.0,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "vulnbench/app-project-saas-starter-kit": {
+      "tp": 5,
+      "fp": 0,
+      "tn": 0,
+      "fn": 1,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 6,
+      "precision": null,
+      "recall": 0.8333,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "vulnbench/app-project-saas-starter-lite": {
+      "tp": 3,
+      "fp": 0,
+      "tn": 0,
+      "fn": 3,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 6,
+      "precision": null,
+      "recall": 0.5,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "vulnbench/app-project-sassyreg": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 0,
+      "fn": 2,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "vulnbench/app-project-slingshot": {
+      "tp": 3,
+      "fp": 0,
+      "tn": 0,
+      "fn": 1,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 4,
+      "precision": null,
+      "recall": 0.75,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "vulnbench/app-project-vinyl-marketplace": {
+      "tp": 4,
+      "fp": 0,
+      "tn": 0,
+      "fn": 3,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 7,
+      "precision": null,
+      "recall": 0.5714,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     }
+    }
+   },
+   "file_level_metrics": {
+    "tp": 80,
+    "fp": 0,
+    "tn": 0,
+    "fn": 24,
+    "errors": 0,
+    "skipped": 0,
+    "cases": 104,
+    "precision": null,
+    "recall": 0.7692,
+    "f1": null,
+    "fpr": null,
+    "youden_j": null
+   }
+  }
+ ],
+ "excluded_scanners": [],
+ "files": {
+  "cases": "cases.json",
+  "findings": {
+   "nyx": "findings/nyx.json.gz"
+  }
+ }
+}

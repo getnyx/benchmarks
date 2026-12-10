@@ -18,13 +18,28 @@ published.
 | njsscan | Official PyPI wheel with pinned dependencies | Built in |
 | Cppcheck | Built with CMake from `danmar/cppcheck` at a pinned release commit | Built in |
 | Flawfinder | Official PyPI wheel | Built in |
+| CodeQL | Official CodeQL bundle (`github/codeql-action` release), CLI and query packs together | Each language's `security-extended` suite from the bundle |
+| Joern | Official `joern-cli` release zip | Query database `querydb.zip` from the same Joern release |
+| Clang Static Analyzer | `clang` from the official LLVM release tarball | Built in |
 
 Each scanner is scored only on the languages it reads (see Coverage below):
 Bandit on Python, gosec on Go, njsscan on JavaScript and TypeScript,
-SpotBugs + Find Security Bugs on Java (from compiled bytecode), Cppcheck and
-Flawfinder on C and C++, Sighthound on
-Python, JavaScript, TypeScript, Java, Go, C#, Ruby and PHP. Nyx, Semgrep CE and
-OpenGrep are scored on every case.
+SpotBugs + Find Security Bugs on Java (from compiled bytecode), Cppcheck,
+Flawfinder and the Clang Static Analyzer on C and C++, Joern on C, C++, Java
+and PHP (the languages its query database has queries for), CodeQL on C, C++,
+C#, Go, Java, JavaScript, TypeScript, Python, Ruby and Rust (it has no PHP
+support), Sighthound on Python, JavaScript, TypeScript, Java, Go, C#, Ruby and
+PHP. Nyx, Semgrep CE and OpenGrep are scored on every case. A language a
+scanner does not support is reported as not covered, never as a row of misses.
+
+CodeQL is not run on Juliet C/C++. CodeQL's licence allows analysis of
+open-source code only, which it defines as code under an OSI-approved licence;
+Juliet is a US government work in the public domain (CC0-1.0 elsewhere), which
+is not an OSI licence. The Juliet result records this under
+`excluded_scanners` instead of scoring CodeQL as having found nothing. Every
+other dataset is under an OSI licence (GPL-2.0, GPL-3.0, Apache-2.0), or, for
+the CVE replay set, is reduced from open-source projects under their own
+licences.
 
 Every artifact is pinned by version and SHA-256 in `manifests/scanners.json`, and
 every rule repository by commit. The harness refuses to run with an artifact or
@@ -43,20 +58,39 @@ Only rules for the languages in a suite are loaded (`nyxbench/adapters/semgrep_f
 
 ## Configuration
 
-Each scanner runs with its documented defaults plus only the flags needed to get
-complete, machine-readable output. The exact argv, environment and a digest of
-both are stored in every result (`scanners[].config`).
+Each scanner runs in the strongest configuration its project documents as
+supported: its deepest analysis mode and its complete security rule set, at the
+reporting thresholds it uses by default. Experimental modes (anything its
+documentation calls experimental, alpha or unsupported) are left off, and so is
+anything that executes the scanned code. Beyond that, only the flags needed for
+complete, machine-readable output are added. The exact argv, environment and a
+digest of both are stored in every result (`scanners[].config`).
 
-* **Nyx:** `nyx scan <root> --format json --quiet --no-verify --all --index off`.
-  `--all` turns off Nyx's console output budgets (for example the cap on
-  low-severity findings), which otherwise hide findings from the JSON output as
-  well. On OWASP BenchmarkJava, Nyx 0.9.0 reports 1241 findings by default and
-  1424 with `--all`. `--no-verify` disables dynamic verification, which would
-  execute code. `--index off` avoids writing a cache into the scanned tree.
+* **Nyx:** `nyx scan <root> --format json --quiet --no-verify --all --index off
+  --engine-profile deep`. The `deep` profile is Nyx's strongest: on top of the
+  default engine (SSA taint, abstract interpretation, context-sensitive
+  inlining) it turns on symbolic execution, within and across functions and
+  files, and demand-driven backwards taint. `--all` turns off Nyx's console output budgets
+  (for example the cap on low-severity findings), which otherwise hide findings
+  from the JSON output as well. `--no-verify` disables dynamic verification,
+  which would execute code. `--index off` avoids writing a cache into the
+  scanned tree. The SMT solver (Z3) is not used: the official release binaries
+  are built without it, and `deep` leaves it off even in a build that has it.
+  We checked that this costs nothing: a nightly build with the `smt` feature,
+  run with `--engine-profile deep --smt`, reported exactly the same findings as
+  the same build without `--smt` on OWASP Java, OWASP Python, BenchProctor
+  JS/TS and the CVE replay set, in the same time to within a few percent.
 * **Semgrep CE:** `semgrep scan --json --metrics=off --disable-version-check
-  --no-git-ignore --timeout 30 --jobs N --config <rule dirs> <root>`.
+  --no-git-ignore --timeout 30 --jobs N --config <rule dirs> <root>`. Semgrep
+  CE has no cross-function or cross-file taint mode; those are part of Semgrep's
+  commercial engine, so this is already its strongest configuration.
 * **OpenGrep:** the same flags as Semgrep CE without `--metrics` and
-  `--disable-version-check`, which OpenGrep does not accept.
+  `--disable-version-check`, which OpenGrep does not accept, plus
+  `--taint-intrafile --enable-interfile --interfile-depth=-1`.
+  `--taint-intrafile` runs every taint rule inter-procedurally within each
+  file; `--enable-interfile` adds cross-file taint for the rules that declare
+  `interfile: true` (71 of the 242 taint rules in the pinned `opengrep-rules`);
+  `--interfile-depth=-1` lifts the cross-file call-depth limit (default 3).
 * **Sighthound:** `sighthound <root> -o json --include-test-fixtures
   --skip-minified false --threads N`. The two switches stop it skipping test
   directories and minified files, which it does by default.
@@ -66,16 +100,66 @@ both are stored in every result (`scanners[].config`).
   skipped). Build time is not part of the scan time. Only findings in SpotBugs'
   `SECURITY` category are scored.
 * **Bandit:** `bandit -r <root> -f json -q`.
-* **gosec:** `gosec -fmt json -quiet -no-fail -concurrency=N ./...`, run from the
-  suite root with module downloads switched off (`GOPROXY=off`).
+* **gosec:** `gosec -fmt json -quiet -no-fail -enable-audit -tests
+  -concurrency=N ./...`, run from the suite root with module downloads switched
+  off (`GOPROXY=off`). Audit mode turns on gosec's additional checks; `-tests`
+  stops it skipping test files.
 * **njsscan:** `njsscan --json <root>`.
-* **Cppcheck:** `cppcheck --enable=warning --xml --xml-version=2 --quiet
-  --max-configs=1 -jN <root>`. Cppcheck has no security category, so findings
+* **Cppcheck:** `cppcheck --enable=warning --check-level=exhaustive --xml
+  --xml-version=2 --quiet --max-configs=1 -jN <root>`. The exhaustive check
+  level is Cppcheck's deepest value-flow analysis. Cppcheck has no security category, so findings
   of severity `error` and `warning` are scored and style, performance and
   portability notes are not. One preprocessor configuration per file is
   checked, which keeps Juliet's flawed and fixed parts both in view.
 * **Flawfinder:** `flawfinder --csv --dataonly --quiet <root>`, at its default
-  minimum risk level. Every hit is scored.
+  minimum risk level. Every hit is scored. Flawfinder is lexical and has no
+  deeper mode.
+* **CodeQL:** for each CodeQL language with files in the suite,
+  `codeql database create --language=<lang> --source-root <root>` followed by
+  `codeql database analyze <db>
+  codeql/<lang>-queries:codeql-suites/<lang>-security-extended.qls
+  --format=sarif-latest`. `security-extended` is CodeQL's broadest supported
+  security suite (`security-experimental` holds unsupported queries). Each
+  database is built the way CodeQL supports best for the language: Java with a
+  traced `javac` build against the dataset's resolved Maven classpath where
+  `--bytecode` provides one (OWASP Benchmark), otherwise `--build-mode none`;
+  Go with CodeQL's autobuilder, offline, with the same Go settings as gosec;
+  every other language with `--build-mode none`. Database creation, including
+  the Java build, is part of CodeQL's measured scan time. A result counts when
+  its rule carries the `security` tag; its CWEs come from the rule's
+  `external/cwe/cwe-NNN` tags. Driven by `nyxbench/drivers/codeql_scan.py`.
+* **Joern:** for each of C/C++, Java and PHP present in the suite,
+  `joern-scan <root> --language <lang> --overwrite --depth 2 --names <every
+  query for the language>`. By default joern-scan runs only the queries tagged
+  `default`; naming them all adds the rest (for example `call-to-strcpy` and
+  the use-after-free queries), and leaves out only the code-metrics queries
+  (function length, nesting), which are not security checks. `--depth 2` is
+  joern-scan's default inter-procedural call depth, written out so it is
+  recorded. A deeper setting changed no finding in our checks (`--depth 4` on
+  Juliet's CWE-134 cases and on OWASP Java gave exactly the same results) and,
+  with Java library types on, made the OWASP Java scan run far longer, so the
+  default stays. For Java, the dataset's resolved Maven classpath is passed to
+  the frontend (`--inference-jar-paths`) where `--bytecode` provides one, so
+  library types such as `HttpServletRequest` resolve. Without it Joern's Java
+  taint queries find nothing on OWASP Java (types unresolved); with it the
+  cross-site-scripting query fires, at the cost of a scan that takes tens of
+  minutes rather than one. Query database and Joern come from the
+  same pinned release. Joern's queries carry no CWE; the published table in
+  `nyxbench/adapters/deep.py` (`JOERN_QUERY_CWES`) maps each one. Driven by
+  `nyxbench/drivers/joern_scan.py`.
+* **Clang Static Analyzer:** `clang --analyze -Xanalyzer
+  -analyzer-checker=core,cplusplus,deadcode,nullability,optin,security,unix
+  --analyzer-output sarif` on every C and C++ file, in parallel, with the
+  file's own directory and the dataset's support headers (Juliet's
+  `testcasesupport/`) on the include path. That is every stable checker
+  package that applies to Linux code, including the optional ones (the
+  `optin.taint` taint checkers, `security.insecureAPI.*`). `alpha` (Clang's
+  experimental checkers), `debug` and the macOS, Fuchsia and WebKit packages
+  are left out, as is cross-translation-unit analysis, which Clang labels
+  experimental. Dead-store, performance, portability and platform-convention
+  checkers are kept in the raw output but not scored. A file that does not
+  compile (Juliet's Windows-only cases) yields no findings and is listed in the
+  raw output. Driven by `nyxbench/drivers/clang_sa.py`.
 
 Before scanning, each suite is copied to a neutral directory without `.git`,
 `.gitignore` or `.semgrepignore` files (an empty `.semgrepignore` is written), so
@@ -211,6 +295,15 @@ or dispatch `reproduce-benchmark.yml` with the dataset and channel.
 
 ## Known limitations
 
+* Go toolchain: two BenchProctor Go suites declare Go 1.27 and some Snyk
+  VulnBench projects declare Go 1.25 or 1.27. gosec and CodeQL type-check
+  through the Go toolchain on `PATH` and run offline, so they need Go 1.27 or
+  newer to load those projects; with an older Go they score them as errors. The
+  workflows use Go 1.27.5, as did the reference runs of those two datasets (the
+  other reference runs, whose Go code loads with any recent Go, used Go 1.24).
+  Third-party modules are not downloaded, so both engines analyse each
+  project's own code without its dependencies' types; engines that parse Go
+  themselves are unaffected.
 * Directory scans: the harness scans each suite as one directory, the way people
   run these tools. Nyx's own corpus harness scans each case in isolation, so
   Nyx's numbers here can differ from the corpus's `RESULTS.md`.
@@ -219,6 +312,10 @@ or dispatch `reproduce-benchmark.yml` with the dataset and channel.
   so the comparison is like-for-like.
 * Test suites are synthetic. Good results on them are necessary, not
   sufficient, for real-world quality.
-* Nightly builds exist only for Nyx (built from source). OpenGrep and Semgrep CE
+* Nightly builds exist only for Nyx (built from source). The other scanners
   have no comparable nightly artifacts, so nightly results compare Nyx nightly
   against their latest stable releases and say so.
+* "Strongest supported configuration" is judged from each project's own
+  documentation at the pinned version. Commercial editions such as Semgrep
+  Pro (Semgrep's cross-file engine) are out of scope; every engine here is
+  run from its free release.

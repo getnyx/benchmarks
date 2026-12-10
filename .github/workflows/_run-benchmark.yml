@@ -37,16 +37,27 @@ jobs:
         run: |
           [[ "$CHANNEL" =~ ^(stable|nightly)$ ]] || exit 1
           python3 -I -c 'import json,os,sys; sys.exit(os.environ["DATASET"] not in json.load(open("manifests/datasets.json"))["datasets"])'
-          ids='nyx|opengrep|semgrep|sighthound|findsecbugs|bandit|gosec|njsscan'
-          [[ "$SCANNERS" == all || "$SCANNERS" =~ ^($ids)(,($ids)){0,7}$ ]] || exit 1
+          ids='nyx|opengrep|semgrep|sighthound|findsecbugs|bandit|gosec|njsscan|cppcheck|flawfinder|codeql|joern|clang-sa'
+          [[ "$SCANNERS" == all || "$SCANNERS" =~ ^($ids)(,($ids)){0,12}$ ]] || exit 1
           [[ "$REPEATS" =~ ^[1-5]$ ]] || exit 1
       - name: Fetch pinned dataset
         run: scripts/fetch-dataset.sh dataset "$DATASET" .work/dataset
+      - name: Set up Go
+        # Two BenchProctor Go suites and some Snyk VulnBench projects declare
+        # Go 1.25 to 1.27; an older Go cannot load them offline.
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27.5'
+          cache: false
       - name: Record toolchains
-        # gosec type-checks with Go, SpotBugs runs on Java, Sighthound builds with
-        # cargo; all three come preinstalled on ubuntu-24.04 and their versions
-        # are recorded here and in each bundle's environment.
-        run: go version; java -version; mvn -v | head -1; cargo --version
+        # gosec and CodeQL's Go extractor use Go, SpotBugs, CodeQL's Java build
+        # and Joern run on Java 21, Sighthound builds with cargo; all of these
+        # but Go (set up above) come preinstalled on ubuntu-24.04, and their
+        # versions are recorded here and in each bundle's environment.
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
+          go version; "$JAVA_HOME_21_X64/bin/java" -version; mvn -v | head -1; cargo --version
       - name: Fetch pinned rulesets
         # Only scanners whose rules live in their own repository (OpenGrep, Semgrep).
         run: |

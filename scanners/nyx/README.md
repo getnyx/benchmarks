@@ -5,8 +5,8 @@
   by SHA-256 (`manifests/scanners.json`).
 * Nightly build: compiled from `getnyx/nyx` `master` by `build-scanners.yml`,
   smoke-tested, and published as a prerelease before it is benchmarked.
-* Invocation: `nyx scan <root> --format json --quiet --no-verify --all --index off`,
-  with `RAYON_NUM_THREADS` set to the run's thread count.
+* Invocation: `nyx scan <root> --format json --quiet --no-verify --all --index off
+  --engine-profile deep`, with `RAYON_NUM_THREADS` set to the run's thread count.
 * Security findings: `category == "Security"`.
 * Classes: Nyx 0.9.0 emits no CWE. Classes come from the sink capability bits
   (`evidence.sink_caps`, defined in Nyx's `src/labels/types.rs`) and, where the

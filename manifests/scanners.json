@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "updated_at": "2026-12-07T21:00:00Z",
+  "updated_at": "2026-12-09T20:30:00Z",
   "notes": "Pinned scanner builds per channel. Only resolve-versions.yml + build-scanners.yml update this file, and only after smoke tests pass. Artifacts are fetched from their upstream sources; this repository does not redistribute scanner binaries or rules.",
   "channels": {
     "stable": {
@@ -308,6 +308,85 @@
           "version": "2.0.20",
           "note": "Rules are built in."
         }
+      },
+      "codeql": {
+        "version": "2.27.6",
+        "commit": "ddc0325ff08acb437bfaf503904ab96360fb169a",
+        "source": {
+          "type": "github-release",
+          "repo": "github/codeql-action",
+          "tag": "codeql-bundle-v2.27.6",
+          "assets": {
+            "linux-x86_64": {
+              "name": "codeql-bundle-linux64.tar.gz",
+              "sha256": "89824352b54c92eaff54dfcd27cfada6cb579a4c09d6668eba01a32d5a63745d",
+              "tree": true,
+              "member": "codeql/codeql"
+            }
+          }
+        },
+        "ruleset": {
+          "id": "codeql-bundle",
+          "version": "2.27.6",
+          "note": "The bundle carries the CLI and the standard query packs (github/codeql at codeql-cli/v2.27.6, the commit above). Each language runs its security-extended suite."
+        }
+      },
+      "joern": {
+        "version": "4.0.705",
+        "commit": "02a81c27cff9c655998d3dccb520dc500f38c4e2",
+        "source": {
+          "type": "github-release",
+          "repo": "joernio/joern",
+          "tag": "v4.0.705",
+          "assets": {
+            "linux-x86_64": {
+              "name": "joern-cli-linux-x86_64.zip",
+              "sha256": "eedd27ad2fa9a473c0a6723fff16ba51a15d009bbcc7fe3013d4f1db561032c3",
+              "tree": true,
+              "member": "joern-cli/joern"
+            }
+          }
+        },
+        "extras": [
+          {
+            "name": "querydb",
+            "url": "https://github.com/joernio/joern/releases/download/v4.0.705/querydb.zip",
+            "sha256": "62a5005d5b60eef5a230b9f5fb547adcbe04bc9e728fe4935f884050db1ae796",
+            "ruleset": true
+          }
+        ],
+        "ruleset": {
+          "id": "joern-querydb",
+          "version": "4.0.705",
+          "note": "joern-scan's queries come from the query database released with Joern 4.0.705 (querydb.zip); the ruleset digest is that file's digest."
+        }
+      },
+      "clang-sa": {
+        "version": "23.1.7",
+        "commit": "6532c21545b74e8dbc62183785d397da73e2442e",
+        "source": {
+          "type": "github-release",
+          "repo": "llvm/llvm-project",
+          "tag": "llvmorg-23.1.7",
+          "assets": {
+            "linux-x86_64": {
+              "name": "LLVM-23.1.7-Linux-X64.tar.xz",
+              "sha256": "18d3b71c62d87d2593e10fb8043b2c7484f3467fd2628c0055ff4629bfe48d78",
+              "tree": true,
+              "members": [
+                "LLVM-23.1.7-Linux-X64/bin/clang",
+                "LLVM-23.1.7-Linux-X64/bin/clang-23",
+                "LLVM-23.1.7-Linux-X64/lib/clang/"
+              ],
+              "member": "LLVM-23.1.7-Linux-X64/bin/clang"
+            }
+          }
+        },
+        "ruleset": {
+          "id": "clang-builtin",
+          "version": "23.1.7",
+          "note": "Checkers are built into clang. Only clang and its resource headers are extracted from the LLVM release."
+        }
       }
     },
     "nightly": {
@@ -320,7 +399,10 @@
       "gosec": null,
       "njsscan": null,
       "cppcheck": null,
-      "flawfinder": null
+      "flawfinder": null,
+      "codeql": null,
+      "joern": null,
+      "clang-sa": null
     }
   }
 }

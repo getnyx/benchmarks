@@ -37,6 +37,7 @@ def summarize(run: dict) -> dict:
             }
             for s in run["scanners"]
         ],
+        **({"excluded_scanners": run["excluded_scanners"]} if run.get("excluded_scanners") else {}),
     }
 
 

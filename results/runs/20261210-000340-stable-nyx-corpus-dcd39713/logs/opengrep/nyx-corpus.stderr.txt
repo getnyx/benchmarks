@@ -1,0 +1,3 @@
+1161 files · 972 rules
+
+941 findings in 487 files

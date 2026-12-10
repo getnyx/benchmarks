@@ -45,6 +45,10 @@ class Suite:
     # Classes the suite labels; used to tell "scanner does not cover this class"
     # apart from "scanner missed this case".
     classes: tuple[str, ...] = ()
+    # Directories outside the scan root that hold headers the suite's code
+    # includes (Juliet's testcasesupport/). Only compiler-based scanners read
+    # them; they are never scanned or scored.
+    support_dirs: tuple[str, ...] = ()
 
 
 @dataclass
