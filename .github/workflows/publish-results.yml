@@ -40,7 +40,7 @@ jobs:
           SOURCE_RUN_URL: ${{ github.event.workflow_run.html_url }}
         run: python3 -I scripts/stage_bundles.py incoming results/runs
       - name: Rebuild index
-        run: python3 -I -m nyxbench index --results results
+        run: python3 -E -s -m nyxbench index --results results
       - name: Commit results
         env:
           SOURCE_RUN_ID: ${{ github.event.workflow_run.id }}

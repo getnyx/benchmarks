@@ -82,7 +82,7 @@ jobs:
           done
           extra=()
           [[ -d .work/bytecode ]] && extra+=(--bytecode .work/bytecode)
-          python3 -I -m nyxbench run --dataset "$DATASET" --dataset-root .work/dataset \
+          python3 -E -s -m nyxbench run --dataset "$DATASET" --dataset-root .work/dataset \
             --channel "$CHANNEL" --scanners "$SCANNERS" "${rulesets[@]}" "${extra[@]}" \
             --cache .work/cache --out bundles --threads 4 --repeats "$REPEATS" \
             --timeout 5400 --runner-label github-hosted-ubuntu-24.04
