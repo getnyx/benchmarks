@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "updated_at": "2026-12-11T20:02:00Z",
+  "updated_at": "2026-12-12T18:44:31Z",
   "notes": "Pinned scanner builds per channel. Only resolve-versions.yml + build-scanners.yml update this file, and only after smoke tests pass. Artifacts are fetched from their upstream sources; this repository does not redistribute scanner binaries or rules.",
   "channels": {
     "stable": {
@@ -401,7 +401,7 @@
           "assets": {
             "linux-x86_64": {
               "name": "nyx.zip",
-              "sha256": "0aefdabb5d7b0e70351fe59455889b3f542732f430bf00d644c650e6f63ce8df",
+              "sha256": "cb6a6234355347be210ef33215a48464f1cf8d4443e9a7080f59ee447f958abb",
               "member": "nyx"
             }
           }
