@@ -1,0 +1,25 @@
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 367 files with 214 Code rules:
+                                                                                                                        
+  Language      Rules   Files          Origin   Rules                                                                   
+ ─────────────────────────────        ────────────────                                                                  
+  <multilang>       1     367          Custom     214                                                                   
+  ts              202     365                                                                                           
+  js              192       2                                                                                           
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 107 (107 blocking)
+ • Rules run: 203
+ • Targets scanned: 367
+ • Parsed lines: ~100.0%
+ • No ignore information available
+Ran 203 rules on 367 files: 107 findings.
