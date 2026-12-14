@@ -1,10 +1,15 @@
 import json
 import unittest
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
 
 from nyxbench.adapters.base import MalformedOutput
 from nyxbench.adapters.nyx import NyxAdapter, classes_for
-from nyxbench.adapters.semgrep_family import OpenGrepAdapter, SemgrepAdapter, short_rule_id
-from nyxbench.model import Suite, rel_posix
+from nyxbench.adapters.semgrep_family import C_RULESET, OpenGrepAdapter, SemgrepAdapter, short_rule_id
+from nyxbench.artifacts import ArtifactError, _unzip_tree, attach_ruleset, obtain
+from nyxbench.model import Case, Suite, rel_posix
 
 SUITE = Suite(suite_id="s", scan_root="/scan/root", language="python")
 
@@ -71,10 +76,66 @@ class SemgrepParseTest(unittest.TestCase):
     def test_short_rule_id_keeps_plain_ids(self):
         self.assertEqual(short_rule_id("python.lang.security.x"), "python.lang.security.x")
 
-    def test_c_rules_do_not_provide_cpp_coverage(self):
-        for adapter in (SemgrepAdapter(), OpenGrepAdapter()):
-            self.assertIn("c", adapter.languages)
-            self.assertNotIn("cpp", adapter.languages)
+    def test_supplemental_rules_apply_to_c_and_cpp_suites(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            upstream = root / "upstream"
+            for language in ("c", "python"):
+                (upstream / language).mkdir(parents=True)
+                (upstream / language / "rules.yaml").write_text("rules: []\n")
+            executable = root / "scanner"
+            executable.touch()
+            for adapter in (SemgrepAdapter(), OpenGrepAdapter()):
+                with self.subTest(scanner=adapter.id):
+                    cache = root / adapter.id / "1.0"
+                    cache.mkdir(parents=True)
+                    archive = cache / "cpp.zip"
+                    with ZipFile(archive, "w") as zf:
+                        zf.writestr("checkout/rules/c/rules.yaml", "rules: []\n")
+                    archive_digest = sha256(archive.read_bytes()).hexdigest()
+                    entry = {
+                        "version": "1.0",
+                        "ruleset": {"id": "upstream", "repo": "upstream/rules", "commit": "native"},
+                        "extras": [{
+                            "name": C_RULESET,
+                            "url": "https://example.org/cpp.zip",
+                            "sha256": archive_digest,
+                            "directory": "checkout/rules/c",
+                            "supplemental_ruleset": {"commit": "cpp-commit"},
+                        }],
+                    }
+                    artifact, _ = obtain(adapter.id, entry, "stable", root, str(executable))
+                    attach_ruleset(artifact, entry, str(upstream), allow_unpinned=True)
+                    cpp_rules = artifact.extra["extras"][C_RULESET]
+                    self.assertNotEqual(artifact.ruleset["digest"], artifact.ruleset["upstream_digest"])
+                    self.assertIn("cpp", adapter.languages)
+                    mixed = Case("cpp", "mixed", "main.cpp", "cpp", True, None)
+                    cases = [
+                        (Suite("c", "/scan", "c"), [str(upstream / "c"), cpp_rules]),
+                        (Suite("cpp", "/scan", "cpp"), [cpp_rules]),
+                        (Suite("mixed", "/scan", None, [mixed]), [str(upstream / "python"), str(upstream / "c"), cpp_rules]),
+                        (SUITE, [str(upstream / "python")]),
+                    ]
+                    for suite, expected in cases:
+                        invocation = adapter.invocation(artifact, suite, root, 1)
+                        configs = [path for flag, path in zip(invocation.argv, invocation.argv[1:]) if flag == "--config"]
+                        self.assertEqual(configs, expected)
+                        if cpp_rules in expected:
+                            self.assertEqual(invocation.config["supplemental_ruleset"], {
+                                "commit": "cpp-commit", "digest": f"sha256:{archive_digest}",
+                            })
+                        else:
+                            self.assertNotIn("supplemental_ruleset", invocation.config)
+
+    def test_zip_directory_rejects_escaping_entries(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            archive = root / "cpp.zip"
+            with ZipFile(archive, "w") as zf:
+                zf.writestr("checkout/rules/c/rules.yaml", "rules: []\n")
+                zf.writestr("../escaped.yaml", "rules: []\n")
+            with self.assertRaisesRegex(ArtifactError, "escapes the archive"):
+                _unzip_tree(archive, root / "extract", {"name": archive.name, "directory": "checkout/rules/c"})
 
 
 class RelPosixTest(unittest.TestCase):

@@ -3,8 +3,8 @@
 Both read the same rule format and write the same JSON, so they share one
 implementation. Each runs with its own upstream rule repository at a pinned
 commit: semgrep/semgrep-rules for Semgrep CE and opengrep/opengrep-rules for
-OpenGrep. Rules are selected by language directory only; no rule is added,
-removed or edited for any dataset.
+OpenGrep. C and C++ suites also load the pinned C/C++ pack from
+0xdea/semgrep-rules. Rules are selected by language directory.
 
 Findings are classified with the CWE ids the rules declare in
 ``metadata.cwe``. A finding whose rule says ``metadata.category`` is not
@@ -23,7 +23,7 @@ from .. import classes as C
 from ..model import Finding, Suite, rel_posix
 from .base import Invocation, MalformedOutput, ScannerAdapter, ScannerArtifact
 
-# Suite language -> rule-repo directories. The pinned c/ packs only declare C.
+# Suite language -> native rule directories. C++ uses the supplemental pack.
 RULE_DIRS = {
     "python": ("python",),
     "javascript": ("javascript",),
@@ -34,7 +34,9 @@ RULE_DIRS = {
     "ruby": ("ruby",),
     "rust": ("rust",),
     "c": ("c",),
+    "cpp": (),
 }
+C_RULESET = "0xdea-c-cpp"
 
 _SEVERITY = {"error": "high", "warning": "medium", "info": "low", "critical": "critical", "high": "high", "medium": "medium", "low": "low"}
 
@@ -62,8 +64,6 @@ def rule_paths(ruleset_root: str, language: str | None) -> list[str]:
             p = Path(ruleset_root) / d
             if p.is_dir() and str(p) not in dirs:
                 dirs.append(str(p))
-    if not dirs:
-        raise ValueError(f"no rule directories for language {language!r} under {ruleset_root}")
     return dirs
 
 
@@ -76,6 +76,18 @@ class _SemgrepFamily(ScannerAdapter):
             raise ValueError(f"{self.id}: artifact has no ruleset path")
         out = out_dir / f"{self.id}.json"
         rules = rule_paths(artifact.ruleset["path"], suite.language)
+        rel_rules = [Path(path).name for path in rules]
+        suite_languages = {suite.language} if suite.language else {case.language for case in suite.cases}
+        supplemental = None
+        if suite_languages & {"c", "cpp"}:
+            cpp_rules = artifact.extra.get("extras", {}).get(C_RULESET)
+            supplemental = artifact.ruleset.get("supplemental", {}).get(C_RULESET)
+            if not cpp_rules or not Path(cpp_rules).is_dir() or not supplemental:
+                raise ValueError(f"{self.id}: artifact has no pinned {C_RULESET} ruleset")
+            rules.append(cpp_rules)
+            rel_rules.append(f"{C_RULESET}/rules/c")
+        if not rules:
+            raise ValueError(f"{self.id}: no rule directories for language {suite.language!r}")
         argv = [
             artifact.executable,
             *self.binary_args,
@@ -92,7 +104,6 @@ class _SemgrepFamily(ScannerAdapter):
         for r in rules:
             argv += ["--config", r]
         argv.append(suite.scan_root)
-        rel_rules = [Path(r).name for r in rules]
         return Invocation(
             argv=argv,
             env={},
@@ -104,6 +115,7 @@ class _SemgrepFamily(ScannerAdapter):
                 "ruleset": artifact.ruleset.get("id"),
                 "ruleset_commit": artifact.ruleset.get("commit"),
                 "rule_dirs": rel_rules,
+                **({"supplemental_ruleset": supplemental} if supplemental else {}),
             },
         )
 

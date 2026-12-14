@@ -9,8 +9,8 @@ published.
 | Scanner | Build | Rules |
 |---|---|---|
 | Nyx | Official release binary (stable) or a build from `master` (nightly) | Compiled into the binary |
-| OpenGrep | Official release binary | `opengrep/opengrep-rules` at a pinned commit |
-| Semgrep CE | Official PyPI wheel, installed in a fresh virtualenv | `semgrep/semgrep-rules` at a pinned commit |
+| OpenGrep | Official release binary | Pinned `opengrep/opengrep-rules` and the C/C++ pack from `0xdea/semgrep-rules` |
+| Semgrep CE | Official PyPI wheel, installed in a fresh virtualenv | Pinned `semgrep/semgrep-rules` and the C/C++ pack from `0xdea/semgrep-rules` |
 | Sighthound | Built with `cargo install --locked` from `Corgea/Sighthound` at a pinned commit | Built in |
 | SpotBugs + Find Security Bugs | Official SpotBugs release tarball, Find Security Bugs plugin jar from Maven Central | Built in (plugin) |
 | Bandit | Official PyPI wheel with pinned dependencies | Built in |
@@ -34,7 +34,8 @@ Android, Kotlin, and native binary rules have no corresponding labelled
 inputs in these datasets. CodeQL covers C, C++, C#, Go, Java, JavaScript,
 TypeScript, Python, Ruby, and Rust. Sighthound covers Python, JavaScript,
 TypeScript, Java, Go, C#, Ruby, and PHP. Nyx covers every labelled language.
-Semgrep CE and OpenGrep coverage follows their pinned public rule packs.
+Semgrep CE and OpenGrep cover C, C++, Go, Java, JavaScript, PHP, Python, Ruby,
+Rust, and TypeScript.
 
 CodeQL is not run on Juliet C/C++. CodeQL's licence allows analysis of
 open-source code only, which it defines as code under an OSI-approved licence;
@@ -50,15 +51,17 @@ every rule repository by commit. The harness refuses to run with an artifact or
 rule checkout that does not match the manifest, unless `--allow-unpinned` is
 given, and then the result records the difference.
 
-Semgrep CE runs with the local `semgrep-rules` checkout, not the Semgrep
-Registry. Registry rule packs (for example `p/default`) change continuously, need
-network access during the scan and cannot be pinned, so they cannot produce a
-reproducible result. This means the Semgrep numbers here describe Semgrep CE with
-the public rule repository, which is not the same as Semgrep's commercial
-products or Pro rules. The same applies to OpenGrep and its rule repository.
+Semgrep CE and OpenGrep load rules from their local, pinned upstream checkouts.
+For C and C++, both also load `rules/c` from `0xdea/semgrep-rules` v2.0.0 (MIT)
+at commit `813911896cd6fc31f8fc0c812246bd2591245867`. The harness fetches that
+commit's ZIP from GitHub codeload, verifies its SHA-256, and records the
+repository, commit, and digest in the result. The pinned pack provides 49 C++
+security checks in both engines.
 
-Only rules for the languages in a suite are loaded (`nyxbench/adapters/semgrep_family.py`,
-`RULE_DIRS`). Mixed-language datasets load every language's rules.
+Single-language suites load the corresponding upstream rule directories.
+Mixed-language suites load the upstream directories for every benchmark
+language. A suite with labelled C or C++ cases also loads the supplemental
+C/C++ directory (`nyxbench/adapters/semgrep_family.py`).
 
 ## Configuration
 

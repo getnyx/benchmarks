@@ -65,6 +65,8 @@ def obtain(scanner: str, entry: dict, channel: str, cache: Path, override: str |
         if not exe.is_file():
             raise ArtifactError(f"override for {scanner} not found: {exe}")
         art = ScannerArtifact(scanner, entry.get("version"), channel, str(exe), "local-override", entry.get("commit"), file_sha256(exe))
+        supplemental = [extra for extra in entry.get("extras", []) if extra.get("supplemental_ruleset")]
+        _obtain_extras(art, supplemental, cache / scanner / (art.version or "local"))
         return art, time.monotonic() - t0
 
     src = entry["source"]
@@ -158,11 +160,24 @@ def obtain(scanner: str, entry: dict, channel: str, cache: Path, override: str |
         art = ScannerArtifact(scanner, entry["version"], channel, str(exe), f"cmake-git:{url}", entry.get("commit"), file_sha256(exe))
     else:
         raise ArtifactError(f"unknown source type {src['type']!r}")
-    # Verify ancillary assets (such as Joern's query database and Atom's EDG helper).
-    for extra in entry.get("extras", []):
+    _obtain_extras(art, entry.get("extras", []), dest_dir)
+    plugin = entry.get("plugin")
+    if plugin:
+        jar = dest_dir / plugin["url"].rsplit("/", 1)[-1]
+        if not jar.exists():
+            _download(plugin["url"], jar)
+        _verify(jar, plugin["sha256"])
+        art.extra.update(plugin=str(jar), plugin_source=plugin["url"], plugin_sha256="sha256:" + plugin["sha256"].removeprefix("sha256:"))
+    return art, time.monotonic() - t0
+
+
+def _obtain_extras(art: ScannerArtifact, extras: list[dict], dest_dir: Path) -> None:
+    for extra in extras:
         extra_asset = extra["assets"].get(platform_key()) if "assets" in extra else extra
         if not extra_asset:
-            raise ArtifactError(f"{scanner} {entry['version']} extra '{extra['name']}' has no asset for {platform_key()}")
+            raise ArtifactError(f"{art.scanner} {art.version} extra '{extra['name']}' has no asset for {platform_key()}")
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        name = extra["name"]
         url = extra_asset["url"]
         path = dest_dir / url.rsplit("/", 1)[-1]
         if path.exists():
@@ -177,25 +192,24 @@ def obtain(scanner: str, entry: dict, channel: str, cache: Path, override: str |
                 if extra.get("executable"):
                     tmp.chmod(0o755)
                 os.replace(tmp, path)
-        if "member" in extra_asset:
-            path = _unzip_tree(path, dest_dir / extra["name"], {**extra_asset, "name": path.name})
-        digest = "sha256:" + extra_asset["sha256"].removeprefix("sha256:")
-        art.extra.setdefault("extras", {})[extra["name"]] = str(path)
-        art.extra.setdefault("extras_sha256", {})[extra["name"]] = digest
+        archive_sha256 = extra_asset["sha256"].removeprefix("sha256:")
+        digest = "sha256:" + archive_sha256
+        if "member" in extra_asset or "directory" in extra_asset:
+            path = _unzip_tree(path, dest_dir / name / archive_sha256, {**extra_asset, "name": path.name})
+        art.extra.setdefault("extras", {})[name] = str(path)
+        art.extra.setdefault("extras_sha256", {})[name] = digest
         if extra.get("ruleset"):
             art.extra["ruleset_sha256"] = digest
-    plugin = entry.get("plugin")
-    if plugin:
-        jar = dest_dir / plugin["url"].rsplit("/", 1)[-1]
-        if not jar.exists():
-            _download(plugin["url"], jar)
-        _verify(jar, plugin["sha256"])
-        art.extra.update(plugin=str(jar), plugin_source=plugin["url"], plugin_sha256="sha256:" + plugin["sha256"].removeprefix("sha256:"))
-    return art, time.monotonic() - t0
+        if supplemental := extra.get("supplemental_ruleset"):
+            art.extra.setdefault("supplemental_rulesets", {})[name] = {**supplemental, "digest": digest}
 
 
 def _unzip_tree(blob: Path, dest_dir: Path, asset: dict) -> Path:
-    """Extract a whole release zip (``tree``), keeping executable bits."""
+    """Extract a pinned zip and return its declared file or directory."""
+    entry = Path(asset["directory"] if "directory" in asset else asset["member"])
+    if entry.is_absolute() or ".." in entry.parts:
+        raise ArtifactError(f"{asset['name']}: entry {str(entry)!r} escapes the archive")
+    exists = Path.is_dir if "directory" in asset else Path.is_file
     out = dest_dir / "tree"
     if not out.exists():
         dest_dir.mkdir(parents=True, exist_ok=True)
@@ -210,17 +224,17 @@ def _unzip_tree(blob: Path, dest_dir: Path, asset: dict) -> Path:
                     mode = (info.external_attr >> 16) & 0o777
                     if mode and not info.is_dir():
                         target.chmod(mode)
-            if not (tmp / asset["member"]).is_file():
-                raise ArtifactError(f"{asset['name']}: no '{asset['member']}' in the archive")
+            if not exists(tmp / entry):
+                raise ArtifactError(f"{asset['name']}: no '{entry}' in the archive")
             try:
                 os.replace(tmp, out)
             except OSError:
                 if not out.is_dir():
                     raise
-    exe = out / asset["member"]
-    if not exe.is_file():
-        raise ArtifactError(f"{asset['name']}: no '{asset['member']}' in the archive")
-    return exe
+    path = out / entry
+    if not exists(path):
+        raise ArtifactError(f"{asset['name']}: no '{entry}' in the archive")
+    return path
 
 
 def _untar(blob: Path, dest_dir: Path, asset: dict) -> Path:
@@ -287,6 +301,11 @@ def attach_ruleset(art: ScannerArtifact, entry: dict, root: str | None, allow_un
         "digest": tree_digest(yamls, p),
         "path": str(p),
     }
+    if supplemental := art.extra.get("supplemental_rulesets"):
+        upstream_digest = art.ruleset["digest"]
+        digests = {"upstream": upstream_digest, "supplemental": supplemental}
+        combined = hashlib.sha256(json.dumps(digests, sort_keys=True).encode()).hexdigest()
+        art.ruleset.update(digest="sha256:" + combined, upstream_digest=upstream_digest, supplemental=supplemental)
 
 
 def dataset_digest(root: Path) -> str:
