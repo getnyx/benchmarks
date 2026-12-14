@@ -1,0 +1,367 @@
+{
+ "schema_version": "1",
+ "run_id": "20261214-012715-nightly-owasp-java-b0517160",
+ "created_at": "2026-12-14T01:27:15Z",
+ "channel": "nightly",
+ "status": "complete",
+ "label": null,
+ "harness": {
+  "version": "0.2.0",
+  "commit": "ed3c0c89efbe6a891f80a7e5740d40ff64e03233"
+ },
+ "cache_key": "sha256:b0517160e13ac0cb36c99e034298dcfbaf5779278454a2c1d9c6477dfe4a17ba",
+ "environment": {
+  "runner": "github-hosted-ubuntu-24.04",
+  "os": "Linux",
+  "os_release": "7.0.0-1020-azure",
+  "distro": "Ubuntu 24.04.5 LTS",
+  "arch": "x86_64",
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "logical_cpus": 4,
+  "cpus_available": 4,
+  "memory_bytes": 16760320000,
+  "python": "3.12.16",
+  "github_run_url": "https://github.com/getnyx/benchmarks/actions/runs/49191715577/attempts/1",
+  "runner_image": "ubuntu24 20261129.29.1"
+ },
+ "dataset": {
+  "id": "owasp-java",
+  "title": "OWASP Benchmark for Java v1.2",
+  "upstream": "https://github.com/OWASP-Benchmark/BenchmarkJava",
+  "license": "GPL-2.0",
+  "first_party": false,
+  "languages": [
+   "java"
+  ],
+  "scoring_mode": "class",
+  "scoring": "Per test case. A case is detected when a security finding on its file names the case's class (via its CWE family). A safe case is a false positive when a finding on its file names the case's class. Findings on helper files outside testcode/ are not scored.",
+  "description": "2,740 Java servlet test cases across 11 weakness classes, 1,415 vulnerable and 1,325 safe, from the OWASP Benchmark project's expectedresults-1.2.csv.",
+  "commit": "cf1a3e951c25e07dee587d5d6f5474f22f81928c",
+  "version": "1.2",
+  "pinned": true,
+  "case_count": 2740,
+  "vulnerable": 1415,
+  "safe": 1325,
+  "staging_seconds": 0.307,
+  "suites": [
+   {
+    "id": "owasp-java",
+    "language": "java",
+    "cases": 2740,
+    "classes": [
+     "cmdi",
+     "ldapi",
+     "path_traversal",
+     "securecookie",
+     "sqli",
+     "trustbound",
+     "weakcipher",
+     "weakhash",
+     "weakrand",
+     "xpathi",
+     "xss"
+    ]
+   }
+  ]
+ },
+ "measurement": {
+  "repeats": 1,
+  "threads": 4,
+  "timeout_seconds": 5400.0,
+  "sequential": true,
+  "scan_kind": "cold",
+  "notes": "Scanners run one at a time on the same machine with no other benchmark work. Scan time excludes install and dataset staging. Accuracy comes from the first repeat; later repeats only add timing samples and a determinism check."
+ },
+ "scanners": [
+  {
+   "id": "findsecbugs",
+   "name": "SpotBugs + Find Security Bugs",
+   "homepage": "https://find-sec-bugs.github.io/",
+   "license": "LGPL-2.1 (SpotBugs), LGPL-3.0 (Find Security Bugs)",
+   "version": "4.10.5",
+   "commit": "c0214488f0a1bc37562f1e9abc05972f0947617c",
+   "channel": "stable",
+   "artifact": {
+    "source": "https://github.com/spotbugs/spotbugs/releases/download/4.10.5/spotbugs-4.10.5.tgz",
+    "sha256": "sha256:cce3244900cc215ccd9f5a8db29ed9468fc47824faf662f4fad005343d96007e",
+    "install_seconds": 0.508,
+    "plugin": "https://repo1.maven.org/maven2/com/h3xstream/findsecbugs/findsecbugs-plugin/1.14.0/findsecbugs-plugin-1.14.0.jar",
+    "plugin_sha256": "sha256:6fa340344fa433ff46c2985dab1010e8bc739f9395c983594a5240095e92abc8"
+   },
+   "coverage": {
+    "languages": [
+     "java"
+    ],
+    "cases": 2740,
+    "of": 2740
+   },
+   "ruleset": {
+    "id": "findsecbugs-plugin",
+    "version": "1.14.0",
+    "digest": "sha256:6fa340344fa433ff46c2985dab1010e8bc739f9395c983594a5240095e92abc8",
+    "source": "built-in"
+   },
+   "config": {
+    "args": [
+     "-textui",
+     "-effort:max",
+     "-low",
+     "-xml:withMessages"
+    ],
+    "threads": 1,
+    "ruleset": "findsecbugs-plugin",
+    "plugin_sha256": "sha256:6fa340344fa433ff46c2985dab1010e8bc739f9395c983594a5240095e92abc8",
+    "digest": "sha256:4f0e8f63d164b271ca732b37375a6046c3a23aa4aa9e2d6f596750bd3846027c"
+   },
+   "status": "ok",
+   "failures": [],
+   "timing": {
+    "scan_seconds_median": 85.709,
+    "scan_seconds_min": 85.709,
+    "scan_seconds_max": 85.709,
+    "scan_seconds_stdev": null,
+    "samples": [
+     85.709
+    ],
+    "user_cpu_seconds": 211.743,
+    "system_cpu_seconds": 2.603
+   },
+   "memory": {
+    "peak_rss_bytes": 812457984,
+    "peak_tree_rss_bytes": 812683264
+   },
+   "findings": {
+    "findings_total": 21243,
+    "security_findings": 8233,
+    "unscored_findings": 43,
+    "unclassified_on_cases": 4824
+   },
+   "deterministic": null,
+   "metrics": {
+    "overall": {
+     "tp": 1375,
+     "fp": 640,
+     "tn": 685,
+     "fn": 40,
+     "errors": 0,
+     "skipped": 0,
+     "cases": 2740,
+     "precision": 0.6824,
+     "recall": 0.9717,
+     "f1": 0.8017,
+     "fpr": 0.483,
+     "youden_j": 0.4887
+    },
+    "by_category": {
+     "cmdi": {
+      "tp": 126,
+      "fp": 111,
+      "tn": 14,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 251,
+      "precision": 0.5316,
+      "recall": 1.0,
+      "f1": 0.6942,
+      "fpr": 0.888,
+      "youden_j": 0.112
+     },
+     "ldapi": {
+      "tp": 27,
+      "fp": 27,
+      "tn": 5,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 59,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667,
+      "fpr": 0.8438,
+      "youden_j": 0.1562
+     },
+     "path_traversal": {
+      "tp": 133,
+      "fp": 129,
+      "tn": 6,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 268,
+      "precision": 0.5076,
+      "recall": 1.0,
+      "f1": 0.6734,
+      "fpr": 0.9556,
+      "youden_j": 0.0444
+     },
+     "securecookie": {
+      "tp": 36,
+      "fp": 0,
+      "tn": 31,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 67,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "youden_j": 1.0
+     },
+     "sqli": {
+      "tp": 272,
+      "fp": 210,
+      "tn": 22,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 504,
+      "precision": 0.5643,
+      "recall": 1.0,
+      "f1": 0.7215,
+      "fpr": 0.9052,
+      "youden_j": 0.0948
+     },
+     "trustbound": {
+      "tp": 83,
+      "fp": 35,
+      "tn": 8,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 126,
+      "precision": 0.7034,
+      "recall": 1.0,
+      "f1": 0.8259,
+      "fpr": 0.814,
+      "youden_j": 0.186
+     },
+     "weakcipher": {
+      "tp": 130,
+      "fp": 0,
+      "tn": 116,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 246,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "youden_j": 1.0
+     },
+     "weakhash": {
+      "tp": 89,
+      "fp": 0,
+      "tn": 107,
+      "fn": 40,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 236,
+      "precision": 1.0,
+      "recall": 0.6899,
+      "f1": 0.8165,
+      "fpr": 0.0,
+      "youden_j": 0.6899
+     },
+     "weakrand": {
+      "tp": 218,
+      "fp": 0,
+      "tn": 275,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 493,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "youden_j": 1.0
+     },
+     "xpathi": {
+      "tp": 15,
+      "fp": 19,
+      "tn": 1,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 35,
+      "precision": 0.4412,
+      "recall": 1.0,
+      "f1": 0.6122,
+      "fpr": 0.95,
+      "youden_j": 0.05
+     },
+     "xss": {
+      "tp": 246,
+      "fp": 109,
+      "tn": 100,
+      "fn": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 455,
+      "precision": 0.693,
+      "recall": 1.0,
+      "f1": 0.8186,
+      "fpr": 0.5215,
+      "youden_j": 0.4785
+     }
+    },
+    "by_language": {
+     "java": {
+      "tp": 1375,
+      "fp": 640,
+      "tn": 685,
+      "fn": 40,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2740,
+      "precision": 0.6824,
+      "recall": 0.9717,
+      "f1": 0.8017,
+      "fpr": 0.483,
+      "youden_j": 0.4887
+     }
+    },
+    "by_suite": {
+     "owasp-java": {
+      "tp": 1375,
+      "fp": 640,
+      "tn": 685,
+      "fn": 40,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2740,
+      "precision": 0.6824,
+      "recall": 0.9717,
+      "f1": 0.8017,
+      "fpr": 0.483,
+      "youden_j": 0.4887
+     }
+    }
+   },
+   "file_level_metrics": {
+    "tp": 1410,
+    "fp": 1189,
+    "tn": 136,
+    "fn": 5,
+    "errors": 0,
+    "skipped": 0,
+    "cases": 2740,
+    "precision": 0.5425,
+    "recall": 0.9965,
+    "f1": 0.7025,
+    "fpr": 0.8974,
+    "youden_j": 0.0991
+   }
+  }
+ ],
+ "excluded_scanners": [],
+ "files": {
+  "cases": "cases.json",
+  "findings": {
+   "findsecbugs": "findings/findsecbugs.json.gz"
+  }
+ }
+}
