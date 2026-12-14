@@ -20,7 +20,8 @@ permissions:
 jobs:
   bench:
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    # The full Juliet comparison already took almost three hours before Atom.
+    timeout-minutes: ${{ inputs.dataset == 'juliet-c-cpp' && 360 || 180 }}
     env:
       CHANNEL: ${{ inputs.channel }}
       DATASET: ${{ inputs.dataset }}
@@ -37,8 +38,8 @@ jobs:
         run: |
           [[ "$CHANNEL" =~ ^(stable|nightly)$ ]] || exit 1
           python3 -I -c 'import json,os,sys; sys.exit(os.environ["DATASET"] not in json.load(open("manifests/datasets.json"))["datasets"])'
-          ids='nyx|opengrep|semgrep|sighthound|findsecbugs|bandit|gosec|njsscan|cppcheck|flawfinder|codeql|joern|clang-sa'
-          [[ "$SCANNERS" == all || "$SCANNERS" =~ ^($ids)(,($ids)){0,12}$ ]] || exit 1
+          ids='nyx|opengrep|semgrep|sighthound|findsecbugs|bandit|gosec|njsscan|cppcheck|flawfinder|codeql|joern|clang-sa|atom'
+          [[ "$SCANNERS" == all || "$SCANNERS" =~ ^($ids)(,($ids)){0,13}$ ]] || exit 1
           [[ "$REPEATS" =~ ^[1-5]$ ]] || exit 1
       - name: Fetch pinned dataset
         run: scripts/fetch-dataset.sh dataset "$DATASET" .work/dataset

@@ -387,6 +387,30 @@
           "version": "23.1.7",
           "note": "Checkers are built into clang. Only clang and its resource headers are extracted from the LLVM release."
         }
+      },
+      "atom": {
+        "version": "4.0.7",
+        "commit": "7fc612a93b2d6c93ac19e83580a0011a4fac3bb6",
+        "source": {
+          "type": "github-release",
+          "repo": "AppThreat/atom",
+          "tag": "v4.0.7",
+          "assets": {
+            "linux-x86_64": {
+              "name": "atom-amd64",
+              "sha256": "df5a5edbf225b484653c384b6de697a5321f2e81a5e8e714c67298a2f7ff10c5"
+            },
+            "linux-aarch64": {
+              "name": "atom-arm64",
+              "sha256": "b380efa5ef0ed504e786f9f08ea93f3664472744ce532d6a06823ede700f0bca"
+            }
+          }
+        },
+        "ruleset": {
+          "id": "atom-builtin",
+          "version": "4.0.7",
+          "note": "Uses Atom's built-in C/C++ memory-safety checks with the default CDT frontend."
+        }
       }
     },
     "nightly": {
@@ -423,7 +447,8 @@
       "flawfinder": null,
       "codeql": null,
       "joern": null,
-      "clang-sa": null
+      "clang-sa": null,
+      "atom": null
     }
   }
 }
