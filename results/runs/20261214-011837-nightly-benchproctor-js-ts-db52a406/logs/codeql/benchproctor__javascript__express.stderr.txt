@@ -1,0 +1,44 @@
+$ /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/codeql database create /tmp/nyxbench-xr3do2j8/exec/codeql/benchproctor__javascript__express/codeql-work/db-javascript --language=javascript --source-root=/tmp/nyxbench-xr3do2j8/stage/benchproctor__javascript__express/src --overwrite --threads=4 --build-mode=none
+Initializing database at /tmp/nyxbench-xr3do2j8/exec/codeql/benchproctor__javascript__express/codeql-work/db-javascript.
+Running build command: []
+Running command in /tmp/nyxbench-xr3do2j8/stage/benchproctor__javascript__express/src: [/home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/javascript/tools/autobuild.sh]
+Finalizing database at /tmp/nyxbench-xr3do2j8/exec/codeql/benchproctor__javascript__express/codeql-work/db-javascript.
+Running TRAP import for CodeQL database at /tmp/nyxbench-xr3do2j8/exec/codeql/benchproctor__javascript__express/codeql-work/db-javascript...
+Importing TRAP files
+Merging relations
+Finished writing database (relations: 5.71 MiB; string pool: 4.78 MiB).
+TRAP import complete (2.3s).
+Finished zipping source archive (467.85 KiB).
+Successfully created database at /tmp/nyxbench-xr3do2j8/exec/codeql/benchproctor__javascript__express/codeql-work/db-javascript.
+
+$ /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/codeql database analyze /tmp/nyxbench-xr3do2j8/exec/codeql/benchproctor__javascript__express/codeql-work/db-javascript codeql/javascript-queries:codeql-suites/javascript-security-extended.qls --format=sarif-latest --output=/tmp/nyxbench-xr3do2j8/exec/codeql/benchproctor__javascript__express/codeql-work/javascript.sarif --no-sarif-add-snippets --threads=4
+eConfusionThroughParameterTampering.ql.
+[91/105 eval 74ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-834/LoopBoundInjection.bqrs.
+[92/105 eval 150ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-829/InsecureDownload.bqrs.
+Starting evaluation of codeql/javascript-queries/Security/CWE-862/EmptyPasswordInConfigurationFile.ql.
+Starting evaluation of codeql/javascript-queries/Security/CWE-912/HttpToFileAccess.ql.
+[93/105 eval 58ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-862/EmptyPasswordInConfigurationFile.bqrs.
+[94/105 eval 816ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-643/XpathInjection.bqrs.
+Starting evaluation of codeql/javascript-queries/Security/CWE-915/PrototypePollutingAssignment.ql.
+[95/105 eval 144ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-843/TypeConfusionThroughParameterTampering.bqrs.
+Starting evaluation of codeql/javascript-queries/Security/CWE-915/PrototypePollutingFunction.ql.
+[96/105 eval 83ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-912/HttpToFileAccess.bqrs.
+Starting evaluation of codeql/javascript-queries/Security/CWE-915/PrototypePollutingMergeCall.ql.
+[97/105 eval 54ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-915/PrototypePollutingFunction.bqrs.
+Starting evaluation of codeql/javascript-queries/Security/CWE-916/InsufficientPasswordHash.ql.
+Starting evaluation of codeql/javascript-queries/Security/CWE-918/ClientSideRequestForgery.ql.
+[98/105 eval 52ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-916/InsufficientPasswordHash.bqrs.
+[99/105 eval 57ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-918/ClientSideRequestForgery.bqrs.
+Starting evaluation of codeql/javascript-queries/Security/CWE-918/RequestForgery.ql.
+[100/105 eval 208ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-915/PrototypePollutingAssignment.bqrs.
+Starting evaluation of codeql/javascript-queries/Security/CWE-942/CorsPermissiveConfiguration.ql.
+Starting evaluation of codeql/javascript-queries/Summary/LinesOfCode.ql.
+Starting evaluation of codeql/javascript-queries/Summary/LinesOfUserCode.ql.
+[101/105 eval 182ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-915/PrototypePollutingMergeCall.bqrs.
+[102/105 eval 16ms] Evaluation done; writing results to codeql/javascript-queries/Summary/LinesOfCode.bqrs.
+[103/105 eval 80ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-942/CorsPermissiveConfiguration.bqrs.
+[104/105 eval 156ms] Evaluation done; writing results to codeql/javascript-queries/Summary/LinesOfUserCode.bqrs.
+[105/105 eval 939ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-918/RequestForgery.bqrs.
+Shutting down query evaluator.
+Interpreting results.
+

@@ -1,0 +1,49 @@
+$ /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/codeql database create /tmp/nyxbench-6zgy_n58/exec/codeql/vulnbench__app-project-vinyl-marketplace/codeql-work/db-java --language=java --source-root=/tmp/nyxbench-6zgy_n58/stage/vulnbench__app-project-vinyl-marketplace/src --overwrite --threads=4 --build-mode=none
+Initializing database at /tmp/nyxbench-6zgy_n58/exec/codeql/vulnbench__app-project-vinyl-marketplace/codeql-work/db-java.
+Running build command: []
+Running command in /tmp/nyxbench-6zgy_n58/stage/vulnbench__app-project-vinyl-marketplace/src: [/home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/java/tools/autobuild.sh]
+Finalizing database at /tmp/nyxbench-6zgy_n58/exec/codeql/vulnbench__app-project-vinyl-marketplace/codeql-work/db-java.
+Running pre-finalize script /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/java/tools/pre-finalize.sh in /tmp/nyxbench-6zgy_n58/stage/vulnbench__app-project-vinyl-marketplace/src.
+Running command in /tmp/nyxbench-6zgy_n58/stage/vulnbench__app-project-vinyl-marketplace/src: [/home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/java/tools/pre-finalize.sh]
+Pre-finalize script /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/java/tools/pre-finalize.sh completed in 2397 ms.
+Running TRAP import for CodeQL database at /tmp/nyxbench-6zgy_n58/exec/codeql/vulnbench__app-project-vinyl-marketplace/codeql-work/db-java...
+Importing TRAP files
+Merging relations
+Finished writing database (relations: 1.03 MiB; string pool: 4.78 MiB).
+TRAP import complete (1.5s).
+Finished zipping source archive (10.51 KiB).
+Successfully created database at /tmp/nyxbench-6zgy_n58/exec/codeql/vulnbench__app-project-vinyl-marketplace/codeql-work/db-java.
+
+$ /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/codeql database analyze /tmp/nyxbench-6zgy_n58/exec/codeql/vulnbench__app-project-vinyl-marketplace/codeql-work/db-java codeql/java-queries:codeql-suites/java-security-extended.qls --format=sarif-latest --output=/tmp/nyxbench-6zgy_n58/exec/codeql/vulnbench__app-project-vinyl-marketplace/codeql-work/java.sarif --no-sarif-add-snippets --threads=4
+s.
+[109/124 eval 146ms] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-917/OgnlInjection.bqrs.
+Starting evaluation of codeql/java-queries/Security/CWE/CWE-927/ImplicitPendingIntents.ql.
+[110/124 eval 157ms] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-926/ImplicitlyExportedAndroidComponent.bqrs.
+[111/124 eval 180ms] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-918/RequestForgery.bqrs.
+Starting evaluation of codeql/java-queries/Security/CWE/CWE-927/SensitiveResultReceiver.ql.
+Starting evaluation of codeql/java-queries/Security/CWE/CWE-927/SensitiveCommunication.ql.
+[112/124 eval 15ms] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-927/SensitiveCommunication.bqrs.
+Starting evaluation of codeql/java-queries/Security/CWE/CWE-940/AndroidIntentRedirection.ql.
+[113/124 eval 57ms] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-927/ImplicitPendingIntents.bqrs.
+Starting evaluation of codeql/java-queries/Telemetry/DatabaseQualityDiagnostics.ql.
+[114/124 eval 56ms] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-927/SensitiveResultReceiver.bqrs.
+Starting evaluation of codeql/java-queries/Telemetry/ExternalLibraryUsage.ql.
+[115/124 eval 25ms] Evaluation done; writing results to codeql/java-queries/Telemetry/DatabaseQualityDiagnostics.bqrs.
+Starting evaluation of codeql/java-queries/Telemetry/ExtractorInformation.ql.
+[116/124 eval 70ms] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-940/AndroidIntentRedirection.bqrs.
+[117/124 eval 698ms] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-502/UnsafeDeserialization.bqrs.
+Starting evaluation of codeql/java-queries/Telemetry/SupportedExternalApis.ql.
+Starting evaluation of codeql/java-queries/Telemetry/SupportedExternalSinks.ql.
+[118/124 eval 19ms] Evaluation done; writing results to codeql/java-queries/Telemetry/ExtractorInformation.bqrs.
+Starting evaluation of codeql/java-queries/Telemetry/SupportedExternalSources.ql.
+Starting evaluation of codeql/java-queries/Telemetry/SupportedExternalTaint.ql.
+[119/124 eval 93ms] Evaluation done; writing results to codeql/java-queries/Telemetry/ExternalLibraryUsage.bqrs.
+Starting evaluation of codeql/java-queries/Telemetry/UnsupportedExternalAPIs.ql.
+[120/124 eval 43ms] Evaluation done; writing results to codeql/java-queries/Telemetry/SupportedExternalSources.bqrs.
+[121/124 eval 208ms] Evaluation done; writing results to codeql/java-queries/Telemetry/SupportedExternalTaint.bqrs.
+[122/124 eval 187ms] Evaluation done; writing results to codeql/java-queries/Telemetry/UnsupportedExternalAPIs.bqrs.
+[123/124 eval 243ms] Evaluation done; writing results to codeql/java-queries/Telemetry/SupportedExternalApis.bqrs.
+[124/124 eval 799ms] Evaluation done; writing results to codeql/java-queries/Telemetry/SupportedExternalSinks.bqrs.
+Shutting down query evaluator.
+Interpreting results.
+

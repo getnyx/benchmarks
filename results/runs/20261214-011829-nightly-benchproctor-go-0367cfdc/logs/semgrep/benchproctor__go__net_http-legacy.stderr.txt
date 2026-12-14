@@ -1,0 +1,19 @@
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 305 files with 84 Code rules:
+  Scanning 302 files with 82 go rules.
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 123 (123 blocking)
+ • Rules run: 82
+ • Targets scanned: 302
+ • Parsed lines: ~100.0%
+ • No ignore information available
+Ran 82 rules on 302 files: 123 findings.
