@@ -2,6 +2,309 @@
  "schema_version": "1",
  "runs": [
   {
+   "run_id": "20261214-184213-stable-owasp-java-033214bf",
+   "created_at": "2026-12-14T18:42:13Z",
+   "channel": "stable",
+   "status": "complete",
+   "label": null,
+   "runner": "github-hosted-ubuntu-24.04",
+   "dataset": {
+    "id": "owasp-java",
+    "title": "OWASP Benchmark for Java v1.2",
+    "first_party": false,
+    "commit": "cf1a3e951c25e07dee587d5d6f5474f22f81928c",
+    "version": "1.2",
+    "case_count": 2740,
+    "scoring_mode": "class",
+    "vulnerable": 1415,
+    "safe": 1325
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "commit": "9514f7a5f5024d55e69108b9e133c09c6d22c571",
+     "status": "ok",
+     "metrics": {
+      "tp": 838,
+      "fp": 240,
+      "tn": 1085,
+      "fn": 577,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2740,
+      "precision": 0.7774,
+      "recall": 0.5922,
+      "f1": 0.6723,
+      "fpr": 0.1811,
+      "youden_j": 0.4111
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 2740,
+      "of": 2740
+     },
+     "scan_seconds_median": 16.752,
+     "peak_rss_bytes": 1272143872
+    },
+    {
+     "id": "opengrep",
+     "name": "OpenGrep",
+     "version": "2.1.0",
+     "commit": "68a00d2db5c33efc871c59524053887280f2cd7c",
+     "status": "ok",
+     "metrics": {
+      "tp": 1197,
+      "fp": 308,
+      "tn": 1017,
+      "fn": 218,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2740,
+      "precision": 0.7953,
+      "recall": 0.8459,
+      "f1": 0.8199,
+      "fpr": 0.2325,
+      "youden_j": 0.6135
+     },
+     "coverage": {
+      "languages": [
+       "python",
+       "javascript",
+       "typescript",
+       "go",
+       "java",
+       "php",
+       "ruby",
+       "rust",
+       "c",
+       "cpp"
+      ],
+      "cases": 2740,
+      "of": 2740
+     },
+     "scan_seconds_median": 44.346,
+     "peak_rss_bytes": 1644494848
+    },
+    {
+     "id": "semgrep",
+     "name": "Semgrep CE",
+     "version": "1.189.0",
+     "commit": "aa20ece06c260b325a7c0657bd6da380d87b1711",
+     "status": "ok",
+     "metrics": {
+      "tp": 1118,
+      "fp": 552,
+      "tn": 773,
+      "fn": 297,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2740,
+      "precision": 0.6695,
+      "recall": 0.7901,
+      "f1": 0.7248,
+      "fpr": 0.4166,
+      "youden_j": 0.3735
+     },
+     "coverage": {
+      "languages": [
+       "python",
+       "javascript",
+       "typescript",
+       "go",
+       "java",
+       "php",
+       "ruby",
+       "rust",
+       "c",
+       "cpp"
+      ],
+      "cases": 2740,
+      "of": 2740
+     },
+     "scan_seconds_median": 50.595,
+     "peak_rss_bytes": 510791680
+    },
+    {
+     "id": "sighthound",
+     "name": "Sighthound",
+     "version": "0.1.1",
+     "commit": "c4608eb2b6ca256daf4dbd1e74aadc3570343685",
+     "status": "ok",
+     "metrics": {
+      "tp": 335,
+      "fp": 186,
+      "tn": 1139,
+      "fn": 1080,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2740,
+      "precision": 0.643,
+      "recall": 0.2367,
+      "f1": 0.3461,
+      "fpr": 0.1404,
+      "youden_j": 0.0964
+     },
+     "coverage": {
+      "languages": [
+       "python",
+       "javascript",
+       "typescript",
+       "java",
+       "go",
+       "csharp",
+       "ruby",
+       "php"
+      ],
+      "cases": 2740,
+      "of": 2740
+     },
+     "scan_seconds_median": 2.699,
+     "peak_rss_bytes": 93851648
+    },
+    {
+     "id": "findsecbugs",
+     "name": "SpotBugs + Find Security Bugs",
+     "version": "4.10.5",
+     "commit": "c0214488f0a1bc37562f1e9abc05972f0947617c",
+     "status": "ok",
+     "metrics": {
+      "tp": 1375,
+      "fp": 640,
+      "tn": 685,
+      "fn": 40,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2740,
+      "precision": 0.6824,
+      "recall": 0.9717,
+      "f1": 0.8017,
+      "fpr": 0.483,
+      "youden_j": 0.4887
+     },
+     "coverage": {
+      "languages": [
+       "java"
+      ],
+      "cases": 2740,
+      "of": 2740
+     },
+     "scan_seconds_median": 55.12,
+     "peak_rss_bytes": 932909056
+    },
+    {
+     "id": "codeql",
+     "name": "CodeQL",
+     "version": "2.27.6",
+     "commit": "ddc0325ff08acb437bfaf503904ab96360fb169a",
+     "status": "ok",
+     "metrics": {
+      "tp": 1375,
+      "fp": 531,
+      "tn": 794,
+      "fn": 40,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2740,
+      "precision": 0.7214,
+      "recall": 0.9717,
+      "f1": 0.8281,
+      "fpr": 0.4008,
+      "youden_j": 0.571
+     },
+     "coverage": {
+      "languages": [
+       "c",
+       "cpp",
+       "csharp",
+       "go",
+       "java",
+       "javascript",
+       "typescript",
+       "python",
+       "ruby",
+       "rust"
+      ],
+      "cases": 2740,
+      "of": 2740
+     },
+     "scan_seconds_median": 101.501,
+     "peak_rss_bytes": 3364159488
+    },
+    {
+     "id": "joern",
+     "name": "Joern",
+     "version": "4.0.705",
+     "commit": "02a81c27cff9c655998d3dccb520dc500f38c4e2",
+     "status": "ok",
+     "metrics": {
+      "tp": 32,
+      "fp": 6,
+      "tn": 1319,
+      "fn": 1383,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2740,
+      "precision": 0.8421,
+      "recall": 0.0226,
+      "f1": 0.044,
+      "fpr": 0.0045,
+      "youden_j": 0.0181
+     },
+     "coverage": {
+      "languages": [
+       "c",
+       "cpp",
+       "java",
+       "php"
+      ],
+      "cases": 2740,
+      "of": 2740
+     },
+     "scan_seconds_median": 1248.014,
+     "peak_rss_bytes": 4439171072
+    },
+    {
+     "id": "atom",
+     "name": "Atom",
+     "version": "4.0.7",
+     "commit": "7fc612a93b2d6c93ac19e83580a0011a4fac3bb6",
+     "status": "ok",
+     "metrics": {
+      "tp": 228,
+      "fp": 149,
+      "tn": 1176,
+      "fn": 1187,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 2740,
+      "precision": 0.6048,
+      "recall": 0.1611,
+      "f1": 0.2545,
+      "fpr": 0.1125,
+      "youden_j": 0.0487
+     },
+     "coverage": {
+      "languages": [
+       "c",
+       "cpp",
+       "java",
+       "javascript",
+       "typescript",
+       "php",
+       "python",
+       "ruby"
+      ],
+      "cases": 2740,
+      "of": 2740
+     },
+     "scan_seconds_median": 93.036,
+     "peak_rss_bytes": 3192684544
+    }
+   ]
+  },
+  {
    "run_id": "20261214-182520-stable-owasp-java-ec9e95fd",
    "created_at": "2026-12-14T18:25:20Z",
    "channel": "stable",
