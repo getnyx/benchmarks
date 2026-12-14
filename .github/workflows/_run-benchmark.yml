@@ -68,10 +68,16 @@ jobs:
           done
       - name: Compile Java for bytecode scanners
         if: inputs.dataset == 'owasp-java'
-        run: scripts/build-java-bytecode.sh .work/dataset .work/bytecode
+        run: |
+          if ! scripts/build-java-bytecode.sh .work/dataset .work/bytecode; then
+            echo '::warning::OWASP Java bytecode is unavailable. Continuing with source scans.'
+          fi
       - name: Compile Snyk Java fixtures for bytecode scanners
         if: inputs.dataset == 'snyk-vulnbench'
-        run: scripts/build-snyk-java-bytecode.sh .work/dataset .work/snyk-bytecode
+        run: |
+          if ! scripts/build-snyk-java-bytecode.sh .work/dataset .work/snyk-bytecode; then
+            echo '::warning::Java bytecode is unavailable for at least one Snyk fixture. Continuing with available inputs.'
+          fi
       - name: Select Atom parser toolchains
         id: atom_frontends
         run: |
@@ -150,13 +156,15 @@ jobs:
             [[ -d "$d" ]] && rulesets+=(--ruleset "$(basename "$d")=$d")
           done
           extra=()
-          [[ -d .work/bytecode ]] && extra+=(--bytecode .work/bytecode)
-          if [[ -d .work/snyk-bytecode ]]; then
-            extra+=(
-              --suite-bytecode vulnbench/app-project-coffeeshop=.work/snyk-bytecode/app-project-coffeeshop
-              --suite-bytecode vulnbench/app-project-vinyl-marketplace=.work/snyk-bytecode/app-project-vinyl-marketplace
-            )
+          if [[ -d .work/bytecode/classes && -f .work/bytecode/classpath.txt ]]; then
+            extra+=(--bytecode .work/bytecode)
           fi
+          for fixture in app-project-coffeeshop app-project-vinyl-marketplace; do
+            bytecode=".work/snyk-bytecode/$fixture"
+            if [[ -d "$bytecode/classes" && -f "$bytecode/classpath.txt" ]]; then
+              extra+=(--suite-bytecode "vulnbench/$fixture=$bytecode")
+            fi
+          done
           python3 -E -s -m nyxbench run --dataset "$DATASET" --dataset-root .work/dataset \
             --channel "$CHANNEL" --scanners "$SCANNERS" "${rulesets[@]}" "${extra[@]}" \
             --cache .work/cache --out bundles --threads 4 --repeats "$REPEATS" \

@@ -4,6 +4,11 @@
 set -euo pipefail
 
 script_dir=$(cd "$(dirname "$0")" && pwd)
+status=0
 for fixture in app-project-coffeeshop app-project-vinyl-marketplace; do
-  "$script_dir/build-java-bytecode.sh" "$1/fixtures/$fixture/project" "$2/$fixture"
+  if ! "$script_dir/build-java-bytecode.sh" "$1/fixtures/$fixture/project" "$2/$fixture"; then
+    echo "Java bytecode unavailable for $fixture." >&2
+    status=1
+  fi
 done
+exit "$status"

@@ -34,9 +34,40 @@ for extension in root.findall("{*}extension"):
 PY
 fi
 # Spotless needs a git checkout and only formats code; it is skipped.
-mvn -q -B -e -f "$work/build/pom.xml" -DskipTests -Dspotless.skip=true -Dspotless.apply.skip=true \
+maven_args=(
+  -q -B -e --strict-checksums -f "$work/build/pom.xml"
+  -Daether.connector.http.retryHandler.count=1 -Daether.connector.http.retryHandler.intervalMax=5000
+  -Daether.transport.http.retryHandler.count=1 -Daether.transport.http.retryHandler.intervalMax=5000
+  -DskipTests -Dspotless.skip=true -Dspotless.apply.skip=true
   compile dependency:build-classpath -Dmdep.outputFile="$work/cp.txt"
+)
+if ! mvn "${maven_args[@]}" 2>&1 | tee "$work/maven.log"; then
+  if ! grep -Eiq 'https://(repo\.maven\.apache\.org|repo1\.maven\.org)/maven2.*((HTTP status|status code):?[[:space:]]*429([^0-9]|$)|429[[:space:]]+Too Many Requests)' "$work/maven.log"; then
+    exit 1
+  fi
+
+  # https://docs.cloud.google.com/docs/buildpacks/java#google_cloud_hosted_maven_central_mirror
+  echo "Maven Central returned HTTP 429. Retrying once through Google's Maven Central mirror." >&2
+  cat > "$work/mirror-settings.xml" <<'XML'
+<settings>
+  <mirrors>
+    <mirror>
+      <id>google-maven-central</id>
+      <url>https://maven-central.storage-download.googleapis.com/maven2/</url>
+      <mirrorOf>central</mirrorOf>
+    </mirror>
+  </mirrors>
+</settings>
+XML
+  mvn --settings "$work/mirror-settings.xml" "${maven_args[@]}"
+fi
+if [[ ! -d "$work/build/target/classes" || ! -f "$work/cp.txt" ]]; then
+  echo "Java build did not produce both classes and a dependency classpath." >&2
+  exit 1
+fi
 rm -rf "$out/classes"
+rm -f "$out/classpath.txt"
 cp -r "$work/build/target/classes" "$out/classes"
-cp "$work/cp.txt" "$out/classpath.txt"
+cp "$work/cp.txt" "$out/classpath.txt.tmp"
+mv "$out/classpath.txt.tmp" "$out/classpath.txt"
 echo "classes: $(find "$out/classes" -name '*.class' | wc -l), dependency jars: $(tr ':' '\n' < "$out/classpath.txt" | grep -c .)"
