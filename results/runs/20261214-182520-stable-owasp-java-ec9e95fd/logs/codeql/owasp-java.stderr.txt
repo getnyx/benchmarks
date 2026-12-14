@@ -1,0 +1,45 @@
+$ /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/codeql database create /tmp/nyxbench-4ip9aym2/exec/codeql/owasp-java/codeql-work/db-java --language=java --source-root=/tmp/nyxbench-4ip9aym2/stage/owasp-java/src --overwrite --threads=4 --build-mode=none
+Initializing database at /tmp/nyxbench-4ip9aym2/exec/codeql/owasp-java/codeql-work/db-java.
+Running build command: []
+Running command in /tmp/nyxbench-4ip9aym2/stage/owasp-java/src: [/home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/java/tools/autobuild.sh]
+Finalizing database at /tmp/nyxbench-4ip9aym2/exec/codeql/owasp-java/codeql-work/db-java.
+Running pre-finalize script /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/java/tools/pre-finalize.sh in /tmp/nyxbench-4ip9aym2/stage/owasp-java/src.
+Running command in /tmp/nyxbench-4ip9aym2/stage/owasp-java/src: [/home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/java/tools/pre-finalize.sh]
+Pre-finalize script /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/java/tools/pre-finalize.sh completed in 1937 ms.
+Running TRAP import for CodeQL database at /tmp/nyxbench-4ip9aym2/exec/codeql/owasp-java/codeql-work/db-java...
+Importing TRAP files
+Merging relations
+Finished writing database (relations: 14.63 MiB; string pool: 5.53 MiB).
+TRAP import complete (4.7s).
+Finished zipping source archive (4.66 MiB).
+Successfully created database at /tmp/nyxbench-4ip9aym2/exec/codeql/owasp-java/codeql-work/db-java.
+
+$ /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/codeql database analyze /tmp/nyxbench-4ip9aym2/exec/codeql/owasp-java/codeql-work/db-java codeql/java-queries:codeql-suites/java-security-extended.qls --format=sarif-latest --output=/tmp/nyxbench-4ip9aym2/exec/codeql/owasp-java/codeql-work/java.sarif --no-sarif-add-snippets --threads=4
+l/java-queries/Security/CWE/CWE-502/UnsafeDeserialization.bqrs.
+[101/124 eval 12.6s] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-522/InsecureLdapAuth.bqrs.
+[102/124 eval 13.4s] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-327/BrokenCryptoAlgorithm.bqrs.
+[103/124 eval 13.1s] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-522/InsecureBasicAuth.bqrs.
+[104/124 eval 13.6s] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-327/MaybeBrokenCryptoAlgorithm.bqrs.
+[105/124 eval 13.2s] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-601/UrlRedirect.bqrs.
+[106/124 eval 13.6s] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-532/SensitiveInfoLog.bqrs.
+[107/124 eval 13.6s] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-552/UrlForward.bqrs.
+[108/124 eval 13.4s] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-643/XPathInjection.bqrs.
+[109/124 eval 13.4s] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-730/ReDoS.bqrs.
+[110/124 eval 13.3s] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-749/UnsafeAndroidAccess.bqrs.
+[111/124 eval 13.4s] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-730/PolynomialReDoS.bqrs.
+[112/124 eval 13.4s] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-730/RegexInjection.bqrs.
+[113/124 eval 12s] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-917/OgnlInjection.bqrs.
+[114/124 eval 13.3s] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-807/TaintedPermissionsCheck.bqrs.
+[115/124 eval 13.4s] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-807/ConditionalBypass.bqrs.
+[116/124 eval 11.9s] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-927/ImplicitPendingIntents.bqrs.
+[117/124 eval 11.9s] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-927/SensitiveResultReceiver.bqrs.
+[118/124 eval 11.9s] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-940/AndroidIntentRedirection.bqrs.
+[119/124 eval 12.1s] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-918/RequestForgery.bqrs.
+[120/124 eval 11.5s] Evaluation done; writing results to codeql/java-queries/Telemetry/SupportedExternalSources.bqrs.
+[121/124 eval 11.9s] Evaluation done; writing results to codeql/java-queries/Telemetry/UnsupportedExternalAPIs.bqrs.
+[122/124 eval 12s] Evaluation done; writing results to codeql/java-queries/Telemetry/SupportedExternalApis.bqrs.
+[123/124 eval 12s] Evaluation done; writing results to codeql/java-queries/Telemetry/SupportedExternalSinks.bqrs.
+[124/124 eval 15.4s] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-611/XXE.bqrs.
+Shutting down query evaluator.
+Interpreting results.
+
