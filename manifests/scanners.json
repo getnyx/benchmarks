@@ -392,6 +392,7 @@
     "nightly": {
       "nyx": {
         "version": "0.9.0+3ccb7631cbf4",
+        "reported_version": "0.9.0",
         "commit": "3ccb7631cbf4dca3eb43b68cdad9e22e4d430261",
         "branch": "master",
         "source": {
@@ -401,7 +402,7 @@
           "assets": {
             "linux-x86_64": {
               "name": "nyx.zip",
-              "sha256": "acdf96a000ec439232d867db89a12f364af48206dfce6902281cbb1b0a218c3d",
+              "sha256": "bc7d23b19855c6a4f75957ea586712323db91275001dd320b93d419d81578161",
               "member": "nyx"
             }
           }

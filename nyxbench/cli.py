@@ -147,8 +147,9 @@ def cmd_run(args: argparse.Namespace) -> int:
             art.version = reported
             if art.ruleset and art.ruleset.get("source") == "built-in":
                 art.ruleset["version"] = reported
-        if reported != art.version:
-            print(f"{sid}: manifest says {art.version}, executable reports {reported}", file=sys.stderr)
+        expected = entry.get("reported_version", art.version)
+        if reported != expected:
+            print(f"{sid}: manifest expects executable version {expected}, executable reports {reported}", file=sys.stderr)
             return 2
         artifacts[sid] = art
         install_seconds[sid] = round(secs, 3)

@@ -12,8 +12,7 @@ it never executes them.
 
 Nightly builds from source are implemented for Nyx only. OpenGrep and Semgrep
 build with OCaml toolchains that take longer than a hosted runner's budget, so
-their nightly entries stay empty until a dedicated builder exists; nightly runs
-skip them and say so.
+their nightly entries stay empty and benchmarks use their pinned stable builds.
 """
 
 from __future__ import annotations
@@ -162,6 +161,7 @@ def promote(promote_json: Path, manifest_path: Path) -> None:
         tag = f"nyx-nightly-{c['commit'][:12]}"
         manifest["channels"]["nightly"][name] = {
             "version": c["version"],
+            "reported_version": c["reported_version"],
             "commit": c["commit"],
             "branch": c["branch"],
             "source": {

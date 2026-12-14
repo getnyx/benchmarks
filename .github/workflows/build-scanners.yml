@@ -69,15 +69,27 @@ jobs:
           path: out/
       - name: Re-hash and update the manifest (never executes the builds)
         run: python3 -I scripts/build_candidates.py promote out/promote.json manifests/scanners.json
-      - name: Publish nightly Nyx build with source reference
+      - name: Pin the published nightly Nyx build
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if [[ -f out/nightly/nyx/nyx.zip ]]; then
-            tag="nyx-nightly-$(jq -r .nightly.nyx.commit out/promote.json | cut -c1-12)"
-            gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" out/nightly/nyx/nyx.zip out/nightly/nyx/SOURCE.txt \
+          if jq -e '.nightly.nyx' out/promote.json >/dev/null; then
+            tag=$(jq -er '.channels.nightly.nyx.source.tag' manifests/scanners.json)
+            if gh release view "$tag" >/dev/null 2>&1; then
+              gh release download "$tag" --pattern SOURCE.txt --output out/published-nyx-source.txt
+              cmp out/nightly/nyx/SOURCE.txt out/published-nyx-source.txt
+            else
+              gh release create "$tag" out/nightly/nyx/nyx.zip out/nightly/nyx/SOURCE.txt \
               --prerelease --title "$tag" --notes-file out/nightly/nyx/SOURCE.txt
+            fi
+            digest=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" \
+              --jq '.assets[] | select(.name == "nyx.zip") | .digest')
+            [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]] || { echo "Missing SHA-256 for $tag/nyx.zip" >&2; exit 1; }
+            jq --arg digest "${digest#sha256:}" \
+              '.channels.nightly.nyx.source.assets["linux-x86_64"].sha256 = $digest' \
+              manifests/scanners.json > out/scanners.json
+            mv out/scanners.json manifests/scanners.json
           fi
       - name: Commit manifest
         run: |
