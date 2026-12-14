@@ -9,8 +9,8 @@ published.
 | Scanner | Build | Rules |
 |---|---|---|
 | Nyx | Official release binary (stable) or a build from `master` (nightly) | Compiled into the binary |
-| OpenGrep | Official release binary | `opengrep/opengrep-rules` at a pinned commit |
-| Semgrep CE | Official PyPI wheel, installed in a fresh virtualenv | `semgrep/semgrep-rules` at a pinned commit |
+| OpenGrep | Official release binary | Pinned `opengrep/opengrep-rules` and the C/C++ pack from `0xdea/semgrep-rules` |
+| Semgrep CE | Official PyPI wheel, installed in a fresh virtualenv | Pinned `semgrep/semgrep-rules` and the C/C++ pack from `0xdea/semgrep-rules` |
 | Sighthound | Built with `cargo install --locked` from `Corgea/Sighthound` at a pinned commit | Built in |
 | SpotBugs + Find Security Bugs | Official SpotBugs release tarball, Find Security Bugs plugin jar from Maven Central | Built in (plugin) |
 | Bandit | Official PyPI wheel with pinned dependencies | Built in |
@@ -21,18 +21,21 @@ published.
 | CodeQL | Official CodeQL bundle (`github/codeql-action` release), CLI and query packs together | Each language's `security-extended` suite from the bundle |
 | Joern | Official `joern-cli` release zip | Query database `querydb.zip` from the same Joern release |
 | Clang Static Analyzer | `clang` from the official LLVM release tarball | Built in |
-| AppThreat Atom | [Official v4.0.7 Linux x86-64 native binary](https://github.com/AppThreat/atom/releases/tag/v4.0.7) | Built-in memory-safety checks |
+| AppThreat Atom | [Official v4.0.7 native binary and JVM bundle](https://github.com/AppThreat/atom/releases/tag/v4.0.7), with pinned parser tools and EDG | Built-in security reachability tags and C/C++ memory-safety checks |
 
-Each scanner is scored only on the languages it reads (see Coverage below):
-Bandit on Python, gosec on Go, njsscan on JavaScript and TypeScript,
-SpotBugs + Find Security Bugs on Java (from compiled bytecode), Cppcheck,
-Flawfinder, the Clang Static Analyzer and AppThreat Atom on C and C++, Joern on
-C, C++, Java and PHP (the languages its query database has queries for),
-CodeQL on C, C++, C#, Go, Java, JavaScript, TypeScript, Python, Ruby and Rust
-(it has no PHP support), Sighthound on Python, JavaScript, TypeScript, Java,
-Go, C#, Ruby and PHP. Nyx, Semgrep CE and OpenGrep are scored on every case.
-A language a scanner does not support is reported as not covered, never as a
-row of misses.
+Scored languages depend on the pinned checks and their input requirements.
+Bandit covers Python, gosec covers Go, and njsscan covers JavaScript and
+TypeScript. Find Security Bugs covers Java when class files are available.
+Cppcheck, Flawfinder, and Clang Static Analyzer cover C and C++. Atom runs
+security reachability on C, C++, Java, JavaScript, TypeScript, PHP, Python,
+and Ruby, with additional memory-safety checks on C and C++. The pinned Joern
+query database covers C, C++, Java, and PHP among the dataset languages. Its
+Android, Kotlin, and native binary rules have no corresponding labelled
+inputs in these datasets. CodeQL covers C, C++, C#, Go, Java, JavaScript,
+TypeScript, Python, Ruby, and Rust. Sighthound covers Python, JavaScript,
+TypeScript, Java, Go, C#, Ruby, and PHP. Nyx covers every labelled language.
+Semgrep CE and OpenGrep cover C, C++, Go, Java, JavaScript, PHP, Python, Ruby,
+Rust, and TypeScript.
 
 CodeQL is not run on Juliet C/C++. CodeQL's licence allows analysis of
 open-source code only, which it defines as code under an OSI-approved licence;
@@ -48,15 +51,17 @@ every rule repository by commit. The harness refuses to run with an artifact or
 rule checkout that does not match the manifest, unless `--allow-unpinned` is
 given, and then the result records the difference.
 
-Semgrep CE runs with the local `semgrep-rules` checkout, not the Semgrep
-Registry. Registry rule packs (for example `p/default`) change continuously, need
-network access during the scan and cannot be pinned, so they cannot produce a
-reproducible result. This means the Semgrep numbers here describe Semgrep CE with
-the public rule repository, which is not the same as Semgrep's commercial
-products or Pro rules. The same applies to OpenGrep and its rule repository.
+Semgrep CE and OpenGrep load rules from their local, pinned upstream checkouts.
+For C and C++, both also load `rules/c` from `0xdea/semgrep-rules` v2.0.0 (MIT)
+at commit `813911896cd6fc31f8fc0c812246bd2591245867`. The harness fetches that
+commit's ZIP from GitHub codeload, verifies its SHA-256, and records the
+repository, commit, and digest in the result. The pinned pack provides 49 C++
+security checks in both engines.
 
-Only rules for the languages in a suite are loaded (`nyxbench/adapters/semgrep_family.py`,
-`RULE_DIRS`). Mixed-language datasets load every language's rules.
+Single-language suites load the corresponding upstream rule directories.
+Mixed-language suites load the upstream directories for every benchmark
+language. A suite with labelled C or C++ cases also loads the supplemental
+C/C++ directory (`nyxbench/adapters/semgrep_family.py`).
 
 ## Configuration
 
@@ -98,15 +103,20 @@ digest of both are stored in every result (`scanners[].config`).
   directories and minified files, which it does by default.
 * **SpotBugs + Find Security Bugs:** `spotbugs -textui -quiet -effort:max -low
   -pluginList <plugin> -auxclasspath <cp> -sourcepath <root> -xml:withMessages`
-  over classes built by `scripts/build-java-bytecode.sh` (Maven compile, tests
-  skipped). Build time is not part of the scan time. Only findings in SpotBugs'
-  `SECURITY` category are scored.
+  over classes built by `scripts/build-java-bytecode.sh` for OWASP Java and
+  each of Snyk VulnBench's two Java projects. Maven compiles main sources and
+  skips tests before timing starts. The first-party Java snippets and replay
+  pairs lack pinned per-case build inputs, so their runs record this scanner's
+  exclusion. Only findings in SpotBugs' `SECURITY` category are scored.
 * **Bandit:** `bandit -r <root> -f json -q`.
 * **gosec:** `gosec -fmt json -quiet -no-fail -enable-audit -tests
   -concurrency=N ./...`, run from the suite root with module downloads switched
   off (`GOPROXY=off`). Audit mode turns on gosec's additional checks; `-tests`
   stops it skipping test files.
-* **njsscan:** `njsscan --json <root>`.
+* **njsscan:** `njsscan --json --config <extensions> <root>`, using the
+  upstream `nodejs-extensions` setting to add `.ts` and `.tsx` to its default
+  JavaScript extensions. The pinned scanner detects its built-in JavaScript
+  patterns on supported TypeScript syntax.
 * **Cppcheck:** `cppcheck --enable=warning --check-level=exhaustive --xml
   --xml-version=2 --quiet --max-configs=1 -jN <root>`. The exhaustive check
   level is Cppcheck's deepest value-flow analysis. Cppcheck has no security category, so findings
@@ -124,7 +134,7 @@ digest of both are stored in every result (`scanners[].config`).
   security suite (`security-experimental` holds unsupported queries). Each
   database is built the way CodeQL supports best for the language: Java with a
   traced `javac` build against the dataset's resolved Maven classpath where
-  `--bytecode` provides one (OWASP Benchmark), otherwise `--build-mode none`;
+  `--bytecode` or `--suite-bytecode` provides one, otherwise `--build-mode none`;
   Go with CodeQL's autobuilder, offline, with the same Go settings as gosec;
   every other language with `--build-mode none`. Database creation, including
   the Java build, is part of CodeQL's measured scan time. A result counts when
@@ -140,8 +150,9 @@ digest of both are stored in every result (`scanners[].config`).
   recorded. A deeper setting changed no finding in our checks (`--depth 4` on
   Juliet's CWE-134 cases and on OWASP Java gave exactly the same results) and,
   with Java library types on, made the OWASP Java scan run far longer, so the
-  default stays. For Java, the dataset's resolved Maven classpath is passed to
-  the frontend (`--inference-jar-paths`) where `--bytecode` provides one, so
+  default stays. For C and C++, the frontend discovers system headers and
+  receives the suite's support include directories. For Java, the suite's
+  resolved Maven classpath is passed to the frontend (`--inference-jar-paths`), so
   library types such as `HttpServletRequest` resolve. Without it Joern's Java
   taint queries find nothing on OWASP Java (types unresolved); with it the
   cross-site-scripting query fires, at the cost of a scan that takes tens of
@@ -162,11 +173,22 @@ digest of both are stored in every result (`scanners[].config`).
   checkers are kept in the raw output but not scored. A file that does not
   compile (Juliet's Windows-only cases) yields no findings and is listed in the
   raw output. Driven by `nyxbench/drivers/clang_sa.py`.
-* **AppThreat Atom** runs `atom memory-safety -l c --c-frontend cdt --cache none
-  --no-ast-cache --remove-atom --format json -o <graph> -s <findings> <root>`
-  on C and C++ with the dataset's support directories on the include path.
-  The built-in memory-safety checks keep findings at every confidence level
-  by default. Classes come from each finding's reported CWE.
+* **AppThreat Atom** runs `atom reachables` with its default source and sink
+  tags on each applicable frontend, plus a query for the built-in `xss` tag
+  on the same JavaScript and TypeScript graph. The defaults include CLI and
+  driver inputs as well as web inputs. On C and C++, the benchmark builds
+  with EDG and CDT fallback, supplies the suite's support headers, and runs
+  `atom memory-safety --reuse-atom` on the reachability graph at the default
+  confidence level. Java uses Atom's official JVM bundle and takes dependency
+  jars from the prepared classpath. The driver disables Atom caches and
+  project build tools. It gathers every reachability report chunk and records
+  frontend diagnostics. Memory-safety findings use their reported CWE.
+  Flow findings use explicit terminal security tags and the pinned mapping
+  in `nyxbench/adapters/atom.py`. Generic inventory tags such as `file-io` and
+  `framework-output` carry no scored finding. The general `code-execution`
+  tag identifies a security finding, and it receives a class only when the
+  reported API identifies an OS command or a source evaluator. Duplicate
+  findings at the same path, line, and class count once.
 
 Before scanning, each suite is copied to a neutral directory without `.git`,
 `.gitignore` or `.semgrepignore` files (an empty `.semgrepignore` is written), so
@@ -231,11 +253,11 @@ vulnerable or safe, with a vulnerability class.
   class-aware mode, and the count of such findings on case files is published
   as `unclassified_on_cases`.
 
-* **Coverage:** a scanner that only reads some languages is scored only on
-  cases in those languages. The rest are `SKIP`: left out of its counts,
-  reported as `skipped`, and its row says how many cases it covered. A
-  Python-only tool is not charged with misses on Java files it never claims to
-  read. A dataset none of a scanner's languages appear in is not run for it.
+* **Coverage:** each scanner is scored on the languages covered by its pinned
+  checks. Other cases are `SKIP` and stay outside its rates. The site reports
+  the number of cases covered. If a whole input prerequisite is unavailable,
+  the run records why the scanner was omitted. An unavailable suite within a
+  scanner's run is an error on its applicable cases.
 * **Regions:** where a case is a line range rather than a file, only findings
   inside the range decide it. Juliet keeps a flawed function and its fixed
   twins in one file, so the flawed part is one vulnerable case and the fixed

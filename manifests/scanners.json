@@ -44,7 +44,21 @@
           "repo": "opengrep/opengrep-rules",
           "commit": "f1d2b562b414783763fd02a6ed2736eaed622efa",
           "license": "LGPL-2.1 with Commons Clause"
-        }
+        },
+        "extras": [
+          {
+            "name": "0xdea-c-cpp",
+            "url": "https://codeload.github.com/0xdea/semgrep-rules/zip/813911896cd6fc31f8fc0c812246bd2591245867",
+            "sha256": "313c7eaa7e06ab4089e35a43ea8927e8bca95bbd8bf7c812cb7acfc2621473af",
+            "directory": "semgrep-rules-813911896cd6fc31f8fc0c812246bd2591245867/rules/c",
+            "supplemental_ruleset": {
+              "source": "https://github.com/0xdea/semgrep-rules",
+              "version": "2.0.0",
+              "commit": "813911896cd6fc31f8fc0c812246bd2591245867",
+              "license": "MIT"
+            }
+          }
+        ]
       },
       "semgrep": {
         "version": "1.189.0",
@@ -65,7 +79,21 @@
           "repo": "semgrep/semgrep-rules",
           "commit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
           "license": "Semgrep Rules License v1.0"
-        }
+        },
+        "extras": [
+          {
+            "name": "0xdea-c-cpp",
+            "url": "https://codeload.github.com/0xdea/semgrep-rules/zip/813911896cd6fc31f8fc0c812246bd2591245867",
+            "sha256": "313c7eaa7e06ab4089e35a43ea8927e8bca95bbd8bf7c812cb7acfc2621473af",
+            "directory": "semgrep-rules-813911896cd6fc31f8fc0c812246bd2591245867/rules/c",
+            "supplemental_ruleset": {
+              "source": "https://github.com/0xdea/semgrep-rules",
+              "version": "2.0.0",
+              "commit": "813911896cd6fc31f8fc0c812246bd2591245867",
+              "license": "MIT"
+            }
+          }
+        ]
       },
       "sighthound": {
         "version": "0.1.1",
@@ -406,10 +434,32 @@
             }
           }
         },
+        "extras": [
+          {
+            "name": "atom-jvm",
+            "url": "https://github.com/AppThreat/atom/releases/download/v4.0.7/atom.zip",
+            "sha256": "17e7548d57eba48aef0bb94084d80c57728f2e71df1a67dc0db512713706764a",
+            "member": "bin/atom"
+          },
+          {
+            "name": "edga",
+            "executable": true,
+            "assets": {
+              "linux-x86_64": {
+                "url": "https://github.com/AppThreat/edga/releases/download/v0.4.0/edga-linux-amd64",
+                "sha256": "de27f17e362e2a0f83e9fb312614db7b309238fb3b1a7f93a24adf166bca6040"
+              },
+              "linux-aarch64": {
+                "url": "https://github.com/AppThreat/edga/releases/download/v0.4.0/edga-linux-arm64",
+                "sha256": "6db377fb7189400b048235c81a47e86b281396fc763aeed96808ec9fb689c2ee"
+              }
+            }
+          }
+        ],
         "ruleset": {
           "id": "atom-builtin",
           "version": "4.0.7",
-          "note": "Uses Atom's built-in C/C++ memory-safety checks with the default CDT frontend."
+          "note": "Uses Atom's built-in appsec reachability profile and C/C++ memory-safety checks. The pinned C/C++ frontend uses EDG with CDT fallback."
         }
       }
     },

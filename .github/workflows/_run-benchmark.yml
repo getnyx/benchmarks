@@ -68,17 +68,103 @@ jobs:
           done
       - name: Compile Java for bytecode scanners
         if: inputs.dataset == 'owasp-java'
-        run: scripts/build-java-bytecode.sh .work/dataset .work/bytecode
+        run: |
+          if ! scripts/build-java-bytecode.sh .work/dataset .work/bytecode; then
+            echo '::warning::OWASP Java bytecode is unavailable. Continuing with source scans.'
+          fi
+      - name: Compile Snyk Java fixtures for bytecode scanners
+        if: inputs.dataset == 'snyk-vulnbench'
+        run: |
+          if ! scripts/build-snyk-java-bytecode.sh .work/dataset .work/snyk-bytecode; then
+            echo '::warning::Java bytecode is unavailable for at least one Snyk fixture. Continuing with available inputs.'
+          fi
+      - name: Select Atom parser toolchains
+        id: atom_frontends
+        run: |
+          if [[ "$SCANNERS" == all || ",$SCANNERS," == *,atom,* ]]; then
+            python3 -E -s - <<'PY' >> "$GITHUB_OUTPUT"
+          import os
+
+          from nyxbench.datasets import REGISTRY
+
+          languages = set(REGISTRY[os.environ["DATASET"]][0].languages)
+          if languages & {"javascript", "typescript", "php", "ruby"}:
+              print("parsetools=true")
+              print(f"benchmark_path={os.environ['PATH']}")
+          for language in languages & {"java", "php", "ruby"}:
+              print(f"{language}=true")
+          PY
+          fi
+      - name: Select Java 25 for Atom
+        if: steps.atom_frontends.outputs.java == 'true'
+        run: |
+          : "${JAVA_HOME_25_X64:?Java 25 is required for the Atom JVM release}"
+          "$JAVA_HOME_25_X64/bin/java" -version
+          echo "NYXBENCH_ATOM_JAVA_HOME=$JAVA_HOME_25_X64" >> "$GITHUB_ENV"
+      - name: Set up Node.js for Atom
+        if: steps.atom_frontends.outputs.parsetools == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Set up Ruby for Atom
+        if: steps.atom_frontends.outputs.ruby == 'true'
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          ruby-version: '4.0.5'
+          bundler: none
+      - name: Install Atom parser tools
+        if: steps.atom_frontends.outputs.parsetools == 'true'
+        env:
+          ATOM_PARSE_PHP: ${{ steps.atom_frontends.outputs.php }}
+          ATOM_PARSE_RUBY: ${{ steps.atom_frontends.outputs.ruby }}
+        run: |
+          tools="$PWD/.work/atom-parsetools"
+          mkdir -p "$tools/bin"
+          cp manifests/atom-parsetools/package{,-lock}.json "$tools/"
+          npm --prefix "$tools" ci --ignore-scripts --no-audit --no-fund
+          ln -sf "$(command -v node)" "$tools/bin/node"
+          for helper in astgen phpastgen rbastgen; do
+            ln -sf "$tools/node_modules/.bin/$helper" "$tools/bin/$helper"
+          done
+          export PATH="$tools/bin:$PATH"
+          node --version
+          astgen --version
+          "$tools/node_modules/@appthreat/parsa-linux-$(node -p process.arch)/bin/parsa" --version
+          if [[ "$ATOM_PARSE_RUBY" == true ]]; then
+            ln -sf "$(command -v ruby)" "$tools/bin/ruby"
+            ruby --version
+            rbastgen --help
+          fi
+          if [[ "$ATOM_PARSE_PHP" == true ]]; then
+            phpastgen --parser-info
+          fi
+          echo "NYXBENCH_ATOM_PARSETOOLS_BIN=$tools/bin" >> "$GITHUB_ENV"
+          lock_digest=$(sha256sum "$tools/package-lock.json" | cut -d ' ' -f 1)
+          echo "NYXBENCH_ATOM_PARSETOOLS_LOCK_SHA256=sha256:$lock_digest" >> "$GITHUB_ENV"
       - name: Run benchmark
         # Scanners with no nightly build run their pinned stable release on the
         # nightly channel; the bundle records each scanner's channel.
+        env:
+          BENCHMARK_RUNNER_PATH: ${{ steps.atom_frontends.outputs.benchmark_path }}
         run: |
+          if [[ -n "$BENCHMARK_RUNNER_PATH" ]]; then
+            export PATH="$BENCHMARK_RUNNER_PATH"
+          fi
           rulesets=()
           for d in .work/rules/*/; do
             [[ -d "$d" ]] && rulesets+=(--ruleset "$(basename "$d")=$d")
           done
           extra=()
-          [[ -d .work/bytecode ]] && extra+=(--bytecode .work/bytecode)
+          if [[ -d .work/bytecode/classes && -f .work/bytecode/classpath.txt ]]; then
+            extra+=(--bytecode .work/bytecode)
+          fi
+          for fixture in app-project-coffeeshop app-project-vinyl-marketplace; do
+            bytecode=".work/snyk-bytecode/$fixture"
+            if [[ -d "$bytecode/classes" && -f "$bytecode/classpath.txt" ]]; then
+              extra+=(--suite-bytecode "vulnbench/$fixture=$bytecode")
+            fi
+          done
           python3 -E -s -m nyxbench run --dataset "$DATASET" --dataset-root .work/dataset \
             --channel "$CHANNEL" --scanners "$SCANNERS" "${rulesets[@]}" "${extra[@]}" \
             --cache .work/cache --out bundles --threads 4 --repeats "$REPEATS" \

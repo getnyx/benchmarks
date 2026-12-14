@@ -1,15 +1,18 @@
 import json
+import os
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from nyxbench.adapters import ADAPTERS
 from nyxbench.adapters.base import MalformedOutput, ScannerArtifact
 from nyxbench.adapters.deep import CLANG_CHECKERS, DRIVERS, JOERN_QUERY_CWES
 from nyxbench.datasets import REGISTRY
+from nyxbench.drivers import joern_scan
 from nyxbench.model import Case, Suite
 from nyxbench.scoring import covers
 
@@ -75,13 +78,50 @@ class JoernTest(unittest.TestCase):
         self.assertEqual(inv.argv[inv.argv.index("--depth") + 1], "2")
 
     def test_result_line_format(self):
-        sys.path.insert(0, str(DRIVERS))
-        try:
-            import joern_scan  # noqa: PLC0415
-        finally:
-            sys.path.pop(0)
         m = joern_scan.RESULT.match("Result: 4.0 : Dangerous functions `strcpy` or `strncpy` used: sub/f.c:31:bad<duplicate>2")
         self.assertEqual((m.group("title"), m.group("file"), m.group("line"), m.group("method")), ("Dangerous functions `strcpy` or `strncpy` used", "sub/f.c", "31", "bad<duplicate>2"))
+
+    def test_c_includes_reach_only_the_c_frontend_in_suite_order(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            home = root / "joern-cli"
+            (home / "lib").mkdir(parents=True)
+            (home / "lib" / "joernext-querydb.jar").touch()
+            src = root / "src"
+            src.mkdir()
+            for file in ("header.tcc", "Test.java", "test.php"):
+                (src / file).touch()
+            includes = (str(root / "support headers"), str(root / "fallback"))
+            suite = Suite("mixed", str(src), None, support_dirs=includes)
+            jars = [str(root / "dependency-a.jar"), str(root / "dependency-b.jar")]
+            (root / "classpath.txt").write_text(os.pathsep.join(jars))
+            art = ScannerArtifact("joern", "4.0.705", "stable", str(home / "joern"), "x", extra={
+                "extras": {"querydb": str(root / "querydb.zip")},
+                "bytecode": str(root),
+            })
+            inv = ADAPTERS["joern"].invocation(art, suite, root, 4)
+
+            def run(argv, **kwargs):
+                if "--dump-to" in argv:
+                    dump = Path(argv[-1])
+                    dump.write_text(json.dumps([
+                        {"language": lang, "tags": [], "name": f"check-{lang}", "title": f"Check {lang}"}
+                        for lang in ("c", "java", "php")
+                    ] + [{"language": "c", "tags": ["metrics"], "name": "size", "title": "Size"}]))
+                return subprocess.CompletedProcess(argv, 0, stdout="", stderr="")
+
+            with patch.object(sys, "argv", inv.argv[2:]), patch.object(subprocess, "run", side_effect=run) as launched:
+                self.assertEqual(joern_scan.main(), 0)
+            c_scan, java_scan, php_scan = [call.args[0] for call in launched.call_args_list[1:]]
+            self.assertEqual(c_scan[c_scan.index("--names") + 1:], [
+                "check-c", "--frontend-args", "--with-include-auto-discovery",
+                "--include", includes[0], "--include", includes[1],
+            ])
+            self.assertEqual(java_scan[java_scan.index("--names") + 1:], [
+                "check-java", "--frontend-args", "--inference-jar-paths", ",".join(jars),
+            ])
+            self.assertEqual(php_scan[-2:], ["--names", "check-php"])
+            self.assertEqual(json.loads(Path(inv.output_file).read_text())["languages"], ["c", "java", "php"])
 
 
 class ClangSATest(unittest.TestCase):

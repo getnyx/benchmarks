@@ -8,7 +8,11 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
+from nyxbench import cli
+from nyxbench.adapters.base import Invocation, ScannerArtifact
+from nyxbench.model import Case, Suite
 from nyxbench.pins import external_rulesets, scanner_entry
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,6 +74,71 @@ class RulesetTests(unittest.TestCase):
             result = run("bash", str(root / "scripts/fetch-dataset.sh"), "ruleset", "nyx", str(root / "missing"), env=env)
             self.assertNotEqual(result.returncode, 0)
             self.assertFalse((root / "missing").exists())
+
+
+class BytecodeTests(unittest.TestCase):
+    def test_uses_suite_bytecode_and_reports_missing_inputs(self):
+        dataset = "snyk-vulnbench"
+        info, _, mode = cli.REGISTRY[dataset]
+        adapter = cli.ADAPTERS["findsecbugs"]
+        commit = json.loads((ROOT / "manifests/datasets.json").read_text())["datasets"][dataset]["commit"]
+        observed = {}
+
+        def obtain(sid, entry, channel, cache, override):
+            art = ScannerArtifact(sid, entry["version"], channel, "spotbugs", "test")
+            return art, 0
+
+        def invoke(art, suite, out_dir, threads):
+            observed[suite.suite_id] = art.extra["bytecode"]
+            return Invocation([sys.executable, "-c", "print('[]')"], {}, str(out_dir / "output.json"), True, {})
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            scopes = ("first", "second")
+            suites = []
+            for scope in scopes:
+                src = root / scope
+                src.mkdir()
+                (src / "A.java").write_text("class A {}\n")
+                suites.append(Suite(scope, str(src), "java", [Case(scope, scope, "A.java", "java", True, "xss")]))
+            default = root / "default-bytecode"
+            override = root / "suite-bytecode"
+            for bc in (default, override):
+                (bc / "classes").mkdir(parents=True)
+                (bc / "classpath.txt").touch()
+            args = ["run", "--dataset", dataset, "--dataset-root", str(root), "--scanners", "findsecbugs"]
+            manifest = json.loads((ROOT / "manifests/scanners.json").read_text())
+            entry, _ = scanner_entry(manifest, "stable", "findsecbugs")
+            version = entry.get("reported_version", entry["version"])
+
+            with (
+                patch.dict(cli.REGISTRY, {dataset: (info, lambda _: suites, mode)}),
+                patch.object(cli, "git_head", return_value=commit),
+                patch.object(cli, "obtain", side_effect=obtain) as downloads,
+                patch.object(cli, "attach_ruleset"),
+                patch.object(adapter, "probe_version", return_value=version),
+                patch.object(adapter, "invocation", side_effect=invoke),
+                patch.object(adapter, "parse", return_value=[]),
+            ):
+                omit = root / "omit"
+                self.assertEqual(cli.main([*args, "--out", str(omit)]), 0)
+                downloads.assert_not_called()
+                omitted = json.loads(next(omit.glob("*/run.json")).read_text())
+                self.assertEqual(omitted["excluded_scanners"][0]["id"], "findsecbugs")
+                self.assertIn("Compiled Java input", omitted["excluded_scanners"][0]["reason"])
+
+                partial = root / "partial"
+                scoped = ["--suite-bytecode", f"second={override}"]
+                self.assertEqual(cli.main([*args, "--out", str(partial), *scoped]), 1)
+                self.assertEqual(observed, {"second": str(override)})
+                scanner = json.loads(next(partial.glob("*/run.json")).read_text())["scanners"][0]
+                self.assertEqual(scanner["status"], "partial")
+                self.assertEqual(scanner["failures"][0]["suite"], "first")
+                self.assertEqual(scanner["metrics"]["overall"]["errors"], 1)
+
+                full = root / "full"
+                self.assertEqual(cli.main([*args, "--out", str(full), *scoped, "--bytecode", str(default)]), 0)
+                self.assertEqual(observed, {"first": str(default), "second": str(override)})
 
 
 class PublicationTests(unittest.TestCase):

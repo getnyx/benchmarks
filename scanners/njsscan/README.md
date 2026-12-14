@@ -5,5 +5,7 @@
   the Semgrep engine it calls), verified by SHA-256 and installed into a fresh
   virtualenv.
 * Rules: built in. Languages scored: JavaScript and TypeScript.
-* Invocation: `njsscan --json -o F <root>`.
+* The harness runs `njsscan --json --config <config> -o F <root>`. The
+  configuration adds `.cjs`, `.jsx`, `.mjs`, `.ts` and `.tsx` through
+  njsscan's `nodejs-extensions` setting so the bundled rules can read them.
 * Security findings: every finding. Classes come from `metadata.cwe`.

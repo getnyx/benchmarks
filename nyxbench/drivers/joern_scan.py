@@ -21,9 +21,10 @@ import subprocess
 import sys
 from pathlib import Path
 
-# joern-scan language -> file suffixes that frontend reads.
+# joern-scan language -> file suffixes that the pinned frontend reads by default.
 LANGS = {
-    "c": (".c", ".h", ".cc", ".cpp", ".cxx", ".hpp", ".hh"),
+    "c": (".c", ".cc", ".cpp", ".cxx", ".cp", ".ccm", ".cxxm", ".c++m",
+          ".h", ".hpp", ".hh", ".hp", ".hxx", ".h++", ".tcc"),
     "java": (".java",),
     "php": (".php",),
 }
@@ -49,6 +50,7 @@ def main() -> int:
     ap.add_argument("--querydb", required=True, help="pinned querydb.zip")
     ap.add_argument("--depth", type=int, required=True)
     ap.add_argument("--heap", default="8g")
+    ap.add_argument("--c-include", action="append", default=[], help="header search directory for c2cpg")
     ap.add_argument("--java-classpath", default="", help="jars javasrc2cpg may use for type information")
     ap.add_argument("--work", required=True)
     ap.add_argument("--out", required=True)
@@ -75,9 +77,14 @@ def main() -> int:
             continue
         by_title = {q["title"]: q["name"] for q in qs}
         argv = [str(home / "bin" / "joern-scan"), *_jvm(a.heap), str(root), "--language", lang, "--overwrite", "--depth", str(a.depth), "--names", ",".join(q["name"] for q in qs)]
-        if lang == "java" and a.java_classpath:
-            jars = [j for j in a.java_classpath.split(":") if j.endswith(".jar")]
-            argv += ["--frontend-args", "--inference-jar-paths", ",".join(jars)]
+        if lang == "c":
+            argv += ["--frontend-args", "--with-include-auto-discovery"]
+            for path in a.c_include:
+                argv += ["--include", path]
+        elif lang == "java":
+            jars = [j for j in a.java_classpath.split(os.pathsep) if j.endswith(".jar")]
+            if jars:
+                argv += ["--frontend-args", "--inference-jar-paths", ",".join(jars)]
         proc = subprocess.run(argv, cwd=str(work), capture_output=True, text=True)
         sys.stderr.write(proc.stderr[-4000:])
         if proc.returncode != 0:

@@ -160,8 +160,17 @@ class NjsscanAdapter(ScannerAdapter):
 
     def invocation(self, artifact: ScannerArtifact, suite: Suite, out_dir: Path, threads: int) -> Invocation:
         out = out_dir / "njsscan.json"
-        argv = [artifact.executable, "--json", "-o", str(out), suite.scan_root]
-        return Invocation(argv=argv, env=self._env(artifact), output_file=str(out), output_on_stdout=False, config={"args": ["--json"], "threads": 1, "ruleset": "njsscan-builtin"})
+        config_file = out_dir / "njsscan-config.json"
+        extensions = [".cjs", ".jsx", ".mjs", ".ts", ".tsx"]
+        config_file.write_text(json.dumps({"nodejs-extensions": extensions}) + "\n", encoding="utf-8")
+        argv = [artifact.executable, "--json", "--config", str(config_file), "-o", str(out), suite.scan_root]
+        return Invocation(
+            argv=argv,
+            env=self._env(artifact),
+            output_file=str(out),
+            output_on_stdout=False,
+            config={"args": ["--json", "--config"], "nodejs-extensions": extensions, "threads": 1, "ruleset": "njsscan-builtin"},
+        )
 
     def parse(self, raw: bytes, suite: Suite) -> list[Finding]:
         doc = _json(raw, self.id)
@@ -262,6 +271,12 @@ class FindSecBugsAdapter(ScannerAdapter):
     languages = ("java",)
     needs_bytecode = True
 
+    @staticmethod
+    def _source_root(suite: Suite) -> Path:
+        root = Path(suite.scan_root)
+        maven_sources = root / "src" / "main" / "java"
+        return maven_sources if maven_sources.is_dir() else root
+
     def invocation(self, artifact: ScannerArtifact, suite: Suite, out_dir: Path, threads: int) -> Invocation:
         bc = artifact.extra.get("bytecode")
         plugin = artifact.extra.get("plugin")
@@ -274,7 +289,7 @@ class FindSecBugsAdapter(ScannerAdapter):
             artifact.executable, "-textui", "-quiet", "-effort:max", "-low",
             "-pluginList", plugin,
             "-auxclasspath", cp,
-            "-sourcepath", suite.scan_root,
+            "-sourcepath", str(self._source_root(suite)),
             f"-xml:withMessages={out}",
             str(classes_dir),
         ]
@@ -296,6 +311,8 @@ class FindSecBugsAdapter(ScannerAdapter):
             raise MalformedOutput(f"findsecbugs output is not XML: {exc}") from exc
         if root.tag != "BugCollection":
             raise MalformedOutput("findsecbugs output is not a SpotBugs BugCollection")
+        scan_root = Path(suite.scan_root)
+        source_prefix = self._source_root(suite).relative_to(scan_root)
         out = []
         for b in root.iter("BugInstance"):
             line = None
@@ -307,6 +324,10 @@ class FindSecBugsAdapter(ScannerAdapter):
                 line = cls.find("SourceLine") if cls is not None else None
             if line is None or not line.get("sourcepath"):
                 continue
+            path = rel_posix(line.get("sourcepath", ""), suite.scan_root)
+            source_path = source_prefix / path
+            if source_prefix.parts and (scan_root / source_path).is_file():
+                path = source_path.as_posix()
             cwes = _cwes(b.get("cweid"))
             prio = {"1": "high", "2": "medium", "3": "low"}.get(b.get("priority", ""), "info")
             msg = b.findtext("ShortMessage") or ""
@@ -314,7 +335,7 @@ class FindSecBugsAdapter(ScannerAdapter):
                 Finding(
                     scanner=self.id,
                     rule_id=str(b.get("type", "")),
-                    path=str(line.get("sourcepath")),
+                    path=path,
                     line=int(line.get("start") or 0),
                     severity=prio,
                     message=msg[:500],

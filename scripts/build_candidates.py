@@ -154,6 +154,7 @@ def promote(promote_json: Path, manifest_path: Path) -> None:
             "commit": c["commit"],
             "source": c["source"],
             "ruleset": cur.get("ruleset", {"id": f"{name}-builtin"}),
+            **({"extras": cur["extras"]} if "extras" in cur else {}),
         }
     for name, c in doc["nightly"].items():
         if sha256(out / c["file"]) != c["sha256"]:

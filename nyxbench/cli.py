@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -37,6 +38,26 @@ def _kv(items: list[str] | None) -> dict[str, str]:
             raise SystemExit(f"expected NAME=PATH, got {item!r}")
         out[k] = v
     return out
+
+
+def _bytecode_inputs(args: argparse.Namespace, suites: list[Suite]) -> dict[str, str]:
+    explicit = _kv(args.suite_bytecode)
+    java_suites = [s.suite_id for s in suites if any(c.language == "java" for c in s.cases)]
+    unknown = explicit.keys() - set(java_suites)
+    if unknown:
+        raise ValueError("--suite-bytecode expects Java suite IDs from this dataset: " + ", ".join(sorted(unknown)))
+    inputs = {}
+    for suite_id in java_suites:
+        if args.suite and suite_id not in args.suite:
+            continue
+        path = explicit.get(suite_id, args.bytecode)
+        if path is None:
+            continue
+        bc = Path(path).resolve()
+        if not (bc / "classes").is_dir() or not (bc / "classpath.txt").is_file():
+            raise ValueError(f"bytecode for {suite_id} at {bc} needs classes/ and classpath.txt")
+        inputs[suite_id] = str(bc)
+    return inputs
 
 
 def _stage(suite: Suite, work: Path) -> tuple[Path, float]:
@@ -81,6 +102,11 @@ def cmd_run(args: argparse.Namespace) -> int:
     except DatasetError as exc:
         print(f"dataset error: {exc}", file=sys.stderr)
         return 2
+    try:
+        bytecode_inputs = _bytecode_inputs(args, suites)
+    except ValueError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
     if args.suite:
         suites = [s for s in suites if s.suite_id in args.suite]
     cases = [c for s in suites for c in s.cases]
@@ -95,23 +121,23 @@ def cmd_run(args: argparse.Namespace) -> int:
         # dataset's languages. Nightly runs fall back to stable builds below.
         pinned = {k for ch in manifest["channels"].values() for k, v in ch.items() if v}
         wanted = [sid for sid, a in ADAPTERS.items() if sid in pinned and any(covers(a.languages, c) for c in cases)]
-        if args.bytecode is None:
-            for sid in [w for w in wanted if ADAPTERS[w].needs_bytecode]:
-                print(f"leaving out {sid}: it needs --bytecode", file=sys.stderr)
-            wanted = [sid for sid in wanted if not ADAPTERS[sid].needs_bytecode]
     else:
         wanted = args.scanners.split(",")
-    # A scanner whose licence does not allow it to analyse this dataset is not
-    # run, and the bundle records why (METHODOLOGY.md, "Coverage").
     excluded = []
-    for sid in [w for w in wanted if args.dataset in getattr(ADAPTERS.get(w), "excluded_datasets", {})]:
-        reason = ADAPTERS[sid].excluded_datasets[args.dataset]
-        print(f"leaving out {sid}: {reason}", file=sys.stderr)
-        excluded.append({"id": sid, "name": ADAPTERS[sid].name, "reason": reason})
-    wanted = [w for w in wanted if w not in {e["id"] for e in excluded}]
     for sid in wanted:
         if sid not in ADAPTERS:
             print(f"unknown scanner {sid!r}", file=sys.stderr)
+            return 2
+        adapter = ADAPTERS[sid]
+        reason = adapter.excluded_datasets.get(args.dataset)
+        if reason is None and adapter.needs_bytecode and not bytecode_inputs and any(covers(adapter.languages, c) for c in cases):
+            reason = "Compiled Java input is unavailable. Supply --bytecode or --suite-bytecode."
+        if reason is not None:
+            print(f"leaving out {sid}: {reason}", file=sys.stderr)
+            excluded.append({"id": sid, "name": adapter.name, "reason": reason})
+            continue
+        if not any(covers(adapter.languages, c) for c in cases):
+            print(f"{sid} reads {', '.join(adapter.languages or ())} only and this dataset has no such cases", file=sys.stderr)
             return 2
         entry, entry_channel = scanner_entry(manifest, args.channel, sid)
         if not entry and sid in overrides:
@@ -128,20 +154,6 @@ def cmd_run(args: argparse.Namespace) -> int:
         except ArtifactError as exc:
             print(f"artifact error: {exc}", file=sys.stderr)
             return 2
-        adapter = ADAPTERS[sid]
-        covered = sum(covers(adapter.languages, c) for c in cases)
-        if not covered:
-            print(f"{sid} reads {', '.join(adapter.languages or ())} only and this dataset has no such cases", file=sys.stderr)
-            return 2
-        if adapter.needs_bytecode or (adapter.uses_bytecode and args.bytecode):
-            if not args.bytecode:
-                print(f"{sid} analyses compiled classes: pass --bytecode DIR (scripts/build-java-bytecode.sh)", file=sys.stderr)
-                return 2
-            bc = Path(args.bytecode).resolve()
-            if not (bc / "classes").is_dir() or not (bc / "classpath.txt").is_file():
-                print(f"--bytecode {bc} needs classes/ and classpath.txt", file=sys.stderr)
-                return 2
-            art.extra["bytecode"] = str(bc)
         reported = adapter.probe_version(art)
         if art.version is None:
             art.version = reported
@@ -162,6 +174,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         "threads": args.threads,
         "timeout": args.timeout,
         "suites": [s.suite_id for s in suites],
+        "bytecode_suites": sorted(bytecode_inputs),
     }
     cache_key = "sha256:" + hashlib.sha256(json.dumps(config_blob, sort_keys=True).encode()).hexdigest()
     run_id = f"{created:%Y%m%d-%H%M%S}-{args.channel}-{args.dataset}-{cache_key[7:15]}"
@@ -175,6 +188,7 @@ def cmd_run(args: argparse.Namespace) -> int:
     scanner_docs = []
     for sid, art in artifacts.items():
         adapter = ADAPTERS[sid]
+        uses_bytecode = adapter.needs_bytecode or adapter.uses_bytecode
         outcomes_all, stats_all = [], {"findings_total": 0, "security_findings": 0, "unscored_findings": 0, "unclassified_on_cases": 0}
         failures, timings, cpu_u, cpu_s, rss, tree = [], [0.0] * args.repeats, 0.0, 0.0, 0, 0
         deterministic: bool | None = True if args.repeats > 1 else None
@@ -194,10 +208,19 @@ def cmd_run(args: argparse.Namespace) -> int:
             exec_dir = work / "exec" / sid / slug
             findings = None
             first_raw = None
-            for rep in range(args.repeats):
+            bytecode = bytecode_inputs.get(suite.suite_id) if uses_bytecode else None
+            suite_art = replace(art, extra={**art.extra, "bytecode": bytecode}) if bytecode else art
+            missing_bytecode = adapter.needs_bytecode and bytecode is None
+            if missing_bytecode:
+                failures.append({"suite": suite.suite_id, "repeat": 0, "status": "failed", "exit_code": None,
+                                 "error": "Compiled Java input is unavailable for this suite. Supply --suite-bytecode.", "stderr_tail": ""})
+            for rep in range(0 if missing_bytecode else args.repeats):
                 exec_dir.mkdir(parents=True, exist_ok=True)
-                inv = adapter.invocation(art, staged_suite, exec_dir, args.threads)
-                config_doc = config_doc or {**inv.config, "digest": inv.digest()}
+                inv = adapter.invocation(suite_art, staged_suite, exec_dir, args.threads)
+                if config_doc is None:
+                    if uses_bytecode:
+                        inv.config["java_bytecode_suites"] = sorted(bytecode_inputs)
+                    config_doc = {**inv.config, "digest": inv.digest()}
                 out_file = Path(inv.output_file)
                 if out_file.exists():
                     out_file.unlink()
@@ -405,6 +428,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--scanner-commit", action="append", help="NAME=SHA source commit of a --scanner-path build that has no manifest entry")
     r.add_argument("--ruleset", action="append", help="NAME=PATH checkout of the scanner's pinned rule repository")
     r.add_argument("--bytecode", help="compiled dataset for bytecode scanners: DIR with classes/ and classpath.txt")
+    r.add_argument("--suite-bytecode", action="append", help="SUITE=DIR compiled Java input for one suite, overriding --bytecode (repeatable)")
     r.add_argument("--cache", default=".cache/artifacts")
     r.add_argument("--out", default="results/runs")
     r.add_argument("--threads", type=int, default=4)

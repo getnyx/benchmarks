@@ -1,0 +1,7 @@
+{
+  "name": "nyxbench-atom-parsetools",
+  "private": true,
+  "dependencies": {
+    "@appthreat/atom-parsetools": "2.0.3"
+  }
+}
