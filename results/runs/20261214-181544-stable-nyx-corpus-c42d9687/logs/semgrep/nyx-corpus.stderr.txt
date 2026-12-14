@@ -1,0 +1,33 @@
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 1161 files with 1040 Code rules:
+                                                                                                                        
+  Language      Rules   Files          Origin   Rules                                                                   
+ ─────────────────────────────        ────────────────                                                                  
+  <multilang>       5    1161          Custom    1040                                                                   
+  python          368     191                                                                                           
+  js              192     184                                                                                           
+  rust             10     181                                                                                           
+  go               82     142                                                                                           
+  java            112     109                                                                                           
+  ruby             82     103                                                                                           
+  ts              202      87                                                                                           
+  php              47      72                                                                                           
+  c                64      57                                                                                           
+  cpp              49      32                                                                                           
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 1164 (1164 blocking)
+ • Rules run: 973
+ • Targets scanned: 1161
+ • Parsed lines: ~100.0%
+ • No ignore information available
+Ran 973 rules on 1161 files: 1164 findings.
