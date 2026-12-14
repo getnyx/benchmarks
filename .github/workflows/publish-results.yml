@@ -36,12 +36,15 @@ jobs:
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
       - name: Validate and stage bundles
+        id: stage
         env:
           SOURCE_RUN_URL: ${{ github.event.workflow_run.html_url }}
         run: python3 -I scripts/stage_bundles.py incoming results/runs
       - name: Rebuild index
+        if: steps.stage.outputs.has_bundles == 'true'
         run: python3 -E -s -m nyxbench index --results results
       - name: Commit results
+        if: steps.stage.outputs.has_bundles == 'true'
         env:
           SOURCE_RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
@@ -52,14 +55,14 @@ jobs:
           git commit -m "Publish benchmark results from run $SOURCE_RUN_ID"
           git push
       - name: Upload to R2
-        if: vars.R2_PUBLISH == 'true'
+        if: steps.stage.outputs.has_bundles == 'true' && vars.R2_PUBLISH == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_R2_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: python3 -I scripts/upload_r2.py results "$R2_BUCKET"
       - name: Notify website
-        if: vars.WEBSITE_INGEST_URL != ''
+        if: steps.stage.outputs.has_bundles == 'true' && vars.WEBSITE_INGEST_URL != ''
         env:
           INGEST_URL: ${{ vars.WEBSITE_INGEST_URL }}
           INGEST_SECRET: ${{ secrets.BENCHMARK_INGEST_SECRET }}

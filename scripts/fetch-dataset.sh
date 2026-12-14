@@ -22,10 +22,8 @@ print(d["repo"], d["commit"])' "$here/manifests/datasets.json" "$name")
     ;;
   ruleset)
     channel="${CHANNEL:-stable}"
-    read -r repo commit < <(python3 -I -c '
-import json, sys
-r = json.load(open(sys.argv[1]))["channels"][sys.argv[3]][sys.argv[2]]["ruleset"]
-print(r["repo"], r["commit"])' "$here/manifests/scanners.json" "$name" "$channel")
+    pin="$(cd "$here" && python3 -E -s -m nyxbench.pins pin "$channel" "$name")"
+    read -r repo commit <<< "$pin"
     ;;
   *)
     echo "usage: $0 dataset|ruleset NAME DEST" >&2

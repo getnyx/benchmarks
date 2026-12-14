@@ -59,14 +59,10 @@ jobs:
           echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
           go version; "$JAVA_HOME_21_X64/bin/java" -version; mvn -v | head -1; cargo --version
       - name: Fetch pinned rulesets
-        # Only scanners whose rules live in their own repository (OpenGrep, Semgrep).
+        # Resolve the same effective channel as the benchmark runner.
         run: |
-          for s in $(python3 -I -c '
-          import json, os
-          ch = json.load(open("manifests/scanners.json"))["channels"]["stable"]
-          want = os.environ["SCANNERS"]
-          ids = list(ch) if want == "all" else want.split(",")
-          print(" ".join(s for s in ids if (ch.get(s) or {}).get("ruleset", {}).get("repo")))'); do
+          ids=$(python3 -E -s -m nyxbench.pins list "$CHANNEL" "$SCANNERS")
+          for s in $ids; do
             scripts/fetch-dataset.sh ruleset "$s" ".work/rules/$s"
           done
       - name: Compile Java for bytecode scanners

@@ -20,6 +20,7 @@ from .adapters import ADAPTERS, MalformedOutput
 from .artifacts import ArtifactError, attach_ruleset, git_head, load_manifest, obtain
 from .datasets import REGISTRY, DatasetError
 from .model import Suite
+from .pins import scanner_entry
 from .provenance import environment
 from .runner import execute
 from .scoring import aggregate, covers, score_suite
@@ -85,7 +86,6 @@ def cmd_run(args: argparse.Namespace) -> int:
     cases = [c for s in suites for c in s.cases]
 
     manifest = load_manifest(ROOT / "manifests" / "scanners.json")
-    channel = manifest["channels"][args.channel]
     overrides, rulesets, commits = _kv(args.scanner_path), _kv(args.ruleset), _kv(args.scanner_commit)
     cache = Path(args.cache).resolve()
     artifacts = {}
@@ -113,13 +113,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         if sid not in ADAPTERS:
             print(f"unknown scanner {sid!r}", file=sys.stderr)
             return 2
-        entry = channel.get(sid)
-        entry_channel = args.channel
-        if not entry and args.channel == "nightly" and sid != "nyx":
-            # OpenGrep and Semgrep CE publish no nightly builds, so a nightly run
-            # compares Nyx's nightly build against their pinned stable releases
-            # (METHODOLOGY.md, "Caveats"). The run records each scanner's channel.
-            entry, entry_channel = manifest["channels"]["stable"].get(sid), "stable"
+        entry, entry_channel = scanner_entry(manifest, args.channel, sid)
         if not entry and sid in overrides:
             # A local build before the channel has a published one (for example a
             # nightly built from source on this machine). The version comes from

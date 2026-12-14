@@ -13,6 +13,7 @@ failures are published, not hidden.
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import sys
@@ -22,15 +23,33 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from nyxbench.validate import validate_bundle  # noqa: E402
 
 MAX_BYTES = 64 * 1024 * 1024
-ALLOWED = re.compile(r"^(run\.json|cases\.json|findings/[a-z]+\.json\.gz|raw/[a-z]+/[A-Za-z0-9_.-]+\.json\.gz|logs/[a-z]+/[A-Za-z0-9_.-]+\.txt)$")
+SCANNER_ID = r"[a-z]+(?:-[a-z]+)*"
+ALLOWED = re.compile(
+    rf"^(run\.json|cases\.json|findings/{SCANNER_ID}\.json\.gz|"
+    rf"raw/{SCANNER_ID}/[A-Za-z0-9_.-]+\.json\.gz|logs/{SCANNER_ID}/[A-Za-z0-9_.-]+\.txt)$"
+)
 RUN_ID = re.compile(r"^\d{8}-\d{6}-(stable|nightly)-[a-z0-9-]+-[0-9a-f]{8}$")
+
+
+def report_bundles(present: bool) -> None:
+    if output := os.environ.get("GITHUB_OUTPUT"):
+        with open(output, "a") as fh:
+            fh.write(f"has_bundles={'true' if present else 'false'}\n")
 
 
 def main() -> int:
     incoming, dest = Path(sys.argv[1]), Path(sys.argv[2])
+    try:
+        run_dirs = sorted(p for p in incoming.iterdir() if p.is_dir())
+    except FileNotFoundError:
+        run_dirs = []
+    if not run_dirs:
+        print("no benchmark bundles to publish")
+        report_bundles(False)
+        return 0
     dest.mkdir(parents=True, exist_ok=True)
     rejected = 0
-    for run_dir in sorted(p for p in incoming.iterdir() if p.is_dir()):
+    for run_dir in run_dirs:
         why = None
         files = [f for f in run_dir.rglob("*") if f.is_file() or f.is_symlink()]
         if any(f.is_symlink() for f in files):
@@ -65,6 +84,7 @@ def main() -> int:
             continue
         shutil.copytree(run_dir, target)
         print(f"accepted {run_dir.name}")
+    report_bundles(rejected < len(run_dirs))
     return 1 if rejected else 0
 
 
