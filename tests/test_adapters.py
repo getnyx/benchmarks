@@ -71,6 +71,11 @@ class SemgrepParseTest(unittest.TestCase):
     def test_short_rule_id_keeps_plain_ids(self):
         self.assertEqual(short_rule_id("python.lang.security.x"), "python.lang.security.x")
 
+    def test_c_rules_do_not_provide_cpp_coverage(self):
+        for adapter in (SemgrepAdapter(), OpenGrepAdapter()):
+            self.assertIn("c", adapter.languages)
+            self.assertNotIn("cpp", adapter.languages)
+
 
 class RelPosixTest(unittest.TestCase):
     def test_forms(self):

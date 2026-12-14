@@ -406,10 +406,32 @@
             }
           }
         },
+        "extras": [
+          {
+            "name": "atom-jvm",
+            "url": "https://github.com/AppThreat/atom/releases/download/v4.0.7/atom.zip",
+            "sha256": "17e7548d57eba48aef0bb94084d80c57728f2e71df1a67dc0db512713706764a",
+            "member": "bin/atom"
+          },
+          {
+            "name": "edga",
+            "executable": true,
+            "assets": {
+              "linux-x86_64": {
+                "url": "https://github.com/AppThreat/edga/releases/download/v0.4.0/edga-linux-amd64",
+                "sha256": "de27f17e362e2a0f83e9fb312614db7b309238fb3b1a7f93a24adf166bca6040"
+              },
+              "linux-aarch64": {
+                "url": "https://github.com/AppThreat/edga/releases/download/v0.4.0/edga-linux-arm64",
+                "sha256": "6db377fb7189400b048235c81a47e86b281396fc763aeed96808ec9fb689c2ee"
+              }
+            }
+          }
+        ],
         "ruleset": {
           "id": "atom-builtin",
           "version": "4.0.7",
-          "note": "Uses Atom's built-in C/C++ memory-safety checks with the default CDT frontend."
+          "note": "Uses Atom's built-in appsec reachability profile and C/C++ memory-safety checks. The pinned C/C++ frontend uses EDG with CDT fallback."
         }
       }
     },

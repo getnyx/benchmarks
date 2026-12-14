@@ -196,6 +196,8 @@ class JoernAdapter(ScannerAdapter):
         if not querydb:
             raise ValueError("joern needs its pinned query database (manifest extras.querydb)")
         argv = [*_driver("joern_scan.py"), "--joern-home", str(home), "--querydb", querydb, "--depth", str(self.DEPTH), "--heap", "10g", "--work", str(out_dir / "joern-work"), "--out", str(out)]
+        for path in suite.support_dirs:
+            argv += ["--c-include", path]
         bc = artifact.extra.get("bytecode")
         if bc and (Path(bc) / "classpath.txt").is_file():
             argv += ["--java-classpath", (Path(bc) / "classpath.txt").read_text().strip()]
@@ -205,7 +207,14 @@ class JoernAdapter(ScannerAdapter):
             env={},
             output_file=str(out),
             output_on_stdout=False,
-            config={"args": ["--language <per language>", "--overwrite", "--depth", str(self.DEPTH), "--names <all non-metrics queries for the language>"], "java_types": "dataset classpath (--inference-jar-paths)" if bc else "source only", "threads": threads, "ruleset": "joern-querydb", "querydb_sha256": artifact.extra.get("extras_sha256", {}).get("querydb")},
+            config={
+                "args": ["--language <per language>", "--overwrite", "--depth", str(self.DEPTH), "--names <all non-metrics queries for the language>"],
+                "c_frontend_args": ["--with-include-auto-discovery"] + (["--include <dataset support headers>"] if suite.support_dirs else []),
+                "java_types": "dataset classpath (--inference-jar-paths)" if bc else "source only",
+                "threads": threads,
+                "ruleset": "joern-querydb",
+                "querydb_sha256": artifact.extra.get("extras_sha256", {}).get("querydb"),
+            },
         )
 
     def success_exit_codes(self) -> set[int]:

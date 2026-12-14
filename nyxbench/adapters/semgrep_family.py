@@ -23,20 +23,18 @@ from .. import classes as C
 from ..model import Finding, Suite, rel_posix
 from .base import Invocation, MalformedOutput, ScannerAdapter, ScannerArtifact
 
-# Suite language -> rule-repo directories.
+# Suite language -> rule-repo directories. The pinned c/ packs only declare C.
 RULE_DIRS = {
-    "java": ("java",),
+    "python": ("python",),
     "javascript": ("javascript",),
     "typescript": ("javascript", "typescript"),
-    "python": ("python",),
     "go": ("go",),
+    "java": ("java",),
     "php": ("php",),
     "ruby": ("ruby",),
     "rust": ("rust",),
     "c": ("c",),
-    "cpp": ("c",),
 }
-ALL_LANGS = ("python", "javascript", "typescript", "go", "java", "php", "ruby", "rust", "c")
 
 _SEVERITY = {"error": "high", "warning": "medium", "info": "low", "critical": "critical", "high": "high", "medium": "medium", "low": "low"}
 
@@ -57,7 +55,7 @@ def short_rule_id(check_id: str) -> str:
 
 
 def rule_paths(ruleset_root: str, language: str | None) -> list[str]:
-    langs = (language,) if language else ALL_LANGS
+    langs = (language,) if language else RULE_DIRS
     dirs: list[str] = []
     for lang in langs:
         for d in RULE_DIRS.get(lang, ()):
@@ -71,6 +69,7 @@ def rule_paths(ruleset_root: str, language: str | None) -> list[str]:
 
 class _SemgrepFamily(ScannerAdapter):
     binary_args: list[str] = []
+    languages = tuple(RULE_DIRS)
 
     def invocation(self, artifact: ScannerArtifact, suite: Suite, out_dir: Path, threads: int) -> Invocation:
         if not artifact.ruleset or not artifact.ruleset.get("path"):

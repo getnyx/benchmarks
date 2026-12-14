@@ -1,8 +1,10 @@
 import json
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from nyxbench.adapters import ADAPTERS
-from nyxbench.adapters.base import MalformedOutput
+from nyxbench.adapters.base import MalformedOutput, ScannerArtifact
 from nyxbench.model import Case, Suite
 from nyxbench.scoring import aggregate, score_suite
 
@@ -30,6 +32,16 @@ class GosecTest(unittest.TestCase):
 
 
 class NjsscanTest(unittest.TestCase):
+    def test_invocation_enables_javascript_modules_and_typescript_files(self):
+        adapter = ADAPTERS["njsscan"]
+        artifact = ScannerArtifact("njsscan", "1.0.2", "stable", "/opt/bin/njsscan", "test")
+        with TemporaryDirectory() as tmp:
+            invocation = adapter.invocation(artifact, SUITE, Path(tmp), 1)
+            config_path = Path(invocation.argv[invocation.argv.index("--config") + 1])
+            config = json.loads(config_path.read_text())
+            self.assertEqual(config["nodejs-extensions"], [".cjs", ".jsx", ".mjs", ".ts", ".tsx"])
+            self.assertEqual(invocation.config["nodejs-extensions"], config["nodejs-extensions"])
+
     def test_parse_and_errors(self):
         doc = {"nodejs": {"node_sqli_injection": {"files": [{"file_path": "/scan/root/a.js", "match_lines": [4, 5]}], "metadata": {"cwe": "CWE-89: SQL Injection", "severity": "ERROR"}}}, "templates": {}, "errors": []}
         (f,) = ADAPTERS["njsscan"].parse(json.dumps(doc).encode(), SUITE)
@@ -70,6 +82,25 @@ class FindSecBugsTest(unittest.TestCase):
 
     def test_needs_bytecode(self):
         self.assertTrue(ADAPTERS["findsecbugs"].needs_bytecode)
+
+    def test_maven_project_paths_are_relative_to_the_scan_root(self):
+        adapter = ADAPTERS["findsecbugs"]
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            sources = root / "src/main/java"
+            (sources / "org/a").mkdir(parents=True)
+            (sources / "org/a/T1.java").touch()
+            (sources / "org/a/T2.java").touch()
+            (root / "classpath.txt").write_text("")
+            suite = Suite("vulnbench/maven", str(root), None)
+            artifact = ScannerArtifact(
+                "findsecbugs", "4.10.5", "stable", "/opt/bin/spotbugs", "test",
+                extra={"bytecode": tmp, "plugin": "/opt/findsecbugs.jar"},
+            )
+            invocation = adapter.invocation(artifact, suite, root, 1)
+            self.assertEqual(invocation.argv[invocation.argv.index("-sourcepath") + 1], str(sources))
+            findings = adapter.parse(self.XML, suite)
+            self.assertEqual([finding.path for finding in findings], ["src/main/java/org/a/T1.java", "src/main/java/org/a/T2.java"])
 
 
 class CoverageTest(unittest.TestCase):

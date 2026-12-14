@@ -17,6 +17,7 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import tempfile
 import time
 import urllib.request
 import zipfile
@@ -157,17 +158,32 @@ def obtain(scanner: str, entry: dict, channel: str, cache: Path, override: str |
         art = ScannerArtifact(scanner, entry["version"], channel, str(exe), f"cmake-git:{url}", entry.get("commit"), file_sha256(exe))
     else:
         raise ArtifactError(f"unknown source type {src['type']!r}")
-    # Further pinned files a scanner needs beside its executable (Joern's query
-    # database), each verified like the scanner itself.
+    # Verify ancillary assets (such as Joern's query database and Atom's EDG helper).
     for extra in entry.get("extras", []):
-        path = dest_dir / extra["url"].rsplit("/", 1)[-1]
-        if not path.exists():
-            _download(extra["url"], path)
-        _verify(path, extra["sha256"])
+        extra_asset = extra["assets"].get(platform_key()) if "assets" in extra else extra
+        if not extra_asset:
+            raise ArtifactError(f"{scanner} {entry['version']} extra '{extra['name']}' has no asset for {platform_key()}")
+        url = extra_asset["url"]
+        path = dest_dir / url.rsplit("/", 1)[-1]
+        if path.exists():
+            _verify(path, extra_asset["sha256"])
+            if extra.get("executable"):
+                path.chmod(0o755)
+        else:
+            with tempfile.TemporaryDirectory(dir=dest_dir, prefix=".extra-") as stage:
+                tmp = Path(stage) / path.name
+                _download(url, tmp)
+                _verify(tmp, extra_asset["sha256"])
+                if extra.get("executable"):
+                    tmp.chmod(0o755)
+                os.replace(tmp, path)
+        if "member" in extra_asset:
+            path = _unzip_tree(path, dest_dir / extra["name"], {**extra_asset, "name": path.name})
+        digest = "sha256:" + extra_asset["sha256"].removeprefix("sha256:")
         art.extra.setdefault("extras", {})[extra["name"]] = str(path)
-        art.extra.setdefault("extras_sha256", {})[extra["name"]] = "sha256:" + extra["sha256"].removeprefix("sha256:")
+        art.extra.setdefault("extras_sha256", {})[extra["name"]] = digest
         if extra.get("ruleset"):
-            art.extra["ruleset_sha256"] = "sha256:" + extra["sha256"].removeprefix("sha256:")
+            art.extra["ruleset_sha256"] = digest
     plugin = entry.get("plugin")
     if plugin:
         jar = dest_dir / plugin["url"].rsplit("/", 1)[-1]
@@ -182,18 +198,25 @@ def _unzip_tree(blob: Path, dest_dir: Path, asset: dict) -> Path:
     """Extract a whole release zip (``tree``), keeping executable bits."""
     out = dest_dir / "tree"
     if not out.exists():
-        tmp = dest_dir / "tree.tmp"
-        shutil.rmtree(tmp, ignore_errors=True)
-        with zipfile.ZipFile(blob) as zf:
-            for info in zf.infolist():
-                target = (tmp / info.filename).resolve()
-                if not str(target).startswith(str(tmp.resolve()) + os.sep):
-                    raise ArtifactError(f"{asset['name']}: entry {info.filename!r} escapes the archive")
-                zf.extract(info, tmp)
-                mode = (info.external_attr >> 16) & 0o777
-                if mode and not info.is_dir():
-                    target.chmod(mode)
-        os.replace(tmp, out)
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=dest_dir, prefix=".tree-") as stage:
+            tmp = Path(stage) / "tree"
+            with zipfile.ZipFile(blob) as zf:
+                for info in zf.infolist():
+                    target = (tmp / info.filename).resolve()
+                    if not target.is_relative_to(tmp.resolve()):
+                        raise ArtifactError(f"{asset['name']}: entry {info.filename!r} escapes the archive")
+                    zf.extract(info, tmp)
+                    mode = (info.external_attr >> 16) & 0o777
+                    if mode and not info.is_dir():
+                        target.chmod(mode)
+            if not (tmp / asset["member"]).is_file():
+                raise ArtifactError(f"{asset['name']}: no '{asset['member']}' in the archive")
+            try:
+                os.replace(tmp, out)
+            except OSError:
+                if not out.is_dir():
+                    raise
     exe = out / asset["member"]
     if not exe.is_file():
         raise ArtifactError(f"{asset['name']}: no '{asset['member']}' in the archive")
