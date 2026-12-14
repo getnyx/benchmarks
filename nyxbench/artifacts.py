@@ -21,6 +21,7 @@ import tempfile
 import time
 import urllib.request
 import zipfile
+from http.client import HTTPException
 from pathlib import Path
 
 from .adapters.base import ScannerArtifact, file_sha256, tree_digest
@@ -57,6 +58,32 @@ def _verify(path: Path, expected: str) -> None:
         raise ArtifactError(f"checksum mismatch for {path.name}: expected {expected}, got {actual}")
 
 
+def _obtain_release_asset(url: str, dest: Path, expected: str, token: str | None) -> None:
+    try:
+        _verify(dest, expected)
+        return
+    except (FileNotFoundError, ArtifactError):
+        pass
+
+    # An interrupted response can end early without raising a network error.
+    # Stage each download so other runs only see it after checksum verification.
+    attempts = 3
+    with tempfile.TemporaryDirectory(dir=dest.parent, prefix=".download-") as stage:
+        tmp = Path(stage) / dest.name
+        for attempt in range(1, attempts + 1):
+            try:
+                _download(url, tmp, token)
+                _verify(tmp, expected)
+            except (ArtifactError, OSError, HTTPException) as exc:
+                if attempt == attempts:
+                    raise ArtifactError(f"{dest.name}: download failed after {attempts} attempts: {exc}") from exc
+                print(f"{dest.name}: retrying after download attempt {attempt} failed ({exc})", file=sys.stderr)
+                time.sleep(attempt)
+            else:
+                os.replace(tmp, dest)
+                return
+
+
 def obtain(scanner: str, entry: dict, channel: str, cache: Path, override: str | None = None) -> tuple[ScannerArtifact, float]:
     """Return a ready-to-run artifact and the seconds spent installing it."""
     t0 = time.monotonic()
@@ -78,9 +105,7 @@ def obtain(scanner: str, entry: dict, channel: str, cache: Path, override: str |
     if src["type"] == "github-release":
         blob = dest_dir / asset["name"]
         url = f"https://github.com/{src['repo']}/releases/download/{src['tag']}/{asset['name']}"
-        if not blob.exists():
-            _download(url, blob, os.environ.get("NYXBENCH_GITHUB_TOKEN"))
-        _verify(blob, asset["sha256"])
+        _obtain_release_asset(url, blob, asset["sha256"], os.environ.get("NYXBENCH_GITHUB_TOKEN"))
         if asset["name"].endswith((".tar.gz", ".tgz", ".tar.xz")):
             exe = _untar(blob, dest_dir, asset)
         elif blob.suffix == ".zip" and asset.get("tree"):
