@@ -53,7 +53,7 @@ jobs:
           git add results
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git commit -m "Publish benchmark results from run $SOURCE_RUN_ID"
-          git push
+          bash scripts/push-workflow-commit.sh
       - name: Upload to R2
         if: steps.stage.outputs.has_bundles == 'true' && vars.R2_PUBLISH == 'true'
         env:
