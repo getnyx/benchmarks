@@ -1,0 +1,1 @@
+clang-sa: 7871 files, 15160 findings, 0 did not compile

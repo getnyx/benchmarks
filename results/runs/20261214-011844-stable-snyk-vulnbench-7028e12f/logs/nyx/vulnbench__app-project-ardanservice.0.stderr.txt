@@ -1,0 +1,4 @@
+
+thread '<unnamed>' (4967) panicked at src/auth_analysis/extract/gin.rs:201:32:
+range start index 1 out of range for slice of length 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

@@ -1,0 +1,24 @@
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 363 files with 378 Code rules:
+                                                                                                                        
+  Language      Rules   Files          Origin   Rules                                                                   
+ ─────────────────────────────        ────────────────                                                                  
+  <multilang>       3     363          Custom     378                                                                   
+  python          368     361                                                                                           
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 232 (232 blocking)
+ • Rules run: 371
+ • Targets scanned: 363
+ • Parsed lines: ~100.0%
+ • No ignore information available
+Ran 371 rules on 363 files: 232 findings.

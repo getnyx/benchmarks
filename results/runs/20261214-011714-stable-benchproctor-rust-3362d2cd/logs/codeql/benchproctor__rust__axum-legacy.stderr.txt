@@ -1,0 +1,41 @@
+$ /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/codeql database create /tmp/nyxbench-kyp7986v/exec/codeql/benchproctor__rust__axum-legacy/codeql-work/db-rust --language=rust --source-root=/tmp/nyxbench-kyp7986v/stage/benchproctor__rust__axum-legacy/src --overwrite --threads=4 --build-mode=none
+Initializing database at /tmp/nyxbench-kyp7986v/exec/codeql/benchproctor__rust__axum-legacy/codeql-work/db-rust.
+Running build command: []
+Running command in /tmp/nyxbench-kyp7986v/stage/benchproctor__rust__axum-legacy/src: [/home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/rust/tools/autobuild.sh]
+Finalizing database at /tmp/nyxbench-kyp7986v/exec/codeql/benchproctor__rust__axum-legacy/codeql-work/db-rust.
+Running TRAP import for CodeQL database at /tmp/nyxbench-kyp7986v/exec/codeql/benchproctor__rust__axum-legacy/codeql-work/db-rust...
+Importing TRAP files
+Merging relations
+Finished writing database (relations: 276.14 MiB; string pool: 22.03 MiB).
+TRAP import complete (30.8s).
+Finished zipping source archive (50.70 MiB).
+Successfully created database at /tmp/nyxbench-kyp7986v/exec/codeql/benchproctor__rust__axum-legacy/codeql-work/db-rust.
+
+$ /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/codeql database analyze /tmp/nyxbench-kyp7986v/exec/codeql/benchproctor__rust__axum-legacy/codeql-work/db-rust codeql/rust-queries:codeql-suites/rust-security-extended.qls --format=sarif-latest --output=/tmp/nyxbench-kyp7986v/exec/codeql/benchproctor__rust__axum-legacy/codeql-work/rust.sarif --no-sarif-add-snippets --threads=4
+ eval 5m10s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-079/XSS.bqrs.
+[18/40 eval 5m11s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-022/TaintedPath.bqrs.
+[19/40 eval 5m11s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-078/CommandInjection.bqrs.
+[20/40 eval 5m11s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-117/LogInjection.bqrs.
+[21/40 eval 5m12s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-089/SqlInjection.bqrs.
+[22/40 eval 5m12s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-295/DisabledCertificateCheck.bqrs.
+[23/40 eval 5m12s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-312/CleartextLogging.bqrs.
+[24/40 eval 5m12s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-311/CleartextTransmission.bqrs.
+[25/40 eval 5m12s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-312/CleartextStorageDatabase.bqrs.
+[26/40 eval 5m13s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-319/UseOfHttp.bqrs.
+[27/40 eval 5m13s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-327/BrokenCryptoAlgorithm.bqrs.
+[28/40 eval 5m14s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-502/UnsafeDeserialization.bqrs.
+[29/40 eval 5m16s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-770/UncontrolledAllocationSize.bqrs.
+[30/40 eval 5m16s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-825/AccessAfterLifetime.bqrs.
+[31/40 eval 5m17s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-327/WeakSensitiveDataHashing.bqrs.
+[32/40 eval 5m17s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-825/AccessInvalidPointer.bqrs.
+[33/40 eval 5m17s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-614/InsecureCookie.bqrs.
+[34/40 eval 5m18s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-918/RequestForgery.bqrs.
+[35/40 eval 5m18s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-798/HardcodedCryptographicValue.bqrs.
+[36/40 eval 5m19s] Evaluation done; writing results to codeql/rust-queries/queries/summary/SummaryStatsReduced.bqrs.
+[37/40 eval 5m19s] Evaluation done; writing results to codeql/rust-queries/queries/summary/QuerySinkCounts.bqrs.
+[38/40 eval 5m19s] Evaluation done; writing results to codeql/rust-queries/queries/telemetry/ExtractorInformation.bqrs.
+[39/40 eval 5m19s] Evaluation done; writing results to codeql/rust-queries/queries/telemetry/DatabaseQualityDiagnostics.bqrs.
+[40/40 eval 5m20s] Evaluation done; writing results to codeql/rust-queries/queries/summary/SummaryStats.bqrs.
+Shutting down query evaluator.
+Interpreting results.
+

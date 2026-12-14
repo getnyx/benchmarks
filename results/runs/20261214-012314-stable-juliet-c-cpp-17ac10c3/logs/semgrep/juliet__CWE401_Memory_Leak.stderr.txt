@@ -1,0 +1,24 @@
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 2812 files with 991 Code rules:
+                                                                                                                        
+  Language      Rules   Files          Origin   Rules                                                                   
+ ─────────────────────────────        ────────────────                                                                  
+  <multilang>       4    2812          Custom     991                                                                   
+  c                16    1336                                                                                           
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 590 (590 blocking)
+ • Rules run: 20
+ • Targets scanned: 2812
+ • Parsed lines: ~100.0%
+ • No ignore information available
+Ran 20 rules on 2812 files: 590 findings.

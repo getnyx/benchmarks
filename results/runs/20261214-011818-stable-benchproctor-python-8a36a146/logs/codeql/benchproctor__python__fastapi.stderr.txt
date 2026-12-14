@@ -1,0 +1,50 @@
+$ /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/codeql database create /tmp/nyxbench-45s9k7ch/exec/codeql/benchproctor__python__fastapi/codeql-work/db-python --language=python --source-root=/tmp/nyxbench-45s9k7ch/stage/benchproctor__python__fastapi/src --overwrite --threads=4 --build-mode=none
+Initializing database at /tmp/nyxbench-45s9k7ch/exec/codeql/benchproctor__python__fastapi/codeql-work/db-python.
+Running build command: []
+Running command in /tmp/nyxbench-45s9k7ch/stage/benchproctor__python__fastapi/src: [/home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/python/tools/autobuild.sh]
+Finalizing database at /tmp/nyxbench-45s9k7ch/exec/codeql/benchproctor__python__fastapi/codeql-work/db-python.
+Running pre-finalize script /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/python/tools/pre-finalize.sh in /tmp/nyxbench-45s9k7ch/stage/benchproctor__python__fastapi/src.
+Running command in /tmp/nyxbench-45s9k7ch/stage/benchproctor__python__fastapi/src: [/home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/python/tools/pre-finalize.sh]
+Pre-finalize script /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/python/tools/pre-finalize.sh completed in 658 ms.
+Running TRAP import for CodeQL database at /tmp/nyxbench-45s9k7ch/exec/codeql/benchproctor__python__fastapi/codeql-work/db-python...
+Importing TRAP files
+Merging relations
+Finished writing database (relations: 1.38 MiB; string pool: 2.13 MiB).
+TRAP import complete (1s).
+Finished zipping source archive (285.22 KiB).
+Successfully created database at /tmp/nyxbench-45s9k7ch/exec/codeql/benchproctor__python__fastapi/codeql-work/db-python.
+
+$ /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/codeql database analyze /tmp/nyxbench-45s9k7ch/exec/codeql/benchproctor__python__fastapi/codeql-work/db-python codeql/python-queries:codeql-suites/python-security-extended.qls --format=sarif-latest --output=/tmp/nyxbench-45s9k7ch/exec/codeql/benchproctor__python__fastapi/codeql-work/python.sarif --no-sarif-add-snippets --threads=4
+77/InsecureTemporaryFile.bqrs.
+[36/52 eval 2.4s] Evaluation done; writing results to codeql/python-queries/Security/CWE-327/WeakSensitiveDataHashing.bqrs.
+[37/52 eval 2.4s] Evaluation done; writing results to codeql/python-queries/Security/CWE-601/UrlRedirect.bqrs.
+Starting evaluation of codeql/python-queries/Security/CWE-614/InsecureCookie.ql.
+Starting evaluation of codeql/python-queries/Security/CWE-643/XpathInjection.ql.
+[38/52 eval 2ms] Evaluation done; writing results to codeql/python-queries/Security/CWE-614/InsecureCookie.bqrs.
+[39/52 eval 3s] Evaluation done; writing results to codeql/python-queries/Security/CWE-094/CodeInjection.bqrs.
+Starting evaluation of codeql/python-queries/Security/CWE-730/PolynomialReDoS.ql.
+[40/52 eval 2.9s] Evaluation done; writing results to codeql/python-queries/Security/CWE-502/UnsafeDeserialization.bqrs.
+Starting evaluation of codeql/python-queries/Security/CWE-730/ReDoS.ql.
+Starting evaluation of codeql/python-queries/Security/CWE-730/RegexInjection.ql.
+[41/52 eval 11ms] Evaluation done; writing results to codeql/python-queries/Security/CWE-730/ReDoS.bqrs.
+[42/52 eval 2.9s] Evaluation done; writing results to codeql/python-queries/Security/CWE-611/Xxe.bqrs.
+Starting evaluation of codeql/python-queries/Security/CWE-732/WeakFilePermissions.ql.
+Starting evaluation of codeql/python-queries/Security/CWE-776/XmlBomb.ql.
+[43/52 eval 10ms] Evaluation done; writing results to codeql/python-queries/Security/CWE-732/WeakFilePermissions.bqrs.
+[44/52 eval 132ms] Evaluation done; writing results to codeql/python-queries/Security/CWE-730/RegexInjection.bqrs.
+Starting evaluation of codeql/python-queries/Security/CWE-918/FullServerSideRequestForgery.ql.
+[45/52 eval 628ms] Evaluation done; writing results to codeql/python-queries/Security/CWE-643/XpathInjection.bqrs.
+Starting evaluation of codeql/python-queries/Security/CWE-918/PartialServerSideRequestForgery.ql.
+[46/52 eval 247ms] Evaluation done; writing results to codeql/python-queries/Security/CWE-776/XmlBomb.bqrs.
+Starting evaluation of codeql/python-queries/Security/CWE-943/NoSqlInjection.ql.
+[47/52 eval 94ms] Evaluation done; writing results to codeql/python-queries/Security/CWE-943/NoSqlInjection.bqrs.
+Starting evaluation of codeql/python-queries/Summary/LinesOfCode.ql.
+Starting evaluation of codeql/python-queries/Summary/LinesOfUserCode.ql.
+[48/52 eval 5ms] Evaluation done; writing results to codeql/python-queries/Summary/LinesOfCode.bqrs.
+[49/52 eval 65ms] Evaluation done; writing results to codeql/python-queries/Summary/LinesOfUserCode.bqrs.
+[50/52 eval 691ms] Evaluation done; writing results to codeql/python-queries/Security/CWE-730/PolynomialReDoS.bqrs.
+[51/52 eval 443ms] Evaluation done; writing results to codeql/python-queries/Security/CWE-918/FullServerSideRequestForgery.bqrs.
+[52/52 eval 780ms] Evaluation done; writing results to codeql/python-queries/Security/CWE-918/PartialServerSideRequestForgery.bqrs.
+Shutting down query evaluator.
+Interpreting results.
+
