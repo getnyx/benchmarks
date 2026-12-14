@@ -21,16 +21,18 @@ published.
 | CodeQL | Official CodeQL bundle (`github/codeql-action` release), CLI and query packs together | Each language's `security-extended` suite from the bundle |
 | Joern | Official `joern-cli` release zip | Query database `querydb.zip` from the same Joern release |
 | Clang Static Analyzer | `clang` from the official LLVM release tarball | Built in |
+| AppThreat Atom | [Official v4.0.7 Linux x86-64 native binary](https://github.com/AppThreat/atom/releases/tag/v4.0.7) | Built-in memory-safety checks |
 
 Each scanner is scored only on the languages it reads (see Coverage below):
 Bandit on Python, gosec on Go, njsscan on JavaScript and TypeScript,
 SpotBugs + Find Security Bugs on Java (from compiled bytecode), Cppcheck,
-Flawfinder and the Clang Static Analyzer on C and C++, Joern on C, C++, Java
-and PHP (the languages its query database has queries for), CodeQL on C, C++,
-C#, Go, Java, JavaScript, TypeScript, Python, Ruby and Rust (it has no PHP
-support), Sighthound on Python, JavaScript, TypeScript, Java, Go, C#, Ruby and
-PHP. Nyx, Semgrep CE and OpenGrep are scored on every case. A language a
-scanner does not support is reported as not covered, never as a row of misses.
+Flawfinder, the Clang Static Analyzer and AppThreat Atom on C and C++, Joern on
+C, C++, Java and PHP (the languages its query database has queries for),
+CodeQL on C, C++, C#, Go, Java, JavaScript, TypeScript, Python, Ruby and Rust
+(it has no PHP support), Sighthound on Python, JavaScript, TypeScript, Java,
+Go, C#, Ruby and PHP. Nyx, Semgrep CE and OpenGrep are scored on every case.
+A language a scanner does not support is reported as not covered, never as a
+row of misses.
 
 CodeQL is not run on Juliet C/C++. CodeQL's licence allows analysis of
 open-source code only, which it defines as code under an OSI-approved licence;
@@ -160,6 +162,11 @@ digest of both are stored in every result (`scanners[].config`).
   checkers are kept in the raw output but not scored. A file that does not
   compile (Juliet's Windows-only cases) yields no findings and is listed in the
   raw output. Driven by `nyxbench/drivers/clang_sa.py`.
+* **AppThreat Atom** runs `atom memory-safety -l c --c-frontend cdt --cache none
+  --no-ast-cache --remove-atom --format json -o <graph> -s <findings> <root>`
+  on C and C++ with the dataset's support directories on the include path.
+  The built-in memory-safety checks keep findings at every confidence level
+  by default. Classes come from each finding's reported CWE.
 
 Before scanning, each suite is copied to a neutral directory without `.git`,
 `.gitignore` or `.semgrepignore` files (an empty `.semgrepignore` is written), so

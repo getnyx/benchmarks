@@ -1,3 +1,4 @@
+from .atom import AtomAdapter
 from .base import MalformedOutput, ScannerAdapter, ScannerArtifact
 from .deep import ClangSAAdapter, CodeQLAdapter, JoernAdapter
 from .extra import BanditAdapter, CppcheckAdapter, FindSecBugsAdapter, FlawfinderAdapter, GosecAdapter, NjsscanAdapter, SighthoundAdapter
@@ -20,6 +21,7 @@ ADAPTERS: dict[str, ScannerAdapter] = {
         CodeQLAdapter(),
         JoernAdapter(),
         ClangSAAdapter(),
+        AtomAdapter(),
     )
 }
 
