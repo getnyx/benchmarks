@@ -42,6 +42,14 @@ class NjsscanTest(unittest.TestCase):
             self.assertEqual(config["nodejs-extensions"], [".cjs", ".jsx", ".mjs", ".ts", ".tsx"])
             self.assertEqual(invocation.config["nodejs-extensions"], config["nodejs-extensions"])
 
+    def test_invocation_records_and_sets_semgrep_timeout(self):
+        adapter = ADAPTERS["njsscan"]
+        artifact = ScannerArtifact("njsscan", "1.0.2", "stable", "/opt/bin/njsscan", "test")
+        with TemporaryDirectory() as tmp:
+            invocation = adapter.invocation(artifact, SUITE, Path(tmp), 1)
+        self.assertEqual(invocation.config["semgrep_timeout_seconds"], 30)
+        self.assertEqual(invocation.env["SEMGREP_TIMEOUT"], str(invocation.config["semgrep_timeout_seconds"]))
+
     def test_parse_and_errors(self):
         doc = {"nodejs": {"node_sqli_injection": {"files": [{"file_path": "/scan/root/a.js", "match_lines": [4, 5]}], "metadata": {"cwe": "CWE-89: SQL Injection", "severity": "ERROR"}}}, "templates": {}, "errors": []}
         (f,) = ADAPTERS["njsscan"].parse(json.dumps(doc).encode(), SUITE)
