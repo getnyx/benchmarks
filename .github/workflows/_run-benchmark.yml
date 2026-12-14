@@ -20,8 +20,9 @@ permissions:
 jobs:
   bench:
     runs-on: ubuntu-24.04
-    # The full Juliet comparison already took almost three hours before Atom.
-    timeout-minutes: ${{ inputs.dataset == 'juliet-c-cpp' && 360 || 180 }}
+    # Juliet took nearly three hours before Atom. OWASP Java with dependency
+    # resolution took over an hour for one repeat, mostly in Joern.
+    timeout-minutes: ${{ (inputs.dataset == 'juliet-c-cpp' || inputs.dataset == 'owasp-java') && 360 || 180 }}
     env:
       CHANNEL: ${{ inputs.channel }}
       DATASET: ${{ inputs.dataset }}
