@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "updated_at": "2026-12-13T18:10:25Z",
+  "updated_at": "2026-12-14T01:45:16Z",
   "notes": "Pinned scanner builds per channel. Only resolve-versions.yml + build-scanners.yml update this file, and only after smoke tests pass. Artifacts are fetched from their upstream sources; this repository does not redistribute scanner binaries or rules.",
   "channels": {
     "stable": {
