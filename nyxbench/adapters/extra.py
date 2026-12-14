@@ -152,11 +152,17 @@ class NjsscanAdapter(ScannerAdapter):
     homepage = "https://github.com/ajinabraham/njsscan"
     license = "LGPL-3.0-or-later"
     languages = ("javascript", "typescript")
+    _semgrep_timeout_seconds = 30
 
     def _env(self, artifact: ScannerArtifact) -> dict[str, str]:
         # njsscan runs the semgrep it was installed with, from its own venv.
         venv_bin = str(Path(artifact.executable).parent)
-        return {"PATH": venv_bin + os.pathsep + os.environ.get("PATH", ""), "SEMGREP_SEND_METRICS": "off", "SEMGREP_ENABLE_VERSION_CHECK": "0"}
+        return {
+            "PATH": venv_bin + os.pathsep + os.environ.get("PATH", ""),
+            "SEMGREP_SEND_METRICS": "off",
+            "SEMGREP_ENABLE_VERSION_CHECK": "0",
+            "SEMGREP_TIMEOUT": str(self._semgrep_timeout_seconds),
+        }
 
     def invocation(self, artifact: ScannerArtifact, suite: Suite, out_dir: Path, threads: int) -> Invocation:
         out = out_dir / "njsscan.json"
@@ -169,7 +175,13 @@ class NjsscanAdapter(ScannerAdapter):
             env=self._env(artifact),
             output_file=str(out),
             output_on_stdout=False,
-            config={"args": ["--json", "--config"], "nodejs-extensions": extensions, "threads": 1, "ruleset": "njsscan-builtin"},
+            config={
+                "args": ["--json", "--config"],
+                "nodejs-extensions": extensions,
+                "threads": 1,
+                "ruleset": "njsscan-builtin",
+                "semgrep_timeout_seconds": self._semgrep_timeout_seconds,
+            },
         )
 
     def parse(self, raw: bytes, suite: Suite) -> list[Finding]:
