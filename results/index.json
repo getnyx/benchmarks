@@ -2,6 +2,217 @@
  "schema_version": "1",
  "runs": [
   {
+   "run_id": "20261214-011446-stable-owasp-python-e3295ae2",
+   "created_at": "2026-12-14T01:14:46Z",
+   "channel": "stable",
+   "status": "complete",
+   "label": null,
+   "runner": "github-hosted-ubuntu-24.04",
+   "dataset": {
+    "id": "owasp-python",
+    "title": "OWASP Benchmark for Python v0.1",
+    "first_party": false,
+    "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+    "version": "0.1",
+    "case_count": 1230,
+    "scoring_mode": "class",
+    "vulnerable": 452,
+    "safe": 778
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "commit": "9514f7a5f5024d55e69108b9e133c09c6d22c571",
+     "status": "ok",
+     "metrics": {
+      "tp": 140,
+      "fp": 142,
+      "tn": 636,
+      "fn": 312,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1230,
+      "precision": 0.4965,
+      "recall": 0.3097,
+      "f1": 0.3815,
+      "fpr": 0.1825,
+      "youden_j": 0.1272
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 1230,
+      "of": 1230
+     },
+     "scan_seconds_median": 4.349,
+     "peak_rss_bytes": 439255040
+    },
+    {
+     "id": "opengrep",
+     "name": "OpenGrep",
+     "version": "2.1.0",
+     "commit": "68a00d2db5c33efc871c59524053887280f2cd7c",
+     "status": "ok",
+     "metrics": {
+      "tp": 91,
+      "fp": 106,
+      "tn": 672,
+      "fn": 361,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1230,
+      "precision": 0.4619,
+      "recall": 0.2013,
+      "f1": 0.2804,
+      "fpr": 0.1362,
+      "youden_j": 0.0651
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 1230,
+      "of": 1230
+     },
+     "scan_seconds_median": 20.498,
+     "peak_rss_bytes": 434892800
+    },
+    {
+     "id": "semgrep",
+     "name": "Semgrep CE",
+     "version": "1.189.0",
+     "commit": "aa20ece06c260b325a7c0657bd6da380d87b1711",
+     "status": "ok",
+     "metrics": {
+      "tp": 91,
+      "fp": 106,
+      "tn": 672,
+      "fn": 361,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1230,
+      "precision": 0.4619,
+      "recall": 0.2013,
+      "f1": 0.2804,
+      "fpr": 0.1362,
+      "youden_j": 0.0651
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 1230,
+      "of": 1230
+     },
+     "scan_seconds_median": 29.819,
+     "peak_rss_bytes": 391241728
+    },
+    {
+     "id": "sighthound",
+     "name": "Sighthound",
+     "version": "0.1.1",
+     "commit": "c4608eb2b6ca256daf4dbd1e74aadc3570343685",
+     "status": "ok",
+     "metrics": {
+      "tp": 71,
+      "fp": 103,
+      "tn": 675,
+      "fn": 381,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1230,
+      "precision": 0.408,
+      "recall": 0.1571,
+      "f1": 0.2268,
+      "fpr": 0.1324,
+      "youden_j": 0.0247
+     },
+     "coverage": {
+      "languages": [
+       "python",
+       "javascript",
+       "typescript",
+       "java",
+       "go",
+       "csharp",
+       "ruby",
+       "php"
+      ],
+      "cases": 1230,
+      "of": 1230
+     },
+     "scan_seconds_median": 69.796,
+     "peak_rss_bytes": 541761536
+    },
+    {
+     "id": "bandit",
+     "name": "Bandit",
+     "version": "1.9.4",
+     "commit": "92ae8b82fb422a639f0ed8d99e96cea769594e08",
+     "status": "ok",
+     "metrics": {
+      "tp": 108,
+      "fp": 25,
+      "tn": 753,
+      "fn": 344,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1230,
+      "precision": 0.812,
+      "recall": 0.2389,
+      "f1": 0.3692,
+      "fpr": 0.0321,
+      "youden_j": 0.2068
+     },
+     "coverage": {
+      "languages": [
+       "python"
+      ],
+      "cases": 1230,
+      "of": 1230
+     },
+     "scan_seconds_median": 2.995,
+     "peak_rss_bytes": 71872512
+    },
+    {
+     "id": "codeql",
+     "name": "CodeQL",
+     "version": "2.27.6",
+     "commit": "ddc0325ff08acb437bfaf503904ab96360fb169a",
+     "status": "ok",
+     "metrics": {
+      "tp": 114,
+      "fp": 150,
+      "tn": 628,
+      "fn": 338,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1230,
+      "precision": 0.4318,
+      "recall": 0.2522,
+      "f1": 0.3184,
+      "fpr": 0.1928,
+      "youden_j": 0.0594
+     },
+     "coverage": {
+      "languages": [
+       "c",
+       "cpp",
+       "csharp",
+       "go",
+       "java",
+       "javascript",
+       "typescript",
+       "python",
+       "ruby",
+       "rust"
+      ],
+      "cases": 1230,
+      "of": 1230
+     },
+     "scan_seconds_median": 70.892,
+     "peak_rss_bytes": 2447409152
+    }
+   ]
+  },
+  {
    "run_id": "20261210-050903-nightly-owasp-java-46fcff59",
    "created_at": "2026-12-10T05:09:03Z",
    "channel": "nightly",
