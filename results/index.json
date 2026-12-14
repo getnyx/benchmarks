@@ -2,6 +2,55 @@
  "schema_version": "1",
  "runs": [
   {
+   "run_id": "20261214-013202-nightly-nyx-corpus-c585ffb0",
+   "created_at": "2026-12-14T01:32:02Z",
+   "channel": "nightly",
+   "status": "complete",
+   "label": null,
+   "runner": "github-hosted-ubuntu-24.04",
+   "dataset": {
+    "id": "nyx-corpus",
+    "title": "Nyx first-party corpus",
+    "first_party": true,
+    "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28",
+    "version": "master@2026-12-06",
+    "case_count": 1141,
+    "scoring_mode": "file",
+    "vulnerable": 593,
+    "safe": 548
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0+3ccb7631cbf4",
+     "commit": "3ccb7631cbf4dca3eb43b68cdad9e22e4d430261",
+     "status": "ok",
+     "metrics": {
+      "tp": 522,
+      "fp": 2,
+      "tn": 546,
+      "fn": 71,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1141,
+      "precision": 0.9962,
+      "recall": 0.8803,
+      "f1": 0.9346,
+      "fpr": 0.0036,
+      "youden_j": 0.8766
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 1141,
+      "of": 1141
+     },
+     "scan_seconds_median": 2.447,
+     "peak_rss_bytes": 229154816
+    }
+   ]
+  },
+  {
    "run_id": "20261214-012715-nightly-owasp-java-b0517160",
    "created_at": "2026-12-14T01:27:15Z",
    "channel": "nightly",
