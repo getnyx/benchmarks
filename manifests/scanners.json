@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "updated_at": "2026-12-14T18:45:48Z",
+  "updated_at": "2026-12-14T19:12:40Z",
   "notes": "Pinned scanner builds per channel. Only resolve-versions.yml + build-scanners.yml update this file, and only after smoke tests pass. Artifacts are fetched from their upstream sources; this repository does not redistribute scanner binaries or rules.",
   "channels": {
     "stable": {
@@ -465,25 +465,25 @@
     },
     "nightly": {
       "nyx": {
-        "version": "0.9.0+243c6991758c",
+        "version": "0.9.0+4a80deb79be2",
         "reported_version": "0.9.0",
-        "commit": "243c6991758c1ba8d7004ea37d98705a9537010a",
+        "commit": "4a80deb79be22d7fd5a5c43809022deafa0af4e9",
         "branch": "master",
         "source": {
           "type": "github-release",
           "repo": "getnyx/benchmarks",
-          "tag": "nyx-nightly-243c6991758c",
+          "tag": "nyx-nightly-4a80deb79be2",
           "assets": {
             "linux-x86_64": {
               "name": "nyx.zip",
-              "sha256": "a9bece18958ee20a28caba977886919cdb7f92fd66241c2242ee52b94beaca64",
+              "sha256": "eb36f5225ff4ab136c31983726681362ba6954536f4562728f4b35661c61b676",
               "member": "nyx"
             }
           }
         },
         "ruleset": {
           "id": "nyx-builtin",
-          "version": "0.9.0+243c6991758c"
+          "version": "0.9.0+4a80deb79be2"
         }
       },
       "opengrep": null,
