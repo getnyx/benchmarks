@@ -1,0 +1,320 @@
+$ /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/codeql database create /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-cpp --language=cpp --source-root=/tmp/nyxbench-qfscfhiz/stage/nyx-corpus/src --overwrite --threads=4 --build-mode=none
+Initializing database at /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-cpp.
+Running build command: []
+Running command in /tmp/nyxbench-qfscfhiz/stage/nyx-corpus/src: [/home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/cpp/tools/autobuild.sh]
+Finalizing database at /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-cpp.
+Running pre-finalize script /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/cpp/tools/pre-finalize.sh in /tmp/nyxbench-qfscfhiz/stage/nyx-corpus/src.
+Running command in /tmp/nyxbench-qfscfhiz/stage/nyx-corpus/src: [/home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/cpp/tools/pre-finalize.sh]
+Pre-finalize script /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/cpp/tools/pre-finalize.sh completed in 15 ms.
+Running TRAP import for CodeQL database at /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-cpp...
+Importing TRAP files
+Merging relations
+Finished writing database (relations: 1.99 MiB; string pool: 4.78 MiB).
+TRAP import complete (3s).
+Finished zipping source archive (708.52 KiB).
+Successfully created database at /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-cpp.
+
+$ /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/codeql database analyze /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-cpp codeql/cpp-queries:codeql-suites/cpp-security-extended.qls --format=sarif-latest --output=/tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/cpp.sarif --no-sarif-add-snippets --threads=4
+-611/XXE.bqrs.
+Starting evaluation of codeql/cpp-queries/Security/CWE/CWE-704/WcharCharConversion.ql.
+Starting evaluation of codeql/cpp-queries/Security/CWE/CWE-732/DoNotCreateWorldWritable.ql.
+[83/98 eval 21ms] Evaluation done; writing results to codeql/cpp-queries/Security/CWE/CWE-704/WcharCharConversion.bqrs.
+Starting evaluation of codeql/cpp-queries/Security/CWE/CWE-732/OpenCallMissingModeArgument.ql.
+Starting evaluation of codeql/cpp-queries/Security/CWE/CWE-732/UnsafeDaclSecurityDescriptor.ql.
+[84/98 eval 111ms] Evaluation done; writing results to codeql/cpp-queries/Security/CWE/CWE-497/PotentiallyExposedSystemData.bqrs.
+Starting evaluation of codeql/cpp-queries/Security/CWE/CWE-807/TaintedCondition.ql.
+[85/98 eval 10ms] Evaluation done; writing results to codeql/cpp-queries/Security/CWE/CWE-732/OpenCallMissingModeArgument.bqrs.
+[86/98 eval 22ms] Evaluation done; writing results to codeql/cpp-queries/Security/CWE/CWE-732/UnsafeDaclSecurityDescriptor.bqrs.
+[87/98 eval 47ms] Evaluation done; writing results to codeql/cpp-queries/Security/CWE/CWE-732/DoNotCreateWorldWritable.bqrs.
+Starting evaluation of codeql/cpp-queries/Security/CWE/CWE-843/TypeConfusion.ql.
+Starting evaluation of codeql/cpp-queries/Summary/LinesOfCode.ql.
+Starting evaluation of codeql/cpp-queries/Summary/LinesOfUserCode.ql.
+[88/98 eval 7ms] Evaluation done; writing results to codeql/cpp-queries/Summary/LinesOfCode.bqrs.
+[89/98 eval 63ms] Evaluation done; writing results to codeql/cpp-queries/Security/CWE/CWE-807/TaintedCondition.bqrs.
+Starting evaluation of codeql/cpp-queries/Telemetry/CompilerErrors.ql.
+Starting evaluation of codeql/cpp-queries/Telemetry/DatabaseQuality.ql.
+[90/98 eval 5ms] Evaluation done; writing results to codeql/cpp-queries/Telemetry/CompilerErrors.bqrs.
+[91/98 eval 43ms] Evaluation done; writing results to codeql/cpp-queries/Telemetry/DatabaseQuality.bqrs.
+Starting evaluation of codeql/cpp-queries/Telemetry/ExtractionMetrics.ql.
+Starting evaluation of codeql/cpp-queries/Telemetry/ExtractorInformation.ql.
+[92/98 eval 4ms] Evaluation done; writing results to codeql/cpp-queries/Telemetry/ExtractionMetrics.bqrs.
+Starting evaluation of codeql/cpp-queries/Telemetry/MissingIncludes.ql.
+[93/98 eval 20ms] Evaluation done; writing results to codeql/cpp-queries/Telemetry/ExtractorInformation.bqrs.
+[94/98 eval 171ms] Evaluation done; writing results to codeql/cpp-queries/Security/CWE/CWE-843/TypeConfusion.bqrs.
+Starting evaluation of codeql/cpp-queries/Telemetry/SucceededIncludes.ql.
+[95/98 eval 8ms] Evaluation done; writing results to codeql/cpp-queries/Telemetry/SucceededIncludes.bqrs.
+[96/98 eval 60ms] Evaluation done; writing results to codeql/cpp-queries/Telemetry/MissingIncludes.bqrs.
+[97/98 eval 271ms] Evaluation done; writing results to codeql/cpp-queries/Summary/LinesOfUserCode.bqrs.
+[98/98 eval 1.8s] Evaluation done; writing results to codeql/cpp-queries/Security/CWE/CWE-193/InvalidPointerDeref.bqrs.
+Shutting down query evaluator.
+Interpreting results.
+
+$ /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/codeql database create /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-go --language=go --source-root=/tmp/nyxbench-qfscfhiz/stage/nyx-corpus/src --overwrite --threads=4 --build-mode=autobuild
+Initializing database at /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-go.
+Running build command: [/home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/go/tools/autobuild.sh]
+Running command in /tmp/nyxbench-qfscfhiz/stage/nyx-corpus/src: [/home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/go/tools/autobuild.sh]
+Finalizing database at /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-go.
+Running pre-finalize script /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/go/tools/pre-finalize.sh in /tmp/nyxbench-qfscfhiz/stage/nyx-corpus/src.
+Running command in /tmp/nyxbench-qfscfhiz/stage/nyx-corpus/src: [/home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/go/tools/pre-finalize.sh]
+Pre-finalize script /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/go/tools/pre-finalize.sh completed in 753 ms.
+Running TRAP import for CodeQL database at /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-go...
+Importing TRAP files
+Merging relations
+Finished writing database (relations: 709.49 KiB; string pool: 2.78 MiB).
+TRAP import complete (2.6s).
+Finished zipping source archive (84.46 KiB).
+Successfully created database at /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-go.
+
+$ /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/codeql database analyze /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-go codeql/go-queries:codeql-suites/go-security-extended.qls --format=sarif-latest --output=/tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/go.sarif --no-sarif-add-snippets --threads=4
+/37 eval 596ms] Evaluation done; writing results to codeql/go-queries/Security/CWE-117/LogInjection.bqrs.
+Starting evaluation of codeql/go-queries/Security/CWE-327/InsecureTLS.ql.
+Starting evaluation of codeql/go-queries/Security/CWE-327/WeakSensitiveDataHashing.ql.
+[23/37 eval 156ms] Evaluation done; writing results to codeql/go-queries/Security/CWE-327/BrokenCryptoAlgorithm.bqrs.
+Starting evaluation of codeql/go-queries/Security/CWE-338/InsecureRandomness.ql.
+[24/37 eval 123ms] Evaluation done; writing results to codeql/go-queries/Security/CWE-327/InsecureTLS.bqrs.
+[25/37 eval 165ms] Evaluation done; writing results to codeql/go-queries/Security/CWE-327/WeakSensitiveDataHashing.bqrs.
+Starting evaluation of codeql/go-queries/Security/CWE-347/MissingJwtSignatureCheck.ql.
+Starting evaluation of codeql/go-queries/Security/CWE-352/ConstantOauth2State.ql.
+Starting evaluation of codeql/go-queries/Security/CWE-601/BadRedirectCheck.ql.
+[26/37 eval 91ms] Evaluation done; writing results to codeql/go-queries/Security/CWE-352/ConstantOauth2State.bqrs.
+Starting evaluation of codeql/go-queries/Security/CWE-601/OpenUrlRedirect.ql.
+[27/37 eval 222ms] Evaluation done; writing results to codeql/go-queries/Security/CWE-338/InsecureRandomness.bqrs.
+[28/37 eval 132ms] Evaluation done; writing results to codeql/go-queries/Security/CWE-347/MissingJwtSignatureCheck.bqrs.
+Starting evaluation of codeql/go-queries/Security/CWE-614/CookieWithoutSecure.ql.
+Starting evaluation of codeql/go-queries/Security/CWE-640/EmailInjection.ql.
+[29/37 eval 7ms] Evaluation done; writing results to codeql/go-queries/Security/CWE-614/CookieWithoutSecure.bqrs.
+Starting evaluation of codeql/go-queries/Security/CWE-643/XPathInjection.ql.
+[30/37 eval 172ms] Evaluation done; writing results to codeql/go-queries/Security/CWE-601/BadRedirectCheck.bqrs.
+Starting evaluation of codeql/go-queries/Security/CWE-681/IncorrectIntegerConversionQuery.ql.
+[31/37 eval 56ms] Evaluation done; writing results to codeql/go-queries/Security/CWE-640/EmailInjection.bqrs.
+Starting evaluation of codeql/go-queries/Security/CWE-770/UncontrolledAllocationSize.ql.
+[32/37 eval 72ms] Evaluation done; writing results to codeql/go-queries/Security/CWE-643/XPathInjection.bqrs.
+Starting evaluation of codeql/go-queries/Security/CWE-918/RequestForgery.ql.
+[33/37 eval 23ms] Evaluation done; writing results to codeql/go-queries/Security/CWE-770/UncontrolledAllocationSize.bqrs.
+Starting evaluation of codeql/go-queries/Summary/LinesOfCode.ql.
+[34/37 eval 2ms] Evaluation done; writing results to codeql/go-queries/Summary/LinesOfCode.bqrs.
+[35/37 eval 173ms] Evaluation done; writing results to codeql/go-queries/Security/CWE-681/IncorrectIntegerConversionQuery.bqrs.
+[36/37 eval 528ms] Evaluation done; writing results to codeql/go-queries/Security/CWE-918/RequestForgery.bqrs.
+[37/37 eval 1s] Evaluation done; writing results to codeql/go-queries/Security/CWE-601/OpenUrlRedirect.bqrs.
+Shutting down query evaluator.
+Interpreting results.
+
+$ /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/codeql database create /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-java --language=java --source-root=/tmp/nyxbench-qfscfhiz/stage/nyx-corpus/src --overwrite --threads=4 --build-mode=none
+Initializing database at /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-java.
+Running build command: []
+Running command in /tmp/nyxbench-qfscfhiz/stage/nyx-corpus/src: [/home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/java/tools/autobuild.sh]
+Finalizing database at /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-java.
+Running pre-finalize script /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/java/tools/pre-finalize.sh in /tmp/nyxbench-qfscfhiz/stage/nyx-corpus/src.
+Running command in /tmp/nyxbench-qfscfhiz/stage/nyx-corpus/src: [/home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/java/tools/pre-finalize.sh]
+Pre-finalize script /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/java/tools/pre-finalize.sh completed in 1991 ms.
+Running TRAP import for CodeQL database at /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-java...
+Importing TRAP files
+Merging relations
+Finished writing database (relations: 703.63 KiB; string pool: 2.41 MiB).
+TRAP import complete (1.3s).
+Finished zipping source archive (62.21 KiB).
+Successfully created database at /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-java.
+
+$ /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/codeql database analyze /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-java codeql/java-queries:codeql-suites/java-security-extended.qls --format=sarif-latest --output=/tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/java.sarif --no-sarif-add-snippets --threads=4
+/Security/CWE/CWE-676/PotentiallyDangerousFunction.bqrs.
+[101/124 eval 615ms] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-681/NumericCastTainted.bqrs.
+[102/124 eval 672ms] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-732/ReadingFromWorldWritableFile.bqrs.
+[103/124 eval 683ms] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-749/UnsafeAndroidAccess.bqrs.
+[104/124 eval 698ms] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-730/RegexInjection.bqrs.
+[105/124 eval 705ms] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-780/RsaWithoutOaep.bqrs.
+[106/124 eval 722ms] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-807/ConditionalBypass.bqrs.
+[107/124 eval 731ms] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-730/ReDoS.bqrs.
+[108/124 eval 745ms] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-835/InfiniteLoop.bqrs.
+[109/124 eval 773ms] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-917/OgnlInjection.bqrs.
+[110/124 eval 777ms] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-807/TaintedPermissionsCheck.bqrs.
+[111/124 eval 799ms] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-730/PolynomialReDoS.bqrs.
+[112/124 eval 808ms] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-927/SensitiveCommunication.bqrs.
+[113/124 eval 897ms] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-918/RequestForgery.bqrs.
+[114/124 eval 906ms] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-927/ImplicitPendingIntents.bqrs.
+[115/124 eval 930ms] Evaluation done; writing results to codeql/java-queries/Telemetry/DatabaseQualityDiagnostics.bqrs.
+[116/124 eval 937ms] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-927/SensitiveResultReceiver.bqrs.
+[117/124 eval 950ms] Evaluation done; writing results to codeql/java-queries/Security/CWE/CWE-940/AndroidIntentRedirection.bqrs.
+[118/124 eval 956ms] Evaluation done; writing results to codeql/java-queries/Telemetry/ExtractorInformation.bqrs.
+[119/124 eval 960ms] Evaluation done; writing results to codeql/java-queries/Telemetry/ExternalLibraryUsage.bqrs.
+[120/124 eval 979ms] Evaluation done; writing results to codeql/java-queries/Telemetry/SupportedExternalSources.bqrs.
+[121/124 eval 987ms] Evaluation done; writing results to codeql/java-queries/Telemetry/SupportedExternalTaint.bqrs.
+[122/124 eval 1.2s] Evaluation done; writing results to codeql/java-queries/Telemetry/SupportedExternalSinks.bqrs.
+[123/124 eval 1.2s] Evaluation done; writing results to codeql/java-queries/Telemetry/UnsupportedExternalAPIs.bqrs.
+[124/124 eval 1.7s] Evaluation done; writing results to codeql/java-queries/Telemetry/SupportedExternalApis.bqrs.
+Shutting down query evaluator.
+Interpreting results.
+
+$ /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/codeql database create /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-javascript --language=javascript --source-root=/tmp/nyxbench-qfscfhiz/stage/nyx-corpus/src --overwrite --threads=4 --build-mode=none
+Initializing database at /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-javascript.
+Running build command: []
+Running command in /tmp/nyxbench-qfscfhiz/stage/nyx-corpus/src: [/home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/javascript/tools/autobuild.sh]
+Finalizing database at /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-javascript.
+Running TRAP import for CodeQL database at /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-javascript...
+Importing TRAP files
+Merging relations
+Finished writing database (relations: 4.75 MiB; string pool: 4.78 MiB).
+TRAP import complete (2s).
+Finished zipping source archive (394.57 KiB).
+Successfully created database at /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-javascript.
+
+$ /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/codeql database analyze /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-javascript codeql/javascript-queries:codeql-suites/javascript-security-extended.qls --format=sarif-latest --output=/tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/javascript.sarif --no-sarif-add-snippets --threads=4
+onThroughParameterTampering.ql.
+[91/105 eval 71ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-829/InsecureDownload.bqrs.
+[92/105 eval 558ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-601/ServerSideUrlRedirect.bqrs.
+Starting evaluation of codeql/javascript-queries/Security/CWE-862/EmptyPasswordInConfigurationFile.ql.
+Starting evaluation of codeql/javascript-queries/Security/CWE-912/HttpToFileAccess.ql.
+[93/105 eval 43ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-862/EmptyPasswordInConfigurationFile.bqrs.
+Starting evaluation of codeql/javascript-queries/Security/CWE-915/PrototypePollutingAssignment.ql.
+[94/105 eval 230ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-834/LoopBoundInjection.bqrs.
+Starting evaluation of codeql/javascript-queries/Security/CWE-915/PrototypePollutingFunction.ql.
+[95/105 eval 206ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-843/TypeConfusionThroughParameterTampering.bqrs.
+Starting evaluation of codeql/javascript-queries/Security/CWE-915/PrototypePollutingMergeCall.ql.
+[96/105 eval 66ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-915/PrototypePollutingFunction.bqrs.
+Starting evaluation of codeql/javascript-queries/Security/CWE-916/InsufficientPasswordHash.ql.
+[97/105 eval 154ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-915/PrototypePollutingAssignment.bqrs.
+[98/105 eval 45ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-916/InsufficientPasswordHash.bqrs.
+[99/105 eval 265ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-912/HttpToFileAccess.bqrs.
+Starting evaluation of codeql/javascript-queries/Security/CWE-918/ClientSideRequestForgery.ql.
+[100/105 eval 140ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-915/PrototypePollutingMergeCall.bqrs.
+Starting evaluation of codeql/javascript-queries/Security/CWE-918/RequestForgery.ql.
+Starting evaluation of codeql/javascript-queries/Security/CWE-942/CorsPermissiveConfiguration.ql.
+Starting evaluation of codeql/javascript-queries/Summary/LinesOfCode.ql.
+Starting evaluation of codeql/javascript-queries/Summary/LinesOfUserCode.ql.
+[101/105 eval 4ms] Evaluation done; writing results to codeql/javascript-queries/Summary/LinesOfCode.bqrs.
+[102/105 eval 84ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-942/CorsPermissiveConfiguration.bqrs.
+[103/105 eval 166ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-918/ClientSideRequestForgery.bqrs.
+[104/105 eval 178ms] Evaluation done; writing results to codeql/javascript-queries/Summary/LinesOfUserCode.bqrs.
+[105/105 eval 839ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-918/RequestForgery.bqrs.
+Shutting down query evaluator.
+Interpreting results.
+
+$ /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/codeql database create /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-python --language=python --source-root=/tmp/nyxbench-qfscfhiz/stage/nyx-corpus/src --overwrite --threads=4 --build-mode=none
+Initializing database at /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-python.
+Running build command: []
+Running command in /tmp/nyxbench-qfscfhiz/stage/nyx-corpus/src: [/home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/python/tools/autobuild.sh]
+Finalizing database at /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-python.
+Running pre-finalize script /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/python/tools/pre-finalize.sh in /tmp/nyxbench-qfscfhiz/stage/nyx-corpus/src.
+Running command in /tmp/nyxbench-qfscfhiz/stage/nyx-corpus/src: [/home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/python/tools/pre-finalize.sh]
+Pre-finalize script /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/python/tools/pre-finalize.sh completed in 698 ms.
+Running TRAP import for CodeQL database at /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-python...
+Importing TRAP files
+Merging relations
+Finished writing database (relations: 325.82 KiB; string pool: 2.13 MiB).
+TRAP import complete (846ms).
+Finished zipping source archive (98.19 KiB).
+Successfully created database at /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-python.
+
+$ /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/codeql database analyze /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-python codeql/python-queries:codeql-suites/python-security-extended.qls --format=sarif-latest --output=/tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/python.sarif --no-sarif-add-snippets --threads=4
+mmandInjection.bqrs.
+[29/52 eval 1.9s] Evaluation done; writing results to codeql/python-queries/Security/CWE-1004/NonHttpOnlyCookie.bqrs.
+[30/52 eval 1.6s] Evaluation done; writing results to codeql/python-queries/Security/CWE-614/InsecureCookie.bqrs.
+[31/52 eval 1.9s] Evaluation done; writing results to codeql/python-queries/Security/CWE-113/HeaderInjection.bqrs.
+[32/52 eval 1.9s] Evaluation done; writing results to codeql/python-queries/Security/CWE-1275/SameSiteNoneCookie.bqrs.
+[33/52 eval 1.9s] Evaluation done; writing results to codeql/python-queries/Security/CWE-209/StackTraceExposure.bqrs.
+[34/52 eval 1.7s] Evaluation done; writing results to codeql/python-queries/Security/CWE-732/WeakFilePermissions.bqrs.
+[35/52 eval 2.1s] Evaluation done; writing results to codeql/python-queries/Security/CWE-089/SqlInjection.bqrs.
+[36/52 eval 1.9s] Evaluation done; writing results to codeql/python-queries/Security/CWE-295/RequestWithoutValidation.bqrs.
+[37/52 eval 2s] Evaluation done; writing results to codeql/python-queries/Security/CWE-215/FlaskDebug.bqrs.
+[38/52 eval 1.8s] Evaluation done; writing results to codeql/python-queries/Security/CWE-327/BrokenCryptoAlgorithm.bqrs.
+[39/52 eval 2s] Evaluation done; writing results to codeql/python-queries/Security/CWE-312/CleartextLogging.bqrs.
+[40/52 eval 2s] Evaluation done; writing results to codeql/python-queries/Security/CWE-312/CleartextStorage.bqrs.
+[41/52 eval 1.9s] Evaluation done; writing results to codeql/python-queries/Security/CWE-377/InsecureTemporaryFile.bqrs.
+[42/52 eval 1.9s] Evaluation done; writing results to codeql/python-queries/Security/CWE-327/InsecureProtocol.bqrs.
+[43/52 eval 2.2s] Evaluation done; writing results to codeql/python-queries/Security/CWE-094/CodeInjection.bqrs.
+[44/52 eval 1.9s] Evaluation done; writing results to codeql/python-queries/Security/CWE-730/RegexInjection.bqrs.
+[45/52 eval 2.3s] Evaluation done; writing results to codeql/python-queries/Security/CWE-117/LogInjection.bqrs.
+[46/52 eval 2.1s] Evaluation done; writing results to codeql/python-queries/Security/CWE-502/UnsafeDeserialization.bqrs.
+[47/52 eval 2.1s] Evaluation done; writing results to codeql/python-queries/Security/CWE-943/NoSqlInjection.bqrs.
+Starting evaluation of codeql/python-queries/Summary/LinesOfCode.ql.
+Starting evaluation of codeql/python-queries/Summary/LinesOfUserCode.ql.
+[48/52 eval 3ms] Evaluation done; writing results to codeql/python-queries/Summary/LinesOfCode.bqrs.
+[49/52 eval 51ms] Evaluation done; writing results to codeql/python-queries/Summary/LinesOfUserCode.bqrs.
+[50/52 eval 2.2s] Evaluation done; writing results to codeql/python-queries/Security/CWE-918/FullServerSideRequestForgery.bqrs.
+[51/52 eval 2.4s] Evaluation done; writing results to codeql/python-queries/Security/CWE-601/UrlRedirect.bqrs.
+[52/52 eval 2.5s] Evaluation done; writing results to codeql/python-queries/Security/CWE-918/PartialServerSideRequestForgery.bqrs.
+Shutting down query evaluator.
+Interpreting results.
+
+$ /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/codeql database create /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-ruby --language=ruby --source-root=/tmp/nyxbench-qfscfhiz/stage/nyx-corpus/src --overwrite --threads=4 --build-mode=none
+Initializing database at /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-ruby.
+Running build command: []
+Running command in /tmp/nyxbench-qfscfhiz/stage/nyx-corpus/src: [/home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/ruby/tools/autobuild.sh]
+Finalizing database at /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-ruby.
+Running TRAP import for CodeQL database at /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-ruby...
+Importing TRAP files
+Merging relations
+Finished writing database (relations: 106.44 KiB; string pool: 2.06 MiB).
+TRAP import complete (690ms).
+Finished zipping source archive (44.20 KiB).
+Successfully created database at /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-ruby.
+
+$ /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/codeql database analyze /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-ruby codeql/ruby-queries:codeql-suites/ruby-security-extended.qls --format=sarif-latest --output=/tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/ruby.sarif --no-sarif-add-snippets --threads=4
+Evaluation done; writing results to codeql/ruby-queries/queries/security/cwe-094/CodeInjection.bqrs.
+[28/50 eval 2.4s] Evaluation done; writing results to codeql/ruby-queries/queries/security/cwe-117/LogInjection.bqrs.
+[29/50 eval 2.4s] Evaluation done; writing results to codeql/ruby-queries/queries/security/cwe-134/TaintedFormatString.bqrs.
+[30/50 eval 2.6s] Evaluation done; writing results to codeql/ruby-queries/queries/security/cwe-079/StoredXSS.bqrs.
+[31/50 eval 2.5s] Evaluation done; writing results to codeql/ruby-queries/queries/security/cwe-209/StackTraceExposure.bqrs.
+[32/50 eval 2.7s] Evaluation done; writing results to codeql/ruby-queries/queries/security/cwe-078/CommandInjection.bqrs.
+[33/50 eval 2.6s] Evaluation done; writing results to codeql/ruby-queries/queries/security/cwe-295/RequestWithoutValidation.bqrs.
+[34/50 eval 2.5s] Evaluation done; writing results to codeql/ruby-queries/queries/security/cwe-327/BrokenCryptoAlgorithm.bqrs.
+[35/50 eval 2.5s] Evaluation done; writing results to codeql/ruby-queries/queries/security/cwe-352/CSRFProtectionDisabled.bqrs.
+[36/50 eval 2.6s] Evaluation done; writing results to codeql/ruby-queries/queries/security/cwe-312/CleartextLogging.bqrs.
+[37/50 eval 2.5s] Evaluation done; writing results to codeql/ruby-queries/queries/security/cwe-732/WeakCookieConfiguration.bqrs.
+[38/50 eval 2.6s] Evaluation done; writing results to codeql/ruby-queries/queries/security/cwe-312/CleartextStorage.bqrs.
+[39/50 eval 2.6s] Evaluation done; writing results to codeql/ruby-queries/queries/security/cwe-327/WeakSensitiveDataHashing.bqrs.
+[40/50 eval 2.6s] Evaluation done; writing results to codeql/ruby-queries/queries/security/cwe-352/CSRFProtectionNotEnabled.bqrs.
+[41/50 eval 2.6s] Evaluation done; writing results to codeql/ruby-queries/queries/security/cwe-506/HardcodedDataInterpretedAsCode.bqrs.
+[42/50 eval 2.6s] Evaluation done; writing results to codeql/ruby-queries/queries/security/cwe-598/SensitiveGetQuery.bqrs.
+[43/50 eval 2.6s] Evaluation done; writing results to codeql/ruby-queries/queries/security/cwe-502/UnsafeDeserialization.bqrs.
+[44/50 eval 2.9s] Evaluation done; writing results to codeql/ruby-queries/queries/security/cwe-089/SqlInjection.bqrs.
+[45/50 eval 2.6s] Evaluation done; writing results to codeql/ruby-queries/queries/security/cwe-611/Xxe.bqrs.
+[46/50 eval 2.6s] Evaluation done; writing results to codeql/ruby-queries/queries/security/cwe-829/InsecureDownload.bqrs.
+[47/50 eval 2.6s] Evaluation done; writing results to codeql/ruby-queries/queries/security/cwe-912/HttpToFileAccess.bqrs.
+[48/50 eval 2.7s] Evaluation done; writing results to codeql/ruby-queries/queries/security/cwe-915/MassAssignment.bqrs.
+[49/50 eval 2.9s] Evaluation done; writing results to codeql/ruby-queries/queries/security/cwe-601/UrlRedirect.bqrs.
+[50/50 eval 2.9s] Evaluation done; writing results to codeql/ruby-queries/queries/security/cwe-918/ServerSideRequestForgery.bqrs.
+Shutting down query evaluator.
+Interpreting results.
+
+$ /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/codeql database create /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-rust --language=rust --source-root=/tmp/nyxbench-qfscfhiz/stage/nyx-corpus/src --overwrite --threads=4 --build-mode=none
+Initializing database at /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-rust.
+Running build command: []
+Running command in /tmp/nyxbench-qfscfhiz/stage/nyx-corpus/src: [/home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/rust/tools/autobuild.sh]
+Finalizing database at /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-rust.
+Running TRAP import for CodeQL database at /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-rust...
+Importing TRAP files
+Merging relations
+Finished writing database (relations: 95.60 MiB; string pool: 11.03 MiB).
+TRAP import complete (11.9s).
+Finished zipping source archive (20.85 MiB).
+Successfully created database at /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-rust.
+
+$ /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/codeql database analyze /tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/db-rust codeql/rust-queries:codeql-suites/rust-security-extended.qls --format=sarif-latest --output=/tmp/nyxbench-qfscfhiz/exec/codeql/nyx-corpus/codeql-work/rust.sarif --no-sarif-add-snippets --threads=4
+
+[17/40 eval 1m13s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-312/CleartextStorageDatabase.bqrs.
+[18/40 eval 1m13s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-770/UncontrolledAllocationSize.bqrs.
+[19/40 eval 1m14s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-079/XSS.bqrs.
+[20/40 eval 1m14s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-020/RegexInjection.bqrs.
+[21/40 eval 1m14s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-089/SqlInjection.bqrs.
+[22/40 eval 1m15s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-022/TaintedPath.bqrs.
+[23/40 eval 1m15s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-078/CommandInjection.bqrs.
+[24/40 eval 1m14s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-117/LogInjection.bqrs.
+[25/40 eval 1m14s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-319/UseOfHttp.bqrs.
+[26/40 eval 1m14s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-312/CleartextLogging.bqrs.
+[27/40 eval 1m14s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-502/UnsafeDeserialization.bqrs.
+[28/40 eval 1m14s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-614/InsecureCookie.bqrs.
+[29/40 eval 1m15s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-295/DisabledCertificateCheck.bqrs.
+[30/40 eval 1m14s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-825/AccessAfterLifetime.bqrs.
+[31/40 eval 1m15s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-327/BrokenCryptoAlgorithm.bqrs.
+[32/40 eval 1m14s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-825/AccessInvalidPointer.bqrs.
+[33/40 eval 1m14s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-918/RequestForgery.bqrs.
+[34/40 eval 1m15s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-798/HardcodedCryptographicValue.bqrs.
+[35/40 eval 1m15s] Evaluation done; writing results to codeql/rust-queries/queries/summary/SummaryStatsReduced.bqrs.
+[36/40 eval 1m14s] Evaluation done; writing results to codeql/rust-queries/queries/telemetry/ExtractorInformation.bqrs.
+[37/40 eval 1m14s] Evaluation done; writing results to codeql/rust-queries/queries/telemetry/DatabaseQualityDiagnostics.bqrs.
+[38/40 eval 1m16s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-327/WeakSensitiveDataHashing.bqrs.
+[39/40 eval 1m15s] Evaluation done; writing results to codeql/rust-queries/queries/summary/QuerySinkCounts.bqrs.
+[40/40 eval 1m15s] Evaluation done; writing results to codeql/rust-queries/queries/summary/SummaryStats.bqrs.
+Shutting down query evaluator.
+Interpreting results.
+

@@ -431,6 +431,435 @@
    ]
   },
   {
+   "run_id": "20261214-170213-stable-nyx-corpus-d3916cde",
+   "created_at": "2026-12-14T17:02:13Z",
+   "channel": "stable",
+   "status": "complete",
+   "label": null,
+   "runner": "github-hosted-ubuntu-24.04",
+   "dataset": {
+    "id": "nyx-corpus",
+    "title": "Nyx first-party corpus",
+    "first_party": true,
+    "commit": "4cc338c001f3583f6d3fb52ec8aff5d16650df28",
+    "version": "master@2026-12-06",
+    "case_count": 1141,
+    "scoring_mode": "file",
+    "vulnerable": 593,
+    "safe": 548
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "commit": "9514f7a5f5024d55e69108b9e133c09c6d22c571",
+     "status": "ok",
+     "metrics": {
+      "tp": 581,
+      "fp": 6,
+      "tn": 542,
+      "fn": 12,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1141,
+      "precision": 0.9898,
+      "recall": 0.9798,
+      "f1": 0.9847,
+      "fpr": 0.0109,
+      "youden_j": 0.9688
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 1141,
+      "of": 1141
+     },
+     "scan_seconds_median": 1.925,
+     "peak_rss_bytes": 204636160
+    },
+    {
+     "id": "opengrep",
+     "name": "OpenGrep",
+     "version": "2.1.0",
+     "commit": "68a00d2db5c33efc871c59524053887280f2cd7c",
+     "status": "ok",
+     "metrics": {
+      "tp": 292,
+      "fp": 159,
+      "tn": 389,
+      "fn": 301,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1141,
+      "precision": 0.6475,
+      "recall": 0.4924,
+      "f1": 0.5594,
+      "fpr": 0.2901,
+      "youden_j": 0.2023
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 1141,
+      "of": 1141
+     },
+     "scan_seconds_median": 7.085,
+     "peak_rss_bytes": 482365440
+    },
+    {
+     "id": "semgrep",
+     "name": "Semgrep CE",
+     "version": "1.189.0",
+     "commit": "aa20ece06c260b325a7c0657bd6da380d87b1711",
+     "status": "ok",
+     "metrics": {
+      "tp": 287,
+      "fp": 162,
+      "tn": 386,
+      "fn": 306,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 1141,
+      "precision": 0.6392,
+      "recall": 0.484,
+      "f1": 0.5509,
+      "fpr": 0.2956,
+      "youden_j": 0.1884
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 1141,
+      "of": 1141
+     },
+     "scan_seconds_median": 34.365,
+     "peak_rss_bytes": 314994688
+    },
+    {
+     "id": "sighthound",
+     "name": "Sighthound",
+     "version": "0.1.1",
+     "commit": "c4608eb2b6ca256daf4dbd1e74aadc3570343685",
+     "status": "ok",
+     "metrics": {
+      "tp": 224,
+      "fp": 133,
+      "tn": 288,
+      "fn": 229,
+      "errors": 0,
+      "skipped": 267,
+      "cases": 874,
+      "precision": 0.6275,
+      "recall": 0.4945,
+      "f1": 0.5531,
+      "fpr": 0.3159,
+      "youden_j": 0.1786
+     },
+     "coverage": {
+      "languages": [
+       "python",
+       "javascript",
+       "typescript",
+       "java",
+       "go",
+       "csharp",
+       "ruby",
+       "php"
+      ],
+      "cases": 874,
+      "of": 1141
+     },
+     "scan_seconds_median": 59.835,
+     "peak_rss_bytes": 562679808
+    },
+    {
+     "id": "bandit",
+     "name": "Bandit",
+     "version": "1.9.4",
+     "commit": "92ae8b82fb422a639f0ed8d99e96cea769594e08",
+     "status": "ok",
+     "metrics": {
+      "tp": 50,
+      "fp": 23,
+      "tn": 60,
+      "fn": 50,
+      "errors": 0,
+      "skipped": 958,
+      "cases": 183,
+      "precision": 0.6849,
+      "recall": 0.5,
+      "f1": 0.578,
+      "fpr": 0.2771,
+      "youden_j": 0.2229
+     },
+     "coverage": {
+      "languages": [
+       "python"
+      ],
+      "cases": 183,
+      "of": 1141
+     },
+     "scan_seconds_median": 0.283,
+     "peak_rss_bytes": 64045056
+    },
+    {
+     "id": "gosec",
+     "name": "gosec",
+     "version": "2.30.0",
+     "commit": "2385f2cc274ab1654795dbba53c74e74ea8a296d",
+     "status": "ok",
+     "metrics": {
+      "tp": 35,
+      "fp": 7,
+      "tn": 64,
+      "fn": 31,
+      "errors": 0,
+      "skipped": 1004,
+      "cases": 137,
+      "precision": 0.8333,
+      "recall": 0.5303,
+      "f1": 0.6481,
+      "fpr": 0.0986,
+      "youden_j": 0.4317
+     },
+     "coverage": {
+      "languages": [
+       "go"
+      ],
+      "cases": 137,
+      "of": 1141
+     },
+     "scan_seconds_median": 0.802,
+     "peak_rss_bytes": 294416384
+    },
+    {
+     "id": "njsscan",
+     "name": "njsscan",
+     "version": "1.0.2",
+     "commit": "7cf982f07d1b04f32951b532e296b705ba370a46",
+     "status": "ok",
+     "metrics": {
+      "tp": 44,
+      "fp": 25,
+      "tn": 102,
+      "fn": 99,
+      "errors": 0,
+      "skipped": 871,
+      "cases": 270,
+      "precision": 0.6377,
+      "recall": 0.3077,
+      "f1": 0.4151,
+      "fpr": 0.1969,
+      "youden_j": 0.1108
+     },
+     "coverage": {
+      "languages": [
+       "javascript",
+       "typescript"
+      ],
+      "cases": 270,
+      "of": 1141
+     },
+     "scan_seconds_median": 4.319,
+     "peak_rss_bytes": 171646976
+    },
+    {
+     "id": "cppcheck",
+     "name": "Cppcheck",
+     "version": "2.22.0",
+     "commit": "a436ca35ed1887bee789765122b65ed2d7a7e045",
+     "status": "ok",
+     "metrics": {
+      "tp": 4,
+      "fp": 3,
+      "tn": 39,
+      "fn": 43,
+      "errors": 0,
+      "skipped": 1052,
+      "cases": 89,
+      "precision": 0.5714,
+      "recall": 0.0851,
+      "f1": 0.1481,
+      "fpr": 0.0714,
+      "youden_j": 0.0137
+     },
+     "coverage": {
+      "languages": [
+       "c",
+       "cpp"
+      ],
+      "cases": 89,
+      "of": 1141
+     },
+     "scan_seconds_median": 0.101,
+     "peak_rss_bytes": 64045056
+    },
+    {
+     "id": "flawfinder",
+     "name": "Flawfinder",
+     "version": "2.0.20",
+     "commit": null,
+     "status": "ok",
+     "metrics": {
+      "tp": 45,
+      "fp": 35,
+      "tn": 7,
+      "fn": 2,
+      "errors": 0,
+      "skipped": 1052,
+      "cases": 89,
+      "precision": 0.5625,
+      "recall": 0.9574,
+      "f1": 0.7087,
+      "fpr": 0.8333,
+      "youden_j": 0.1241
+     },
+     "coverage": {
+      "languages": [
+       "c",
+       "cpp"
+      ],
+      "cases": 89,
+      "of": 1141
+     },
+     "scan_seconds_median": 0.081,
+     "peak_rss_bytes": 64045056
+    },
+    {
+     "id": "codeql",
+     "name": "CodeQL",
+     "version": "2.27.6",
+     "commit": "ddc0325ff08acb437bfaf503904ab96360fb169a",
+     "status": "ok",
+     "metrics": {
+      "tp": 213,
+      "fp": 93,
+      "tn": 419,
+      "fn": 344,
+      "errors": 0,
+      "skipped": 72,
+      "cases": 1069,
+      "precision": 0.6961,
+      "recall": 0.3824,
+      "f1": 0.4936,
+      "fpr": 0.1816,
+      "youden_j": 0.2008
+     },
+     "coverage": {
+      "languages": [
+       "c",
+       "cpp",
+       "csharp",
+       "go",
+       "java",
+       "javascript",
+       "typescript",
+       "python",
+       "ruby",
+       "rust"
+      ],
+      "cases": 1069,
+      "of": 1141
+     },
+     "scan_seconds_median": 385.932,
+     "peak_rss_bytes": 2985611264
+    },
+    {
+     "id": "joern",
+     "name": "Joern",
+     "version": "4.0.705",
+     "commit": "02a81c27cff9c655998d3dccb520dc500f38c4e2",
+     "status": "ok",
+     "metrics": {
+      "tp": 37,
+      "fp": 28,
+      "tn": 102,
+      "fn": 103,
+      "errors": 0,
+      "skipped": 871,
+      "cases": 270,
+      "precision": 0.5692,
+      "recall": 0.2643,
+      "f1": 0.361,
+      "fpr": 0.2154,
+      "youden_j": 0.0489
+     },
+     "coverage": {
+      "languages": [
+       "c",
+       "cpp",
+       "java",
+       "php"
+      ],
+      "cases": 270,
+      "of": 1141
+     },
+     "scan_seconds_median": 29.105,
+     "peak_rss_bytes": 546480128
+    },
+    {
+     "id": "clang-sa",
+     "name": "Clang Static Analyzer",
+     "version": "23.1.7",
+     "commit": "6532c21545b74e8dbc62183785d397da73e2442e",
+     "status": "ok",
+     "metrics": {
+      "tp": 38,
+      "fp": 19,
+      "tn": 23,
+      "fn": 9,
+      "errors": 0,
+      "skipped": 1052,
+      "cases": 89,
+      "precision": 0.6667,
+      "recall": 0.8085,
+      "f1": 0.7308,
+      "fpr": 0.4524,
+      "youden_j": 0.3561
+     },
+     "coverage": {
+      "languages": [
+       "c",
+       "cpp"
+      ],
+      "cases": 89,
+      "of": 1141
+     },
+     "scan_seconds_median": 0.851,
+     "peak_rss_bytes": 79925248
+    },
+    {
+     "id": "atom",
+     "name": "Atom",
+     "version": "4.0.7",
+     "commit": "7fc612a93b2d6c93ac19e83580a0011a4fac3bb6",
+     "status": "ok",
+     "metrics": {
+      "tp": 12,
+      "fp": 3,
+      "tn": 39,
+      "fn": 35,
+      "errors": 0,
+      "skipped": 1052,
+      "cases": 89,
+      "precision": 0.8,
+      "recall": 0.2553,
+      "f1": 0.3871,
+      "fpr": 0.0714,
+      "youden_j": 0.1839
+     },
+     "coverage": {
+      "languages": [
+       "c",
+       "cpp"
+      ],
+      "cases": 89,
+      "of": 1141
+     },
+     "scan_seconds_median": 4.884,
+     "peak_rss_bytes": 465113088
+    }
+   ]
+  },
+  {
    "run_id": "20261214-013202-nightly-nyx-corpus-c585ffb0",
    "created_at": "2026-12-14T01:32:02Z",
    "channel": "nightly",
