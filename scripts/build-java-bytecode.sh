@@ -13,26 +13,43 @@ out=$(mkdir -p "$2" && cd "$2" && pwd)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/build" && tar -C "$src" --exclude=.git -cf - . | tar -C "$work/build" -xf -
-# OWASP Benchmark's Maven extension reports build times. Bytecode and the
-# dependency classpath do not need it, so drop it from the temporary copy.
-extensions="$work/build/.mvn/extensions.xml"
-if [[ -f "$extensions" ]]; then
-  python3 -I - "$extensions" <<'PY'
+# OWASP Benchmark declares its build-time reporting extension in both files.
+# Remove only those declarations from the temporary copy.
+python3 -I - "$work/build" <<'PY'
 import sys
-import xml.etree.ElementTree as ET
+from pathlib import Path
+from xml.dom import Node, minidom
 
-path = sys.argv[1]
-tree = ET.parse(path)
-root = tree.getroot()
-for extension in root.findall("{*}extension"):
-    if (extension.findtext("{*}groupId"), extension.findtext("{*}artifactId")) == (
-        "co.leantechniques", "maven-buildtime-extension"
-    ):
-        root.remove(extension)
-        tree.write(path, encoding="utf-8", xml_declaration=True)
-        break
+
+def children(parent, name):
+    return (node for node in parent.childNodes if node.nodeType == Node.ELEMENT_NODE
+            and node.localName == name and node.namespaceURI == parent.namespaceURI)
+
+
+def text(parent, name):
+    element = next(children(parent, name), None)
+    if element is None:
+        return ""
+    return "".join(node.data for node in element.childNodes
+                   if node.nodeType in (Node.TEXT_NODE, Node.CDATA_SECTION_NODE)).strip()
+
+
+build = Path(sys.argv[1])
+coordinate = ("co.leantechniques", "maven-buildtime-extension")
+for path, sections in ((build / ".mvn/extensions.xml", ()), (build / "pom.xml", ("build", "extensions"))):
+    if not path.is_file():
+        continue
+    with minidom.parse(str(path)) as doc:
+        parents = [doc.documentElement]
+        for section in sections:
+            parents = [child for parent in parents for child in children(parent, section)]
+        matches = [extension for parent in parents for extension in children(parent, "extension")
+                   if (text(extension, "groupId"), text(extension, "artifactId")) == coordinate]
+        if matches:
+            for extension in matches:
+                extension.parentNode.removeChild(extension)
+            path.write_bytes(doc.toxml(encoding="utf-8"))
 PY
-fi
 # Spotless needs a git checkout and only formats code; it is skipped.
 maven_args=(
   -q -B -e --strict-checksums -f "$work/build/pom.xml"
