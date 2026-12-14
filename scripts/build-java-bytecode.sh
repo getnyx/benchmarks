@@ -13,8 +13,28 @@ out=$(mkdir -p "$2" && cd "$2" && pwd)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/build" && tar -C "$src" --exclude=.git -cf - . | tar -C "$work/build" -xf -
+# OWASP Benchmark's Maven extension reports build times. Bytecode and the
+# dependency classpath do not need it, so drop it from the temporary copy.
+extensions="$work/build/.mvn/extensions.xml"
+if [[ -f "$extensions" ]]; then
+  python3 -I - "$extensions" <<'PY'
+import sys
+import xml.etree.ElementTree as ET
+
+path = sys.argv[1]
+tree = ET.parse(path)
+root = tree.getroot()
+for extension in root.findall("{*}extension"):
+    if (extension.findtext("{*}groupId"), extension.findtext("{*}artifactId")) == (
+        "co.leantechniques", "maven-buildtime-extension"
+    ):
+        root.remove(extension)
+        tree.write(path, encoding="utf-8", xml_declaration=True)
+        break
+PY
+fi
 # Spotless needs a git checkout and only formats code; it is skipped.
-mvn -q -B -f "$work/build/pom.xml" -DskipTests -Dspotless.skip=true -Dspotless.apply.skip=true \
+mvn -q -B -e -f "$work/build/pom.xml" -DskipTests -Dspotless.skip=true -Dspotless.apply.skip=true \
   compile dependency:build-classpath -Dmdep.outputFile="$work/cp.txt"
 rm -rf "$out/classes"
 cp -r "$work/build/target/classes" "$out/classes"
