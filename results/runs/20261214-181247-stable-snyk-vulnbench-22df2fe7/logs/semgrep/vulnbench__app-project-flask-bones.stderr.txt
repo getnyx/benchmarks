@@ -1,0 +1,26 @@
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 59 files with 991 Code rules:
+                                                                                                                        
+  Language      Rules   Files          Origin   Rules                                                                   
+ ─────────────────────────────        ────────────────                                                                  
+  <multilang>      20      59          Custom     991                                                                   
+  python          369      20                                                                                           
+  yaml              2       2                                                                                           
+  js              192       1                                                                                           
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 19 (19 blocking)
+ • Rules run: 583
+ • Targets scanned: 59
+ • Parsed lines: ~100.0%
+ • No ignore information available
+Ran 583 rules on 59 files: 19 findings.

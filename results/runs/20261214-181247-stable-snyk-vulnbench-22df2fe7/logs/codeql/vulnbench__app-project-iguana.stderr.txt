@@ -1,0 +1,94 @@
+$ /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/codeql database create /tmp/nyxbench-myu5xbyw/exec/codeql/vulnbench__app-project-iguana/codeql-work/db-javascript --language=javascript --source-root=/tmp/nyxbench-myu5xbyw/stage/vulnbench__app-project-iguana/src --overwrite --threads=4 --build-mode=none
+Initializing database at /tmp/nyxbench-myu5xbyw/exec/codeql/vulnbench__app-project-iguana/codeql-work/db-javascript.
+Running build command: []
+Running command in /tmp/nyxbench-myu5xbyw/stage/vulnbench__app-project-iguana/src: [/home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/javascript/tools/autobuild.sh]
+Finalizing database at /tmp/nyxbench-myu5xbyw/exec/codeql/vulnbench__app-project-iguana/codeql-work/db-javascript.
+Running TRAP import for CodeQL database at /tmp/nyxbench-myu5xbyw/exec/codeql/vulnbench__app-project-iguana/codeql-work/db-javascript...
+Importing TRAP files
+Merging relations
+Finished writing database (relations: 4.49 MiB; string pool: 4.78 MiB).
+TRAP import complete (1.8s).
+Finished zipping source archive (395.21 KiB).
+Successfully created database at /tmp/nyxbench-myu5xbyw/exec/codeql/vulnbench__app-project-iguana/codeql-work/db-javascript.
+
+$ /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/codeql database analyze /tmp/nyxbench-myu5xbyw/exec/codeql/vulnbench__app-project-iguana/codeql-work/db-javascript codeql/javascript-queries:codeql-suites/javascript-security-extended.qls --format=sarif-latest --output=/tmp/nyxbench-myu5xbyw/exec/codeql/vulnbench__app-project-iguana/codeql-work/javascript.sarif --no-sarif-add-snippets --threads=4
+dInjection.bqrs.
+[91/105 eval 11ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-830/FunctionalityFromUntrustedSource.bqrs.
+[92/105 eval 6ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-843/TypeConfusionThroughParameterTampering.bqrs.
+Starting evaluation of codeql/javascript-queries/Security/CWE-862/EmptyPasswordInConfigurationFile.ql.
+Starting evaluation of codeql/javascript-queries/Security/CWE-912/HttpToFileAccess.ql.
+[93/105 eval 84ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-829/InsecureDownload.bqrs.
+[94/105 eval 263ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-754/UnvalidatedDynamicMethodCall.bqrs.
+Starting evaluation of codeql/javascript-queries/Security/CWE-915/PrototypePollutingAssignment.ql.
+[95/105 eval 68ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-912/HttpToFileAccess.bqrs.
+Starting evaluation of codeql/javascript-queries/Security/CWE-915/PrototypePollutingFunction.ql.
+Starting evaluation of codeql/javascript-queries/Security/CWE-915/PrototypePollutingMergeCall.ql.
+[96/105 eval 74ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-862/EmptyPasswordInConfigurationFile.bqrs.
+[97/105 eval 50ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-915/PrototypePollutingFunction.bqrs.
+[98/105 eval 153ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-915/PrototypePollutingAssignment.bqrs.
+Starting evaluation of codeql/javascript-queries/Security/CWE-916/InsufficientPasswordHash.ql.
+Starting evaluation of codeql/javascript-queries/Security/CWE-918/ClientSideRequestForgery.ql.
+[99/105 eval 170ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-915/PrototypePollutingMergeCall.bqrs.
+Starting evaluation of codeql/javascript-queries/Security/CWE-918/RequestForgery.ql.
+[100/105 eval 34ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-916/InsufficientPasswordHash.bqrs.
+Starting evaluation of codeql/javascript-queries/Security/CWE-942/CorsPermissiveConfiguration.ql.
+Starting evaluation of codeql/javascript-queries/Summary/LinesOfCode.ql.
+[101/105 eval 4ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-942/CorsPermissiveConfiguration.bqrs.
+Starting evaluation of codeql/javascript-queries/Summary/LinesOfUserCode.ql.
+[102/105 eval 4ms] Evaluation done; writing results to codeql/javascript-queries/Summary/LinesOfCode.bqrs.
+[103/105 eval 44ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-918/RequestForgery.bqrs.
+[104/105 eval 138ms] Evaluation done; writing results to codeql/javascript-queries/Summary/LinesOfUserCode.bqrs.
+[105/105 eval 576ms] Evaluation done; writing results to codeql/javascript-queries/Security/CWE-918/ClientSideRequestForgery.bqrs.
+Shutting down query evaluator.
+Interpreting results.
+
+$ /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/codeql database create /tmp/nyxbench-myu5xbyw/exec/codeql/vulnbench__app-project-iguana/codeql-work/db-python --language=python --source-root=/tmp/nyxbench-myu5xbyw/stage/vulnbench__app-project-iguana/src --overwrite --threads=4 --build-mode=none
+Initializing database at /tmp/nyxbench-myu5xbyw/exec/codeql/vulnbench__app-project-iguana/codeql-work/db-python.
+Running build command: []
+Running command in /tmp/nyxbench-myu5xbyw/stage/vulnbench__app-project-iguana/src: [/home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/python/tools/autobuild.sh]
+Finalizing database at /tmp/nyxbench-myu5xbyw/exec/codeql/vulnbench__app-project-iguana/codeql-work/db-python.
+Running pre-finalize script /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/python/tools/pre-finalize.sh in /tmp/nyxbench-myu5xbyw/stage/vulnbench__app-project-iguana/src.
+Running command in /tmp/nyxbench-myu5xbyw/stage/vulnbench__app-project-iguana/src: [/home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/python/tools/pre-finalize.sh]
+Pre-finalize script /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/python/tools/pre-finalize.sh completed in 919 ms.
+Running TRAP import for CodeQL database at /tmp/nyxbench-myu5xbyw/exec/codeql/vulnbench__app-project-iguana/codeql-work/db-python...
+Importing TRAP files
+Merging relations
+Finished writing database (relations: 3.27 MiB; string pool: 2.41 MiB).
+TRAP import complete (1.7s).
+Finished zipping source archive (563.92 KiB).
+Successfully created database at /tmp/nyxbench-myu5xbyw/exec/codeql/vulnbench__app-project-iguana/codeql-work/db-python.
+
+$ /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/codeql database analyze /tmp/nyxbench-myu5xbyw/exec/codeql/vulnbench__app-project-iguana/codeql-work/db-python codeql/python-queries:codeql-suites/python-security-extended.qls --format=sarif-latest --output=/tmp/nyxbench-myu5xbyw/exec/codeql/vulnbench__app-project-iguana/codeql-work/python.sarif --no-sarif-add-snippets --threads=4
+rity/CWE-611/Xxe.ql.
+[36/52 eval 54ms] Evaluation done; writing results to codeql/python-queries/Security/CWE-377/InsecureTemporaryFile.bqrs.
+[37/52 eval 69ms] Evaluation done; writing results to codeql/python-queries/Security/CWE-502/UnsafeDeserialization.bqrs.
+Starting evaluation of codeql/python-queries/Security/CWE-614/InsecureCookie.ql.
+Starting evaluation of codeql/python-queries/Security/CWE-643/XpathInjection.ql.
+[38/52 eval 94ms] Evaluation done; writing results to codeql/python-queries/Security/CWE-611/Xxe.bqrs.
+[39/52 eval 16ms] Evaluation done; writing results to codeql/python-queries/Security/CWE-614/InsecureCookie.bqrs.
+Starting evaluation of codeql/python-queries/Security/CWE-730/PolynomialReDoS.ql.
+[40/52 eval 21ms] Evaluation done; writing results to codeql/python-queries/Security/CWE-643/XpathInjection.bqrs.
+Starting evaluation of codeql/python-queries/Security/CWE-730/ReDoS.ql.
+[41/52 eval 5ms] Evaluation done; writing results to codeql/python-queries/Security/CWE-730/ReDoS.bqrs.
+Starting evaluation of codeql/python-queries/Security/CWE-730/RegexInjection.ql.
+[42/52 eval 2.5s] Evaluation done; writing results to codeql/python-queries/Security/CWE-327/WeakSensitiveDataHashing.bqrs.
+Starting evaluation of codeql/python-queries/Security/CWE-732/WeakFilePermissions.ql.
+Starting evaluation of codeql/python-queries/Security/CWE-776/XmlBomb.ql.
+[43/52 eval 7ms] Evaluation done; writing results to codeql/python-queries/Security/CWE-732/WeakFilePermissions.bqrs.
+[44/52 eval 34ms] Evaluation done; writing results to codeql/python-queries/Security/CWE-776/XmlBomb.bqrs.
+Starting evaluation of codeql/python-queries/Security/CWE-918/FullServerSideRequestForgery.ql.
+[45/52 eval 216ms] Evaluation done; writing results to codeql/python-queries/Security/CWE-918/FullServerSideRequestForgery.bqrs.
+Starting evaluation of codeql/python-queries/Security/CWE-918/PartialServerSideRequestForgery.ql.
+[46/52 eval 570ms] Evaluation done; writing results to codeql/python-queries/Security/CWE-601/UrlRedirect.bqrs.
+Starting evaluation of codeql/python-queries/Security/CWE-943/NoSqlInjection.ql.
+[47/52 eval 422ms] Evaluation done; writing results to codeql/python-queries/Security/CWE-730/RegexInjection.bqrs.
+Starting evaluation of codeql/python-queries/Summary/LinesOfCode.ql.
+Starting evaluation of codeql/python-queries/Summary/LinesOfUserCode.ql.
+[48/52 eval 3ms] Evaluation done; writing results to codeql/python-queries/Summary/LinesOfCode.bqrs.
+[49/52 eval 160ms] Evaluation done; writing results to codeql/python-queries/Security/CWE-918/PartialServerSideRequestForgery.bqrs.
+[50/52 eval 116ms] Evaluation done; writing results to codeql/python-queries/Security/CWE-943/NoSqlInjection.bqrs.
+[51/52 eval 664ms] Evaluation done; writing results to codeql/python-queries/Security/CWE-730/PolynomialReDoS.bqrs.
+[52/52 eval 463ms] Evaluation done; writing results to codeql/python-queries/Summary/LinesOfUserCode.bqrs.
+Shutting down query evaluator.
+Interpreting results.
+

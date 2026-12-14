@@ -1,0 +1,5 @@
+29 files · 132 rules
+
+skipped: 8 files matching .semgrepignore patterns
+
+8 findings in 2 files

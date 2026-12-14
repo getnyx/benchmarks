@@ -1,0 +1,50 @@
+$ /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/codeql database create /tmp/nyxbench-myu5xbyw/exec/codeql/vulnbench__app-project-go-sample/codeql-work/db-go --language=go --source-root=/tmp/nyxbench-myu5xbyw/stage/vulnbench__app-project-go-sample/src --overwrite --threads=4 --build-mode=autobuild
+Initializing database at /tmp/nyxbench-myu5xbyw/exec/codeql/vulnbench__app-project-go-sample/codeql-work/db-go.
+Running build command: [/home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/go/tools/autobuild.sh]
+Running command in /tmp/nyxbench-myu5xbyw/stage/vulnbench__app-project-go-sample/src: [/home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/go/tools/autobuild.sh]
+Finalizing database at /tmp/nyxbench-myu5xbyw/exec/codeql/vulnbench__app-project-go-sample/codeql-work/db-go.
+Running pre-finalize script /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/go/tools/pre-finalize.sh in /tmp/nyxbench-myu5xbyw/stage/vulnbench__app-project-go-sample/src.
+Running command in /tmp/nyxbench-myu5xbyw/stage/vulnbench__app-project-go-sample/src: [/home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/go/tools/pre-finalize.sh]
+Pre-finalize script /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/go/tools/pre-finalize.sh completed in 1000 ms.
+Running TRAP import for CodeQL database at /tmp/nyxbench-myu5xbyw/exec/codeql/vulnbench__app-project-go-sample/codeql-work/db-go...
+Importing TRAP files
+Merging relations
+Finished writing database (relations: 678.57 KiB; string pool: 2.78 MiB).
+TRAP import complete (1.9s).
+Finished zipping source archive (16.85 KiB).
+Successfully created database at /tmp/nyxbench-myu5xbyw/exec/codeql/vulnbench__app-project-go-sample/codeql-work/db-go.
+
+$ /home/runner/work/benchmarks/benchmarks/.work/cache/codeql/2.27.6/tree/codeql/codeql database analyze /tmp/nyxbench-myu5xbyw/exec/codeql/vulnbench__app-project-go-sample/codeql-work/db-go codeql/go-queries:codeql-suites/go-security-extended.qls --format=sarif-latest --output=/tmp/nyxbench-myu5xbyw/exec/codeql/vulnbench__app-project-go-sample/codeql-work/go.sarif --no-sarif-add-snippets --threads=4
+ing results to codeql/go-queries/Security/CWE-327/BrokenCryptoAlgorithm.bqrs.
+Starting evaluation of codeql/go-queries/Security/CWE-327/WeakSensitiveDataHashing.ql.
+Starting evaluation of codeql/go-queries/Security/CWE-338/InsecureRandomness.ql.
+Starting evaluation of codeql/go-queries/Security/CWE-347/MissingJwtSignatureCheck.ql.
+[22/37 eval 141ms] Evaluation done; writing results to codeql/go-queries/Security/CWE-327/InsecureTLS.bqrs.
+[23/37 eval 1.4s] Evaluation done; writing results to codeql/go-queries/Security/CWE-079/ReflectedXss.bqrs.
+[24/37 eval 1.4s] Evaluation done; writing results to codeql/go-queries/Security/CWE-089/SqlInjection.bqrs.
+Starting evaluation of codeql/go-queries/Security/CWE-352/ConstantOauth2State.ql.
+Starting evaluation of codeql/go-queries/Security/CWE-601/BadRedirectCheck.ql.
+[25/37 eval 146ms] Evaluation done; writing results to codeql/go-queries/Security/CWE-347/MissingJwtSignatureCheck.bqrs.
+[26/37 eval 193ms] Evaluation done; writing results to codeql/go-queries/Security/CWE-338/InsecureRandomness.bqrs.
+[27/37 eval 221ms] Evaluation done; writing results to codeql/go-queries/Security/CWE-327/WeakSensitiveDataHashing.bqrs.
+Starting evaluation of codeql/go-queries/Security/CWE-601/OpenUrlRedirect.ql.
+Starting evaluation of codeql/go-queries/Security/CWE-614/CookieWithoutSecure.ql.
+[28/37 eval 119ms] Evaluation done; writing results to codeql/go-queries/Security/CWE-352/ConstantOauth2State.bqrs.
+Starting evaluation of codeql/go-queries/Security/CWE-640/EmailInjection.ql.
+[29/37 eval 35ms] Evaluation done; writing results to codeql/go-queries/Security/CWE-614/CookieWithoutSecure.bqrs.
+Starting evaluation of codeql/go-queries/Security/CWE-643/XPathInjection.ql.
+[30/37 eval 132ms] Evaluation done; writing results to codeql/go-queries/Security/CWE-601/BadRedirectCheck.bqrs.
+Starting evaluation of codeql/go-queries/Security/CWE-681/IncorrectIntegerConversionQuery.ql.
+Starting evaluation of codeql/go-queries/Security/CWE-770/UncontrolledAllocationSize.ql.
+[31/37 eval 33ms] Evaluation done; writing results to codeql/go-queries/Security/CWE-640/EmailInjection.bqrs.
+[32/37 eval 39ms] Evaluation done; writing results to codeql/go-queries/Security/CWE-643/XPathInjection.bqrs.
+[33/37 eval 104ms] Evaluation done; writing results to codeql/go-queries/Security/CWE-601/OpenUrlRedirect.bqrs.
+Starting evaluation of codeql/go-queries/Security/CWE-918/RequestForgery.ql.
+Starting evaluation of codeql/go-queries/Summary/LinesOfCode.ql.
+[34/37 eval 8ms] Evaluation done; writing results to codeql/go-queries/Summary/LinesOfCode.bqrs.
+[35/37 eval 77ms] Evaluation done; writing results to codeql/go-queries/Security/CWE-770/UncontrolledAllocationSize.bqrs.
+[36/37 eval 48ms] Evaluation done; writing results to codeql/go-queries/Security/CWE-918/RequestForgery.bqrs.
+[37/37 eval 483ms] Evaluation done; writing results to codeql/go-queries/Security/CWE-681/IncorrectIntegerConversionQuery.bqrs.
+Shutting down query evaluator.
+Interpreting results.
+

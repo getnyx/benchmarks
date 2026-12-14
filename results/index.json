@@ -2003,6 +2003,400 @@
    ]
   },
   {
+   "run_id": "20261214-181247-stable-snyk-vulnbench-22df2fe7",
+   "created_at": "2026-12-14T18:12:47Z",
+   "channel": "stable",
+   "status": "partial",
+   "label": null,
+   "runner": "github-hosted-ubuntu-24.04",
+   "dataset": {
+    "id": "snyk-vulnbench",
+    "title": "Snyk VulnBench 2.0 (attacker-reachable)",
+    "first_party": false,
+    "commit": "385a3751046b62f30b61f9dfadb26d6d7dfc52aa",
+    "version": "main@2026-10-28",
+    "case_count": 104,
+    "scoring_mode": "class",
+    "vulnerable": 104,
+    "safe": 0
+   },
+   "scanners": [
+    {
+     "id": "nyx",
+     "name": "Nyx",
+     "version": "0.9.0",
+     "commit": "9514f7a5f5024d55e69108b9e133c09c6d22c571",
+     "status": "partial",
+     "metrics": {
+      "tp": 62,
+      "fp": 0,
+      "tn": 0,
+      "fn": 37,
+      "errors": 5,
+      "skipped": 0,
+      "cases": 99,
+      "precision": null,
+      "recall": 0.6263,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "coverage": {
+      "languages": null,
+      "cases": 104,
+      "of": 104
+     },
+     "scan_seconds_median": null,
+     "peak_rss_bytes": 3581968384
+    },
+    {
+     "id": "opengrep",
+     "name": "OpenGrep",
+     "version": "2.1.0",
+     "commit": "68a00d2db5c33efc871c59524053887280f2cd7c",
+     "status": "ok",
+     "metrics": {
+      "tp": 45,
+      "fp": 0,
+      "tn": 0,
+      "fn": 59,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 104,
+      "precision": null,
+      "recall": 0.4327,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "coverage": {
+      "languages": [
+       "python",
+       "javascript",
+       "typescript",
+       "go",
+       "java",
+       "php",
+       "ruby",
+       "rust",
+       "c",
+       "cpp"
+      ],
+      "cases": 104,
+      "of": 104
+     },
+     "scan_seconds_median": 48.399,
+     "peak_rss_bytes": 573820928
+    },
+    {
+     "id": "semgrep",
+     "name": "Semgrep CE",
+     "version": "1.189.0",
+     "commit": "aa20ece06c260b325a7c0657bd6da380d87b1711",
+     "status": "ok",
+     "metrics": {
+      "tp": 38,
+      "fp": 0,
+      "tn": 0,
+      "fn": 66,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 104,
+      "precision": null,
+      "recall": 0.3654,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "coverage": {
+      "languages": [
+       "python",
+       "javascript",
+       "typescript",
+       "go",
+       "java",
+       "php",
+       "ruby",
+       "rust",
+       "c",
+       "cpp"
+      ],
+      "cases": 104,
+      "of": 104
+     },
+     "scan_seconds_median": 585.628,
+     "peak_rss_bytes": 346722304
+    },
+    {
+     "id": "sighthound",
+     "name": "Sighthound",
+     "version": "0.1.1",
+     "commit": "c4608eb2b6ca256daf4dbd1e74aadc3570343685",
+     "status": "ok",
+     "metrics": {
+      "tp": 42,
+      "fp": 0,
+      "tn": 0,
+      "fn": 62,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 104,
+      "precision": null,
+      "recall": 0.4038,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "coverage": {
+      "languages": [
+       "python",
+       "javascript",
+       "typescript",
+       "java",
+       "go",
+       "csharp",
+       "ruby",
+       "php"
+      ],
+      "cases": 104,
+      "of": 104
+     },
+     "scan_seconds_median": 150.17,
+     "peak_rss_bytes": 582631424
+    },
+    {
+     "id": "findsecbugs",
+     "name": "SpotBugs + Find Security Bugs",
+     "version": "4.10.5",
+     "commit": "c0214488f0a1bc37562f1e9abc05972f0947617c",
+     "status": "ok",
+     "metrics": {
+      "tp": 5,
+      "fp": 0,
+      "tn": 0,
+      "fn": 7,
+      "errors": 0,
+      "skipped": 92,
+      "cases": 12,
+      "precision": null,
+      "recall": 0.4167,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "coverage": {
+      "languages": [
+       "java"
+      ],
+      "cases": 12,
+      "of": 104
+     },
+     "scan_seconds_median": 7.979,
+     "peak_rss_bytes": 436129792
+    },
+    {
+     "id": "bandit",
+     "name": "Bandit",
+     "version": "1.9.4",
+     "commit": "92ae8b82fb422a639f0ed8d99e96cea769594e08",
+     "status": "ok",
+     "metrics": {
+      "tp": 11,
+      "fp": 0,
+      "tn": 0,
+      "fn": 22,
+      "errors": 0,
+      "skipped": 71,
+      "cases": 33,
+      "precision": null,
+      "recall": 0.3333,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "coverage": {
+      "languages": [
+       "python"
+      ],
+      "cases": 33,
+      "of": 104
+     },
+     "scan_seconds_median": 2.961,
+     "peak_rss_bytes": 62263296
+    },
+    {
+     "id": "gosec",
+     "name": "gosec",
+     "version": "2.30.0",
+     "commit": "2385f2cc274ab1654795dbba53c74e74ea8a296d",
+     "status": "partial",
+     "metrics": {
+      "tp": 9,
+      "fp": 0,
+      "tn": 0,
+      "fn": 14,
+      "errors": 6,
+      "skipped": 75,
+      "cases": 23,
+      "precision": null,
+      "recall": 0.3913,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "coverage": {
+      "languages": [
+       "go"
+      ],
+      "cases": 29,
+      "of": 104
+     },
+     "scan_seconds_median": null,
+     "peak_rss_bytes": 304029696
+    },
+    {
+     "id": "njsscan",
+     "name": "njsscan",
+     "version": "1.0.2",
+     "commit": "7cf982f07d1b04f32951b532e296b705ba370a46",
+     "status": "partial",
+     "metrics": {
+      "tp": 4,
+      "fp": 0,
+      "tn": 0,
+      "fn": 25,
+      "errors": 1,
+      "skipped": 74,
+      "cases": 29,
+      "precision": null,
+      "recall": 0.1379,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "coverage": {
+      "languages": [
+       "javascript",
+       "typescript"
+      ],
+      "cases": 30,
+      "of": 104
+     },
+     "scan_seconds_median": null,
+     "peak_rss_bytes": 222314496
+    },
+    {
+     "id": "codeql",
+     "name": "CodeQL",
+     "version": "2.27.6",
+     "commit": "ddc0325ff08acb437bfaf503904ab96360fb169a",
+     "status": "ok",
+     "metrics": {
+      "tp": 65,
+      "fp": 0,
+      "tn": 0,
+      "fn": 39,
+      "errors": 0,
+      "skipped": 0,
+      "cases": 104,
+      "precision": null,
+      "recall": 0.625,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "coverage": {
+      "languages": [
+       "c",
+       "cpp",
+       "csharp",
+       "go",
+       "java",
+       "javascript",
+       "typescript",
+       "python",
+       "ruby",
+       "rust"
+      ],
+      "cases": 104,
+      "of": 104
+     },
+     "scan_seconds_median": 670.8,
+     "peak_rss_bytes": 3376914432
+    },
+    {
+     "id": "joern",
+     "name": "Joern",
+     "version": "4.0.705",
+     "commit": "02a81c27cff9c655998d3dccb520dc500f38c4e2",
+     "status": "ok",
+     "metrics": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 0,
+      "fn": 12,
+      "errors": 0,
+      "skipped": 92,
+      "cases": 12,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "coverage": {
+      "languages": [
+       "c",
+       "cpp",
+       "java",
+       "php"
+      ],
+      "cases": 12,
+      "of": 104
+     },
+     "scan_seconds_median": 33.75,
+     "peak_rss_bytes": 521293824
+    },
+    {
+     "id": "atom",
+     "name": "Atom",
+     "version": "4.0.7",
+     "commit": "7fc612a93b2d6c93ac19e83580a0011a4fac3bb6",
+     "status": "ok",
+     "metrics": {
+      "tp": 27,
+      "fp": 0,
+      "tn": 0,
+      "fn": 48,
+      "errors": 0,
+      "skipped": 29,
+      "cases": 75,
+      "precision": null,
+      "recall": 0.36,
+      "f1": null,
+      "fpr": null,
+      "youden_j": null
+     },
+     "coverage": {
+      "languages": [
+       "c",
+       "cpp",
+       "java",
+       "javascript",
+       "typescript",
+       "php",
+       "python",
+       "ruby"
+      ],
+      "cases": 75,
+      "of": 104
+     },
+     "scan_seconds_median": 183.558,
+     "peak_rss_bytes": 914862080
+    }
+   ]
+  },
+  {
    "run_id": "20261214-181138-stable-benchproctor-python-16ab82df",
    "created_at": "2026-12-14T18:11:38Z",
    "channel": "stable",
