@@ -9,7 +9,9 @@ from nyxbench.adapters.base import MalformedOutput
 from nyxbench.adapters.nyx import NyxAdapter, classes_for
 from nyxbench.adapters.semgrep_family import C_RULESET, OpenGrepAdapter, SemgrepAdapter, short_rule_id
 from nyxbench.artifacts import ArtifactError, _unzip_tree, attach_ruleset, obtain
+from nyxbench.classes import class_for_cwe
 from nyxbench.model import Case, Suite, rel_posix
+from nyxbench.scoring import score_suite
 
 SUITE = Suite(suite_id="s", scan_root="/scan/root", language="python")
 
@@ -40,6 +42,50 @@ class NyxParseTest(unittest.TestCase):
         self.assertIn("cmdi", classes_for("x", 1 << 2))
         self.assertIn("xss", classes_for("x", 1 << 1))
         self.assertEqual(classes_for("cfg-unguarded-sink", 0), classes_for("cfg-unguarded-sink", None))
+
+    def test_known_rules_match_their_specific_weakness(self):
+        examples = {
+            "c.memory.printf_no_fmt": 134,
+            "cpp.memory.printf_no_fmt": 134,
+            "php.crypto.rand": 338,
+            "js.config.insecure_session_secure": 614,
+            "ts.config.insecure_session_secure": 614,
+            "py.xss.jinja_from_string": 1336,
+            "taint-nosql-injection (source 1:2)": 943,
+            "taint-sql-injection (source 1:2)": 89,
+        }
+        for rule_id, cwe in examples.items():
+            with self.subTest(rule_id=rule_id):
+                expected = class_for_cwe(cwe)
+                self.assertIsNotNone(expected)
+                self.assertEqual(classes_for(rule_id, None), (expected,))
+
+    def test_unmapped_rules_do_not_get_credit_for_unrelated_classes(self):
+        for lang in ("js", "ts"):
+            self.assertEqual(classes_for(f"{lang}.config.reject_unauthorized", None), ())
+            self.assertEqual(classes_for(f"{lang}.crypto.hardcoded_key", None), ())
+        self.assertEqual(classes_for("c.memory.generic", None), ("memory_safety",))
+        self.assertNotIn(class_for_cwe(121), classes_for("c.memory.generic", None))
+        self.assertEqual(classes_for("cfg-unguarded-sink", 1 << 18), (class_for_cwe(1336),))
+        self.assertNotIn(class_for_cwe(94), classes_for("cfg-unguarded-sink", 1 << 18))
+
+    def test_format_string_rule_scores_against_the_labelled_file(self):
+        suite = Suite(suite_id="pair", scan_root="/scan/root", language="c")
+        cases = [
+            Case(case_id="original", suite="pair", path="original.c", language="c",
+                 vulnerable=True, category=class_for_cwe(134)),
+            Case(case_id="patched", suite="pair", path="patched.c", language="c",
+                 vulnerable=False, category=class_for_cwe(134)),
+        ]
+        report = json.dumps({"findings": [{
+            "id": "c.memory.printf_no_fmt", "path": "/scan/root/original.c",
+            "line": 12, "severity": "High", "category": "Security",
+        }, {
+            "id": "c.memory.generic", "path": "/scan/root/patched.c",
+            "line": 12, "severity": "High", "category": "Security",
+        }]}).encode()
+        outcomes, _ = score_suite(cases, NyxAdapter().parse(report, suite), "class")
+        self.assertEqual([result["outcome"] for result in outcomes], ["TP", "TN"])
 
 
 class SemgrepParseTest(unittest.TestCase):
