@@ -19,6 +19,7 @@ from __future__ import annotations
 import os
 import signal
 import subprocess
+import sys
 import threading
 import time
 from dataclasses import dataclass
@@ -44,6 +45,11 @@ class ExecResult:
 
 def _now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+
+
+def _maxrss_bytes(maxrss: int, platform: str) -> int:
+    """wait4 reports ru_maxrss in bytes on macOS and KiB on Linux."""
+    return maxrss if platform == "darwin" else maxrss * 1024
 
 
 def _tree_rss(root_pid: int) -> int:
@@ -128,7 +134,7 @@ def execute(
             sampler.join()
     wall = time.monotonic() - t0
     code = os.waitstatus_to_exitcode(status_word)
-    maxrss = rusage.ru_maxrss * 1024 if rusage else None  # Linux reports KiB
+    maxrss = _maxrss_bytes(rusage.ru_maxrss, sys.platform) if rusage else None
     status = "timeout" if timed_out else "ok"
     error = f"timed out after {timeout_s:.0f}s" if timed_out else None
     if not timed_out and code < 0:
