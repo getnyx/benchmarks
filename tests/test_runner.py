@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from nyxbench.runner import execute
+from nyxbench.runner import _maxrss_bytes, execute
 
 
 class RunnerTest(unittest.TestCase):
@@ -11,6 +11,10 @@ class RunnerTest(unittest.TestCase):
         d = Path(tempfile.mkdtemp())
         return execute([sys.executable, "-I", "-c", code], cwd=str(d), env=env or {}, timeout_s=timeout,
                        stdout_path=d / "o", stderr_path=d / "e"), d
+
+    def test_maxrss_units(self):
+        self.assertEqual(_maxrss_bytes(237_142_016, "darwin"), 237_142_016)
+        self.assertEqual(_maxrss_bytes(231_584, "linux"), 237_142_016)
 
     def test_ok(self):
         r, d = self.run_py("print('hi')")
