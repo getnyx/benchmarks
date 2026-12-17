@@ -21,7 +21,7 @@ CLASSES: dict[str, tuple[str, int, tuple[int, ...]]] = {
     "xss": ("Cross-site scripting", 79, tuple(range(79, 88))),
     "sqli": ("SQL injection", 89, (89, 564)),
     "ldapi": ("LDAP injection", 90, (90,)),
-    "codeinj": ("Code injection", 94, (94, 95, 96, 97, 1336)),
+    "codeinj": ("Code injection", 94, (94, 95, 96, 97)),
     "buffer_overflow": ("Stack buffer overflow", 121, (121,)),
     "heap_buffer_overflow": ("Heap buffer overflow", 122, (122,)),
     "buffer_overread": ("Buffer over-read", 126, (126,)),
@@ -44,7 +44,7 @@ CLASSES: dict[str, tuple[str, int, tuple[int, ...]]] = {
     # Classes that appear in Nyx's first-party corpus but not in the CWE-family
     # table above. They are scored the same way, by class id.
     "header_injection": ("HTTP header injection", 113, (113, 644)),
-    "ssti": ("Server-side template injection", 1336, ()),
+    "ssti": ("Server-side template injection", 1336, (1336,)),
     "format_string": ("Format string", 134, (134,)),
     "prototype_pollution": ("Prototype pollution", 1321, (1321,)),
     "nosqli": ("NoSQL injection", 943, (943,)),

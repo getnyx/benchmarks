@@ -44,10 +44,25 @@ SINK_CAP_CLASSES: dict[int, str] = {
     1 << 23: "nosqli",  # NOSQL_QUERY
 }
 
+# Specific rule metadata takes precedence over legacy namespaces and tokens.
+# An empty tuple means the rule's weakness has no class in this scorer.
+EXACT_RULE_CLASSES: dict[str, tuple[str, ...]] = {
+    "c.memory.printf_no_fmt": ("format_string",),
+    "cpp.memory.printf_no_fmt": ("format_string",),
+    "php.crypto.rand": ("weakrand",),
+    "js.config.insecure_session_secure": ("securecookie",),
+    "ts.config.insecure_session_secure": ("securecookie",),
+    "py.xss.jinja_from_string": ("ssti",),
+    "js.config.reject_unauthorized": (),
+    "ts.config.reject_unauthorized": (),
+    "js.crypto.hardcoded_key": (),
+    "ts.crypto.hardcoded_key": (),
+}
+
 # Rule-id tokens -> class, checked in order against the dotted / dashed id.
 RULE_TOKEN_CLASSES: list[tuple[str, str]] = [
-    (r"sql[-_.]?injection|\bsqli\b|\.sql\.", "sqli"),
     (r"nosql", "nosqli"),
+    (r"sql[-_.]?injection|\bsqli\b|\.sql\.", "sqli"),
     (r"cmdi|command|\.exec\.|shell|process", "cmdi"),
     (r"path[-_.]?traversal|\.path\.|file[-_]?access|zip[-_]?slip", "path_traversal"),
     (r"\bxss\b|\.xss\.|html[-_]?injection|innerhtml|document[-_.]write", "xss"),
@@ -86,6 +101,8 @@ def classes_for(rule_id: str, sink_caps: int | None) -> tuple[str, ...]:
         rid = rule_id.lower()
         # Taint ids are "taint-<class> (source L:C)"; drop the location suffix.
         rid = re.sub(r"\s*\(source[^)]*\)$", "", rid)
+        if rid in EXACT_RULE_CLASSES:
+            return EXACT_RULE_CLASSES[rid]
         for pattern, cls in RULE_TOKEN_CLASSES:
             if re.search(pattern, rid):
                 out.append(cls)
